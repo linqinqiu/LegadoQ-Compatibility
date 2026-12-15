@@ -1,0 +1,134 @@
+# 书源与格式兼容性说明
+
+> 版本号已核对到 **0.3.0**（2026-11-22）；正文兼容性口径最后复核仍为 0.2.42 / 2026-11-14；目录 `formatJs` 兼容口径补充于 2026-11-29；字段级「配了也不执行」清单补充于 2026-12-08；查词（`dictRule`）口径补充于 2026-12-14（差异台账唯一权威；审计语料快照见 `docs/engineering/audit/COMPATIBILITY_MATRIX.md`，不回改本文口径）
+
+这份回答三个问题：**导入一本别人写的书源，哪些字段真会被执行**、**和上游 Legado App 的行为差在哪**、
+**哪些东西我们不内置也不实现**。每条都带「文件名 + 符号名」，**不写死行号**（行号随重构漂移，下次拆文件又会失效）；
+判据不是"照抄上游文档"而是服务端代码本身。
+
+## 1. 一句话边界
+
+这是一个**独立实现**，不是 Legado 的 fork：代码全部自写，只把上游当作**规则语义的参照基准**（见 §5 归属）。
+所以兼容性目标不是"和上游一模一样"，而是"**社区书源导入后能按作者意图跑出结果**"；跑不出来的地方在下面逐条写明。
+
+> **参照基准具体指谁（2026-10-14 实测）**：`gedoor/legado` 是本项目**来源署名**（README 与 `LICENSE` 的 upstream 都指它），
+> 但它的默认分支现在只剩 `README.md` 与一张图，实体与规则代码已经不在那里；
+> 要读现行 Android 端实现，看的是仍在维护的延续仓 **`LegadoTeam/legado`**（分支 `master`）。
+> 另一个常被当参照的 `hectorqin/reader` 也已经换骨：`master` 只剩一行 `deleted`，现行 `main` 是 Node/TS 重写、
+> **不再有书源 / RSS / 发现这套模型** —— 它的接口设计值得看，数据模型不能当 legado 兼容的依据。
+> 三处都核对过才写下这句：`bookSourceExploreUrls`、`article`、`tocMode` 这三个字段名在任何一家实体里都不存在，谁写它们谁写错。
+
+## 2. 导入兼容（书源 JSON 进得来吗）
+
+| 事实 | 依据 |
+| :--- | :--- |
+| `bookSourceUrl` **只要求非空**，不强制 `http(s)://` —— 社区里大量融合书源用它当唯一标识（中文、自定义串都合法） | `source/SourceCodec.kt` 的 `parse()`（`bookSourceUrl` 非空校验） |
+| 主键是**剥掉 `#` / `##` 注解后的域名**；带注解导入与不带注解导入落到同一条记录 | `source/SourceCodec.kt` 的 `normalizeSourceId`，前端同口径 `web/src/sources/bookSourceFields.ts` + `SourceEditorPanel.tsx` 的 `declaredSourceId` |
+| **UTF-8 BOM 要先剥**，否则整份 JSON 解析失败 | `source/SourceCodec.kt` 的 `parse()` / `parseRss()`（`removePrefix("\uFEFF")`） |
+| 外层包装认 `data` / `sources` / `bookSources` / 裸数组四种；单条坏 JSON 退到逐行解析 | `web/src/sources/sourceImport.ts`（前端侧），服务端另有一条同口径路径 |
+| 一个源能存能改，靠的是**原样存 payload**而不是重新序列化模型 —— 未识别字段不会因为"我们没有这个属性"而丢 | `app/src/main/kotlin/io/legado/data/Database.kt` 的 `source` 表存 `payload`；编辑走 `SourceCodec` |
+
+## 3. 执行期支持哪些规则写法
+
+| 能力 | 依据 / 说明 |
+| :--- | :--- |
+| **CSS 选择器 + Jsoup**（列表、字段、属性、文本） | `rules/RuleRunner.kt`（`import org.jsoup.Jsoup`） |
+| **JSON Path**（`$.data.list[*]` 这类），并且 JS 属性访问与 JsonPath 取值同一份数据形状 | `rules/RuleRunner.kt`（`import com.jayway.jsonpath.JsonPath`）、`toPlainJava()`（把 `JsonElement` 转普通 Java 结构，两种取法都能用） |
+| **XPath** 规则（`@xpath:` 方言）走独立分支，不会被当成 CSS 猜；底层用第三方 `cn.wanghaomiao.xpath`（`JXDocument`） | `rules/RuleRunner.kt`（`import cn.wanghaomiao.xpath.JXDocument`）、`nodes()` / `isXpathRule()`。注释里写清了为什么必须先切：**xpath 的 `\|` 并集不能被当成 Legado 的 `\|\|` 备选来分** |
+| **`@Json:` 前缀**按 JSONPath 读列表（对齐上游同名写法） | `rules/RuleRunner.kt` 的 `isJsonPrefixedRule()` / `nodes()` |
+| **`\|\|` 备选规则**（一条规则写多个候选）在 XPath 与 `@Json:` 之后才分 | `rules/RuleRunner.kt` 的 `splitLegadoBranches()`（旧名 `splitLegadoAlternatives` 已改名） |
+| `{{(page-1)*20}}` 这类翻页表达式：Rhino 里所有数字都是 double，必须**去掉 `.0` 尾**再拼进网址 | `rules/RuleRunner.kt` 的 `trimJsNumberFraction()` |
+| **`<js>…</js>` 与 `@js:`** 由 Rhino 沙箱执行；列表规则里带 `<js>` 时必须**先过沙箱预处理**再交给选择器 | `rules/RuleRunner.kt` 的 `jsListNodes()` / `isJsRule()` |
+| 沙箱支持**顶级 `return`** 的脚本（Rhino 直接执行会 `return not in function`）：整段包进匿名函数 | `rules/JsSandbox.kt` 的 `eval()` |
+| **目录 `ruleToc.formatJs`** 在去重、倒序/正序和最终编号后逐章执行；提供 1-based `index`、当前 `title`、本章 `chapter` 对象（上游共有 `index` / `title` / `url` / `isVolume` / `isVip` 五个字段，服务端扩展 `updateTime`）与跨章保留的 `gInt=0`，直接返回值改标题，`chapter.url` 等原地修改回写，单章异常不阻断后续章节 | `rules/RuleRunner.kt` 的 `chapters()` / `formatTocChapters()`；上游基准 `LegadoTeam/legado` 固定提交 `330e606` 的 `BookChapterList.kt` |
+| `Packages.*`、`new JavaImporter()` + `with(...)`、`importClass` / `importPackage` **按白名单提供真实可用的替身**（加解密、Base64、Hash、UUID、String/Arrays、okhttp3 等）；未列入白名单的类仍是 `undefined` | `rules/JavaPackages.kt` 的命名空间树与 `ImporterObject`；`rules/JsSandbox.kt` 的 `setClassShutter { false }` 仍是 RCE 底线，任何 Java 对象都不会穿进沙箱 |
+| `java.ajaxAll` 有界并发抓取多个地址，按入参顺序返回响应对象；`cache` / `cacheFile` 按书源隔离 | `rules/JsSandbox.kt` 的 `createJavaBridge` / `createCacheBridge`；`.env` 与 `AppConfig.kt` 控制超时与缓存上限 |
+| 单次书源 JS 执行有墙钟上限（默认 30s，`LEGADO_JS_TIMEOUT_MS`）：只拦失控脚本，合法规则毫秒级 | `.env.example` 尾部与 `AppConfig.kt` |
+| 搜索地址读**顶层 `searchUrl`**，发现地址读**顶层 `exploreUrl`**；`ruleSearch.url` 全库皆空，**没有回退** | `source/SourceHealth.kt` 的 `probe()`（`searchUrl` / `exploreUrl` 顶层读取；空 searchUrl 单列定档，本机 5,574 个源里 652 个两者都空） |
+
+## 4. 与上游 App 的行为差异（导入后"看着不对"通常是这几条）
+
+| 差异 | 事实 | 影响 |
+| :--- | :--- | :--- |
+| **段评仅详情层只读** | `ruleReview` 详情层已执行：`rules/RuleRunner.kt` 的 `reviews()` 按 `detailListRule` 取列表、`detailContentRule` 按内容协议解析（S0/C-03，2026-11-12）；统计层（`reviewSummaryUrl`/段落徽章）、回复层（`reply*`）与发帖/点赞/删除等写操作仍**零执行** | 21 条字段照存照备份；服务端可通过 API 读取段评详情列表，**阅读器已有段评浮层**（选中正文 → 段评 / 正文右键 → 段评，第三阶段接入）；段落徽章数、子评论、互动操作仍未实现。前端表单保留全部字段是为了"改存不丢配置" |
+| **查词（字典）只有接口，没有阅读器入口** | 上游 `dictRule` 语义已实现：`rules/RuleRunner.kt` 的 `dict()` 取 `dictRule` → 选中文字填进 `urlRule` 的 `{{key}}` → `showRule` 出词条，没配规则（或只配一半）返回 `null`；`http/SourcesRoutes.kt` 的 `post("/dict")` 暴露 `POST /api/sources/{id}/dict`，无规则时回 400 `no_dict_rule` | 服务端能查词，但阅读器还没有「选中文字 → 查词」的入口（选中浮层目前是段评/笔记/复制这几项），也没有词条面板与词表管理；`dictRule` 随书源 payload 原样存，备份里以 `dictRule.json` 独立 section 出现（可单独跳过），不丢配置 |
+| **没有 Android WebView** | 架构决定是纯 JVM + Rhino 沙箱；`webView: true` 只作为体检的**提示**参与分档（`source/SourceHealth.kt` 的 `probe()` 里 `wantsWebView`） | 需要真浏览器执行 JS 过挑战的站点（部分 SPA、带风控的站）在服务端跑不通；这类源在界面上会被判成 `needs_webview`，**不算坏** |
+| **两个字段仍零执行（2026-11-13 起校验即告警）** | `ruleToc.preUpdateJs`、`ruleContent.webJs` 在后端没有执行点（后者是 Android WebView 取正文的入口）。`ruleToc.formatJs` 已执行，见 §3；`concurrentRate` 自 2026-12-01 起已执行（`rules/RuleHttp.kt:297` 收取 → `rules/SourceConcurrentRate.kt` 固定窗口 + 有预算等待，判据 `SourceConcurrentRateTest`），不再属于缺口 | 编辑器「校验」（`POST /api/sources/validate` → `source/SourceCodec.kt` 的 `scanIncompatibilities`）与导入完成提示都会列出这些 warnings；导入按最终去重书源回传，errors 仍只表示解析失败。preUpdateJs 本机库非空 36 条（其中 32 条只想调 `java.refreshTocUrl`/`reGetBook`）；手动「刷新目录」会重取详情并保存新 `tocUrl`，覆盖这类轮换地址的典型意图，但 preUpdateJs 脚本本身仍不执行。webJs 8 条 |
+| **登录是五条路，不是一条** | 上游只有一个登录 WebView；这里是：填表 / 内置反向代理浏览器 / 拉起真浏览器抓取 / 粘贴 Cookie / 书签回传（`web/src/sources/SourceLoginModal.tsx`） | 书签与真浏览器抓取靠服务端 Cookie jar 按域归桶，跨域 Origin 由 `http/SourcesRoutes.kt` 的 `allowCookieSyncOrigin` 判 |
+| **单用户，可选访问令牌** | 没有账号、登录页或用户会话；同源写保护由 `http/Guard.kt` 的 `ServerIdentity` + `isSameOriginIdentity()` 承担（Origin 的主机**与端口**都要等于服务自己的绑定身份）。可选 `LEGADO_ACCESS_TOKEN` 由 `http/AccessTokenGate.kt` 独立检查非回环请求，支持 Bearer 头或 `?token=`，回环请求放行 | 默认只绑 `127.0.0.1`。非回环绑定必须显式放行；未配置令牌时，局域网访问者可读改整库。令牌不是多用户权限或只读模式；反向代理还须控制谁能访问 |
+| **凭据按域共享** | 一台机器一个 Cookie 罐，同域的书源共用（`cookie` 表 + `source_login_state`） | 删一条凭据会影响同域其它源，界面上必须这样说明 |
+| **TTS 只有两副引擎** | 浏览器 `speechSynthesis` 与服务端 Edge-TTS 会话流（外加自定义 HTTP 参数一档）；不实现上游其它 TTS 后端 | Edge-TTS 握手要带匹配的 `Sec-MS-GEC-Version` 与 `muid` Cookie，微软改协议时改 `LEGADO_EDGE_TTS_CHROMIUM_VERSION` 免重编译 |
+
+## 4.1 与上游的差异台账（S0 逐条收口）
+
+| 差异 | 事实 | 影响 |
+| :--- | :--- | :--- |
+| **URL 分页占位 `<1,2,3>`（已对齐上游，2026-11-12）** | 上游 `model/analyzeRule/AnalyzeUrl.kt` 的 `pagePattern = <(.*)>`：组内按逗号切、越界取**最后一个**、段内空白裁掉。服务端 `rules/RuleHttp.kt` 的 `renderUrl()` → `rules/RuleUrlSupport.kt` 的 `selectPageSegments()` 逐条同语义，且与 `{{page}}`、`{{(page-1)*20}}` 共存（先替字面量与 JS 表达式，最后展开翻页段）；搜索/发现/RSS 三条链路都带页码（首页 page=1）。「这一栏能不能翻页」由 `rules/PagingRule.kt` 判定，语义照上游 `supportsPageSelection`（AST 认自由变量 `page`，绝不执行源脚本） | 按上游语义写的源（`...&page=<(1,2,3)>`）与按 `{{page}}` 写的源**都能翻页**。判据：`PagingSegmentTest`（端到端拿真实请求地址：空首段/第 N 段/越界取末/裁空白/与 `<key>`、`{{page}}` 共存/搜索逗号段/上游用例原样复算）、`PagingDetectionTest`（判定表含"不执行源脚本"安全用例）。此前本行与导入告警声称"不支持/不解析"，属文档漂移，已随 S0/C-02 撤销 |
+| **目录 `formatJs`（核心语义已对齐上游，2026-11-29）** | 对照 `LegadoTeam/legado` 固定提交 `330e606c4d57e08adc056ff8ab7a4132c784da9a` 的 `BookChapterList.kt`：在最终去重、排序、编号之后，对每个 `BookChapter` 执行 `eval(formatJs, bindings)`；bindings 每章覆盖 `index`（1-based）、`chapter`、`title`，`gInt=0` 跨章保留。服务端 `chapter` 暴露 `index` / `title` / `url` / `isVolume` / `isVip` 五个上游共有字段，并扩展 `updateTime`；上游其他 `BookChapter` 字段与方法不在本轮范围。非 `null` / `undefined` 的直接返回值写标题；章址等变化通过 `chapter` 原地赋值；单章失败记录后继续；整批触发沙箱上限时保留已完成章节，未完成章节回退原目录。脚本字符串经 JSON 编码后进入既有 Rhino 沙箱；内部批次容器与收集器不暴露给源脚本，属性转换在受限 JS 上下文内完成：String/Number 按 Java setter 语义转换，布尔字段只接受原始 boolean。服务端由 `RuleRunner.formatTocChapters()` 实现 | 依赖目录二次加工的 6 条本机库源不再被静默忽略；标题、章址修改和后续章节均保留。判据：`RuleRunnerTest` 九项（最终顺序、直接返回值按上游 Rhino 对象语义转字符串、跨章 `gInt`、原地修改与单章异常、重绑定 `chapter`、循环引用与自定义 `toJSON` 只回写已知字段且不丢章节、整批超时保留已完成章节、String/Number 包装对象按 Java setter 语义转换、内部批次容器与收集器隔离）+ `SourceValidateWarningsTest` 一项（不再误报不执行） |
+| **RSS/Atom 无列表规则直解（已支持，2026-11-12）** | 曾把"有 `ruleArticles`"当作可列目的前提；现在 `ruleArticles` 缺失/空白时由 `rules/RssFeedParser.kt` 直解标准 feed：RSS 语义照上游 `model/rss/RssParserDefault.kt`（item 边界、title/link/pubDate，取图优先级 media:thumbnail → enclosure(image/) → description 首图 → content:encoded 首图，空标题不列），Atom entry 为**扩展**（上游默认解析器只认 RSS item；取 alternate link、published/updated、summary/content）；link/image 归一复用规则路径的 `absolute()` | 现成 RSS/Atom 订阅地址**无需写任何规则即可列目**；返回的不是 feed 才报"没有配置 ruleArticles，也不是标准 RSS/Atom feed"。判据：`RssFeedParserTest`（字段映射/取图优先级/实体解码/null 与空表之分）+ `RssSubscriptionTest`（引擎端到端：RSS/Atom/空 feed/非 feed 报错）。界面"只看能读的"筛选与徽章措辞已同步；静态 `hasListRule` 口径不变（仍表示"有显式列表规则"，默认折叠保守处理） |
+| **段评详情层只读（已支持，2026-11-12）** | 对齐原版 gedoor 详情层（借鉴仓 MD3 已把段评 stub）：`RuleRunner.reviews()` 执行 `reviewDetailUrl` → `detailListRule` 取节点 → 逐项 id/avatar/name/badge/content；`detailContentRule` 是内容协议，按 JSON 解析 text/img/audio/time/likeCount/replyCount/replyToName，非 JSON 回落纯文本；空内容丢弃、avatar 归一、`-` 前缀倒序、缺 `detailListRule` 明确报因。端点 `POST /api/books/reviews`（契约 161→162）。统计徽章/回复层/翻页/写操作不在本刀范围 | 配了 `ruleReview.detailListRule` 的书源，服务端可**只读**取段评详情（`POST /api/books/reviews`，传入解析后的详情地址）；**阅读器已接入该 API**（2026-11-14：段评浮层 = `features/reader/reviews/`，入口在选中浮层与正文右键，地址从书源 `reviewDetailUrl`/`reviewSummaryUrl` 读，没配规则的源平静提示「这个书源没有段评」而不是报错）。判据：`ChapterReviewTest`（字段映射/内容协议 JSON 与回落/纯图保留/倒序/缺规则报因，7 项）+ `ApiRoutesHttpTest`（路由 400/404）。导入告警与 §4/§6 文案已同步 |
+
+## 5. 归属、许可与随包数据（"哪些内容是我们的"）
+
+| 内容 | 归属 | 依据 |
+| :--- | :--- | :--- |
+| `app/`、`web/` 全部代码 | **本项目自写**。上游是**语义参照**：规则 DSL 求值口径、`checkKeyWord` 体检方式、书源字段分组 | `README.md` 末段「不是 fork，代码全部自写」；参照基准 `github.com/gedoor/legado` |
+| **LICENSE = GPL-3.0-or-later** | 继承自上游规则生态的许可口径，**不是可选项**：本项目读的是 Legado 书源格式，README/package.json 的 license 字段与 LICENSE 文件三处必须同号（由 `tools/verify/opensource-hygiene-check.mjs` 核） | `LICENSE`、`package.json` |
+| 随包的 **26 条 TXT 分章规则**（`app/src/main/resources/assets/txtTocRule.json`） | **来自上游默认表**（不是我们写的），逐条按 Kotlin 侧语义对齐；用户自建的规则另存、可删 | `localbook/TxtTocRule.kt`（"内置那 26 条来自上游"）、`delete()`（随包那 26 条删不掉） |
+| 备份包加解密口径 | **逐字照上游** `help/storage/BackupAES.kt`：`AES/ECB/PKCS5Padding`，密钥 = 密码 MD5 的**小写十六进制串前 16 个字符**的 ASCII 字节（不是 16 字节摘要） | `backup/BackupImporter.kt` 的 `BackupAes`（`keyOf` / `decryptBase64`） |
+| 打分选规则口径 | 照抄上游 `TextFile.getTocRule()`：同一份正文逐条跑、只比命中条数、"多不出 N 条就不换"；我们额外补了"开头那一章被吞成前言"的排除 | `localbook/TxtTocRule.kt` 的 `getTocRule()` / `missesFirstHeading()`（开头章节漏判） |
+| `hectorqin/reader` | **不得引入任何代码**（AGPL-3.0 的网络服务条款与本项目 GPL-3.0 不等价），只作交互参考 | `README.md` 末段参照表 |
+| 第三方**依赖**（不是我们写的，许可证各异，构建时按坐标拉取） | Jsoup（HTML 选择）、`com.jayway.jsonpath`（JSONPath）、`cn.wanghaomiao.xpath`（XPath）、Rhino（JS 沙箱）、Ktor 3.4 + CIO、kotlinx-serialization、SQLite JDBC、Vite / React 19 / workbox | 坐标在 `app/build.gradle` 与 `web/package.json`；界面「关于」页另列一份给人看的名单（`web/src/pages/AboutPage.tsx` 的 `THIRD_PARTY` / `REFERENCED`） |
+| 第三方**运行时服务**：Edge-TTS 走微软公开合成端点 | 属于外部服务调用，**仓库不含其代码**；握手版本可用环境变量改（微软改协议时免重编译） | `LEGADO_EDGE_TTS_CHROMIUM_VERSION`（见 `.env.example` 尾部） |
+| 书源内容本身 | **仓库不含任何书源与书籍内容** | 实测：跟踪文件里出现的外部站点全是 `example.com` / `src1.com` 这类占位域（`git grep -o -E "https?://…"`），跑不出结果属于预期 |
+
+## 6. 已知的"跑不通"，说清楚而不是藏起来
+
+1. **需要执行 JS 过挑战/风控的站点**：服务端没有真浏览器，正文与目录都可能拿不到 → 体检给 `needs_webview`（§4 第一条），不是停用的理由。
+2. **`ruleReview` 类书源的统计/回复/互动**：段评详情列表已只读支持（§4.1），但段落徽章数、子评论与发帖/点赞仍为空（§4）。
+3. **依赖白名单外 Java 类的 `jsLib`**：`Packages` / `JavaImporter` 只提供声明的类，Java 反射被禁用；取不到的类表现为 `undefined`，通常是某个字段恒空而不是报错。
+4. **顶层没配 `searchUrl` 的源**：只能当发现页用，界面单列「未配搜索」一档，**不计入"连不上"**，也不参与一键停用/删除；`bookSourceUrl` 不是 HTTP/HTTPS 的源仍实跑搜索，其他检查通过但源地址无法校验时单列「无法校验」（`uncheckable`），同样不进失效集合（`source/SourceHealth.kt` 的 `probe()`、`web/src/lib/sourceGrouping.ts`）。
+5. **纯前端渲染的登录页**：内置反代浏览器帮不上（表单挂在框架里、或先要过挑战），要改填表或粘 Cookie。
+6. **跨书源的"同一本书"身份**：只能是书名 + 作者，章节坐标只能是标题 —— 换源时 `sourceId + bookUrl` 两个都会变。这条目前只在前端有实现与判据，服务端侧没有对应实现。
+7. **`java.t2s` / `java.s2t`（繁简转换）已实现**（2026-11-16）：表与前端「简繁转换」设置同一份（OpenCC，`tools/gen-script-dict.mjs` 生成 `rules/ScriptConvert.kt` 用的 `/dict/opencc.txt`），词组最长匹配 + s2t 收尾过台港字形表。此前为零实现：脚本调用直接失败，依赖它做繁简转换的正文/目录规则整章拿不到。2026-11-13 按本机 5,600 条源实测：30 / 7 条源使用（11 条在 `ruleContent` 正文级）；证据与计数口径见 `docs/research/研究-书源JS与字段缺口实测-2026-11-13.md`。
+8. **备份导入仍有字段未保留**：书源 `customOrder` 与分组 `order` 已映射到 `sort_order`，本机已有排序优先保留；替换规则 `scopeSource` 布尔标记仍未保留（它控制上游书源导入时的 JSON 替换，不是 `scope` / `excludeScope` 的书源范围筛选）。字段级矩阵见 `docs/engineering/audit/BACKUP_MATRIX.md` §4。
+9. **批量取正文（`ruleContent.contentBatch` / `maxBatchSize`）只透传、不执行**（2026-12-10 收口）：字段会原样进 JS（`source.ruleContent.contentBatch` 读得到），但服务端既不会拿一批章节去调脚本，也没有上游那个 `java.cacheContent(chapter, content)` 回存桥 —— 脚本里调它得到 `undefined`，依赖它的源会取不到正文。导入时会点名告警。上游是 2026-09-07 才引入（PR #1184），本机 7,441 条源里这两个字段目前 0 条。判据：`RuleRunnerExtendedTest`「contentBatch is passed through to JS but cacheContent is not implemented」与 `SourceCodecTest`「warns about contentBatch being passed through but never executed」。
+
+### 6.1 字段级：配了也不执行
+
+下面这些字段**能导入、能在编辑器里改、也原样存着**，但服务端没有任何读取点。语料数是 7,441 条真实书源里
+该字段有非空值的源数（2026-12-08 实测，口径见 `docs/research/研究-书源字段全量对账-2026-12-08.md`）。
+
+| 字段 | 语料 | 为什么不动 |
+| --- | --- | --- |
+| `bookUrlPattern` | 1,639 | 用于「粘贴书籍链接→自动匹配书源」。本服务端没有这个入口：`SourcesRoutes` 没有匹配路由，`ShelfRoutes` 的 `POST /bookshelf` 要求调用方先给出 `sourceId`（2026-12-09：导入会点名告警，编辑器提示语已改为「本服务端不执行」） |
+| `enabledCookieJar` | 3,741 | Cookie 由 `RuleHttp` 的 Cookie 追踪统一处理，不按源区分；该开关不生效 |
+| `respondTime` | 7,000 | 体检结果写在独立的 `source_health` 表（`SourceHealth`），不回写书源 JSON |
+| `downloadUrls` | 223 | 客户端「下载全本」规则，服务端没有下载队列（按章缓存是另一套语义；导入会告警） |
+| `canReName` | 169 | 客户端允许重命名书名的开关（服务端不限制重命名，导入会告警） |
+| `coverDecodeJs` | 1 | 无读取点 |
+| `eventListener` | 1 | Android 生命周期钩子，服务端无对应阶段 |
+| `customButton` | 1 | 客户端自定义按钮 |
+
+另外两个字段**有意不读**，不算缺口：`variableComment`（给用户看的注释）与 `lastUpdateTime`（元数据）。
+
+**已收口**（2026-12-09）：`enabledExplore`（181 源显式 `false`）不再属于本表——发现页源列表
+（`SourcesDao.listExploreSourcesFromDb`）已加谓词 `coalesce(json_extract(payload, '$.enabledExplore'), 1) <> 0`
+（缺省 true，与上游字段默认值一致），判据见 `DatabaseTest`「discovery listing skips sources with enabledExplore false」。
+另 `bookUrlPattern` / `downloadUrls` / `canReName` 三个客户端字段仍不执行，但导入时已逐条点名告警
+（`SourceCodec.scanIncompatibilities`，判据 `SourceRepositoryTest`「导入回传客户端专属字段告警」）。
+`isPay`（23 源）也已不再属于本表：`RuleRunner.chaptersImpl` 按与 `isVip` 相同的布尔语义读取
+（取不到 / `null` / `false` / `0` / `""` 都算非付费），并随章节 JSON 输出；目录元数据三件套
+（`isVolume` / `isVip` / `isPay` / `updateTime`）的**规则取值**判据见 `CompatGoldenTest`
+「toc 目录元数据：isVolume、isVip、isPay、updateTime 规则取值（L2）」。
+
+## 7. 想验证某条说法，跑这三条
+
+```bash
+# ① 某个字段服务端到底读不读
+git grep -rn "<字段名>" app/src/main/kotlin | wc -l
+# ② 体检档位是怎么定的（不发请求就定档的那一段）
+grep -n "explore_only\|no_search" app/src/main/kotlin/io/legado/source/SourceHealth.kt
+# ③ 前端判据（本文每条差异都有对应测试）
+npx tsx web/test/run-all.ts
+```
