@@ -60,3 +60,12 @@ python3 tools/diff-runner/diff_runner.py --cases fixtures \
 
 `pending-verification` 用例即使 Adapter 输出与 expected 一致也记
 UNVERIFIED：预期本身尚未经旧版参考验证，不能用实现输出反证预期。
+
+## 参考适配器（runner.py）
+
+`runner.py` 是内置参考适配器基线：CSS/XPath/JSONPath/Regex/HTTP mock/
+Legacy JS（Node vm + 宿主 mock）子集实现，跑全部语料出
+`reports/diff-2026-12-15.md/.json` 五级状态报告。它不等于旧版 legadoQ
+实测；旧版/新版真实 Adapter 按上文协议接入后，用 diff_runner.py 跑同一
+语料，口径一致。pending-verification 与 notes 标 UNVERIFIED 的用例单列
+UNVERIFIED，不计入通过率。

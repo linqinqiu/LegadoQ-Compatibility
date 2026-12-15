@@ -1,0 +1,4336 @@
+{
+  "total": {
+    "UNSUPPORTED": 45,
+    "PASS": 153,
+    "UNVERIFIED": 63,
+    "EXPECTED-DIFF": 2,
+    "REGRESSION": 2
+  },
+  "rows": [
+    {
+      "case_id": "cbz-001",
+      "category": "cbz",
+      "name": "CBZ 图片自然排序（1,2,10 而非 1,10,2）",
+      "compatibility": "pending-verification",
+      "expected": {
+        "value": {
+          "page_order": [
+            "001.jpg",
+            "002.jpg",
+            "010.jpg"
+          ],
+          "cover": "cover.jpg"
+        }
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category cbz"
+    },
+    {
+      "case_id": "cbz-002",
+      "category": "cbz",
+      "name": "CBZ ComicInfo 元数据读取",
+      "compatibility": "pending-verification",
+      "expected": {
+        "value": {
+          "title": "合成漫画",
+          "author": "作者甲",
+          "page_count": 1
+        }
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category cbz"
+    },
+    {
+      "case_id": "cbz-003",
+      "category": "cbz",
+      "name": "CBZ 路径穿越条目被拒绝（安全）",
+      "compatibility": "required",
+      "expected": {
+        "value": {
+          "accepted": [
+            "001.jpg"
+          ],
+          "rejected": [
+            "../../evil.jpg",
+            "/abs.jpg"
+          ],
+          "blocked": true
+        }
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category cbz"
+    },
+    {
+      "case_id": "css-001",
+      "category": "css",
+      "name": "CSS 提取正文段落",
+      "compatibility": "required",
+      "expected": {
+        "value": [
+          "正文一",
+          "正文二"
+        ]
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "正文一",
+          "正文二"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "css-002",
+      "category": "css",
+      "name": "按 id 提取标题",
+      "compatibility": "required",
+      "expected": {
+        "value": "山外山"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "山外山"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "css-003",
+      "category": "css",
+      "name": "提取链接 href",
+      "compatibility": "required",
+      "expected": {
+        "value": "https://css.example/ch/2"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "https://css.example/ch/2"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "css-004",
+      "category": "css",
+      "name": "提取图片 src",
+      "compatibility": "required",
+      "expected": {
+        "value": "https://css.example/c.jpg"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "https://css.example/c.jpg"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "css-005",
+      "category": "css",
+      "name": "列表链接文本",
+      "compatibility": "required",
+      "expected": {
+        "value": [
+          "甲章",
+          "乙章"
+        ]
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "甲章",
+          "乙章"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "css-006",
+      "category": "css",
+      "name": "列表链接地址",
+      "compatibility": "required",
+      "expected": {
+        "value": [
+          "/1",
+          "/2"
+        ]
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "/1",
+          "/2"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "css-007",
+      "category": "css",
+      "name": "nth-child 取第二项",
+      "compatibility": "required",
+      "expected": {
+        "value": "二"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "二"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "css-008",
+      "category": "css",
+      "name": "子组合器",
+      "compatibility": "required",
+      "expected": {
+        "value": "直达"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "直达"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "css-009",
+      "category": "css",
+      "name": "后代组合器",
+      "compatibility": "required",
+      "expected": {
+        "value": [
+          "直达",
+          "嵌套"
+        ]
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "直达",
+          "嵌套"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "css-010",
+      "category": "css",
+      "name": "属性选择器",
+      "compatibility": "required",
+      "expected": {
+        "value": "正文"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "正文"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "css-011",
+      "category": "css",
+      "name": "无匹配返回空列表",
+      "compatibility": "required",
+      "expected": {
+        "value": []
+      },
+      "status": "PASS",
+      "actual": {
+        "value": []
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "css-012",
+      "category": "css",
+      "name": "备选规则首空取次",
+      "compatibility": "required",
+      "expected": {
+        "value": "备用标题"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "备用标题"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "css-013",
+      "category": "css",
+      "name": "备选规则首有取首",
+      "compatibility": "required",
+      "expected": {
+        "value": "主标题"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "主标题"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "css-014",
+      "category": "css",
+      "name": "嵌套文本合并",
+      "compatibility": "required",
+      "expected": {
+        "value": "甲乙丙"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "甲乙丙"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "css-015",
+      "category": "css",
+      "name": "提取内层 HTML",
+      "compatibility": "required",
+      "expected": {
+        "value": "<p>甲</p>"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "<p>甲</p>"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "css-016",
+      "category": "css",
+      "name": "多 class 命中",
+      "compatibility": "required",
+      "expected": {
+        "value": "命中"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "命中"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "css-017",
+      "category": "css",
+      "name": "相邻兄弟",
+      "compatibility": "required",
+      "expected": {
+        "value": "首段"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "首段"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "css-018",
+      "category": "css",
+      "name": "not 伪类",
+      "compatibility": "required",
+      "expected": {
+        "value": "保留"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "保留"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "css-019",
+      "category": "css",
+      "name": "data 属性",
+      "compatibility": "required",
+      "expected": {
+        "value": "42"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "42"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "css-020",
+      "category": "css",
+      "name": "first-child",
+      "compatibility": "required",
+      "expected": {
+        "value": "首"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "首"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "css-021",
+      "category": "css",
+      "name": "last-child",
+      "compatibility": "required",
+      "expected": {
+        "value": "末"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "末"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "css-022",
+      "category": "css",
+      "name": "空HTML无匹配",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": []
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": []
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "css-023",
+      "category": "css",
+      "name": "畸形HTML未闭合标签",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": [
+          "甲",
+          "乙"
+        ]
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": [
+          "甲",
+          "乙"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "css-024",
+      "category": "css",
+      "name": "组合规则&&拼接",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": "书名作者"
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": "书名作者"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "css-025",
+      "category": "css",
+      "name": "组合规则%%交错",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": [
+          "一",
+          "甲",
+          "二",
+          "乙"
+        ]
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": [
+          "一",
+          "甲",
+          "二",
+          "乙"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "css-026",
+      "category": "css",
+      "name": "缺失属性",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": []
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": []
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "css-027",
+      "category": "css",
+      "name": "实体编码文本",
+      "compatibility": "required",
+      "expected": {
+        "value": "&<标签>"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "&<标签>"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "css-028",
+      "category": "css",
+      "name": "超长文本节点",
+      "compatibility": "required",
+      "expected": {
+        "value_length": 5000
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "css-029",
+      "category": "css",
+      "name": "非法选择器",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "error": true
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "css attr [[[bad"
+    },
+    {
+      "case_id": "css-030",
+      "category": "css",
+      "name": "空白归一",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": "甲 乙"
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": [
+          "  甲\n  乙  "
+        ]
+      },
+      "detail": "value: '  甲\\n  乙  ' != expected '甲 乙'",
+      "matched": false
+    },
+    {
+      "case_id": "css-031",
+      "category": "css",
+      "name": "嵌套同名标签",
+      "compatibility": "required",
+      "expected": {
+        "value": "深"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "深"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "css-032",
+      "category": "css",
+      "name": "属性子串匹配",
+      "compatibility": "required",
+      "expected": {
+        "value": "一"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "一"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "css-033",
+      "category": "css",
+      "name": "空规则",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": []
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "error": true,
+        "error_message": "css parse: empty selector"
+      },
+      "detail": "value: None != expected []",
+      "matched": false
+    },
+    {
+      "case_id": "epub-001",
+      "category": "epub",
+      "name": "EPUB2：OPF 元数据与 spine 顺序",
+      "compatibility": "pending-verification",
+      "expected": {
+        "value": {
+          "title": "合成书名",
+          "author": "作者甲",
+          "chapter_count": 2,
+          "chapter_order": [
+            "ch1.xhtml",
+            "ch2.xhtml"
+          ]
+        }
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category epub"
+    },
+    {
+      "case_id": "epub-002",
+      "category": "epub",
+      "name": "EPUB3：nav 文档目录与固定布局标记",
+      "compatibility": "pending-verification",
+      "expected": {
+        "value": {
+          "title": "合成书名三",
+          "toc": [
+            "第1章",
+            "第2章"
+          ],
+          "fixed_layout": false
+        }
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category epub"
+    },
+    {
+      "case_id": "epub-003",
+      "category": "epub",
+      "name": "EPUB 目录层级与图片资源引用",
+      "compatibility": "pending-verification",
+      "expected": {
+        "value": {
+          "toc_depth": 2,
+          "cover": "images/cover.jpg",
+          "chapter_image_count": 1
+        }
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category epub"
+    },
+    {
+      "case_id": "epub-004",
+      "category": "epub",
+      "name": "EPUB 异常文件：缺 OPF 给明确错误不崩溃",
+      "compatibility": "pending-verification",
+      "expected": {},
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category epub"
+    },
+    {
+      "case_id": "http-001",
+      "category": "http",
+      "name": "重定向后取正文（合成）",
+      "compatibility": "required",
+      "expected": {
+        "final_url": "https://http.example/new"
+      },
+      "status": "PASS",
+      "actual": {
+        "status": 302,
+        "final_url": "https://http.example/new"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "http-002",
+      "category": "http",
+      "name": "GET 200 正文",
+      "compatibility": "required",
+      "expected": {
+        "status": 200,
+        "body": "<h1>甲书</h1>"
+      },
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "body": "<h1>甲书</h1>",
+        "charset": "utf-8"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "http-003",
+      "category": "http",
+      "name": "POST 表单",
+      "compatibility": "required",
+      "expected": {
+        "status": 200,
+        "body": "结果甲"
+      },
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "body": "结果甲",
+        "echo_headers": {
+          "Content-Type": "application/x-www-form-urlencoded"
+        }
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "http-004",
+      "category": "http",
+      "name": "POST JSON",
+      "compatibility": "required",
+      "expected": {
+        "status": 200,
+        "json": {
+          "ok": true
+        }
+      },
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "body": "{\"ok\":true}",
+        "json": {
+          "ok": true
+        },
+        "echo_headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "http-005",
+      "category": "http",
+      "name": "自定义 Header 透传",
+      "compatibility": "required",
+      "expected": {
+        "echo_headers": {
+          "X-Test": "1",
+          "User-Agent": "Synthetic/1.0"
+        }
+      },
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "echo_headers": {
+          "X-Test": "1",
+          "User-Agent": "Synthetic/1.0"
+        }
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "http-006",
+      "category": "http",
+      "name": "Referer 头",
+      "compatibility": "required",
+      "expected": {
+        "body": "第二章"
+      },
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "body": "第二章",
+        "echo_headers": {
+          "Referer": "https://http.example/ch/1"
+        }
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "http-007",
+      "category": "http",
+      "name": "Set-Cookie 保存",
+      "compatibility": "required",
+      "expected": {
+        "cookies": {
+          "sid": "s1"
+        }
+      },
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "cookies": {
+          "sid": "s1"
+        }
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "http-008",
+      "category": "http",
+      "name": "Cookie 回送",
+      "compatibility": "required",
+      "expected": {
+        "body": "已登录"
+      },
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "body": "已登录"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "http-009",
+      "category": "http",
+      "name": "301 重定向",
+      "compatibility": "required",
+      "expected": {
+        "final_url": "https://http.example/new"
+      },
+      "status": "PASS",
+      "actual": {
+        "status": 301,
+        "final_url": "https://http.example/new"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "http-010",
+      "category": "http",
+      "name": "相对重定向",
+      "compatibility": "required",
+      "expected": {
+        "final_url": "https://http.example/c"
+      },
+      "status": "PASS",
+      "actual": {
+        "status": 302,
+        "final_url": "https://http.example/c"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "http-011",
+      "category": "http",
+      "name": "404 错误码",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "status": 404,
+        "error": "http_404"
+      },
+      "status": "PASS",
+      "actual": {
+        "status": 404,
+        "error": "http_404",
+        "body": "not found"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "http-012",
+      "category": "http",
+      "name": "500 错误码",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "status": 500,
+        "error": "http_500"
+      },
+      "status": "PASS",
+      "actual": {
+        "status": 500,
+        "error": "http_500",
+        "body": "err"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "http-013",
+      "category": "http",
+      "name": "GBK 编码声明",
+      "compatibility": "required",
+      "expected": {
+        "body_text": "甲书",
+        "charset": "gbk"
+      },
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "body_text": "甲书",
+        "body": "甲书",
+        "charset": "gbk"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "http-014",
+      "category": "http",
+      "name": "UTF-8 无声明",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "body_text": "甲书"
+      },
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "body_text": "甲书",
+        "body": "甲书"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "http-015",
+      "category": "http",
+      "name": "分页参数",
+      "compatibility": "required",
+      "expected": {
+        "body": "第2页",
+        "page": 2
+      },
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "body": "第2页",
+        "page": 2
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "http-016",
+      "category": "http",
+      "name": "GZIP 响应",
+      "compatibility": "required",
+      "expected": {
+        "body_text": "解压正文"
+      },
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "body_text": "解压正文",
+        "body": "解压正文",
+        "echo_headers": {
+          "Accept-Encoding": "gzip"
+        }
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "http-017",
+      "category": "http",
+      "name": "超时",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "error": "timeout"
+      },
+      "status": "PASS",
+      "actual": {
+        "error": "timeout"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "http-018",
+      "category": "http",
+      "name": "跨域重定向 Cookie 隔离",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "final_url": "https://b.example/",
+        "cookies_sent_to_b": {}
+      },
+      "status": "PASS",
+      "actual": {
+        "status": 302,
+        "final_url": "https://b.example/",
+        "cookies_sent_to_b": {}
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "http-019",
+      "category": "http",
+      "name": "查询参数编码",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "echo_query": "key=%E7%94%B2+%E4%B9%A6"
+      },
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "echo_query": "key=%E7%94%B2+%E4%B9%A6"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "http-020",
+      "category": "http",
+      "name": "HEAD 请求",
+      "compatibility": "required",
+      "expected": {
+        "status": 200,
+        "body": ""
+      },
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "body": ""
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "http-021",
+      "category": "http",
+      "name": "空响应体",
+      "compatibility": "required",
+      "expected": {
+        "status": 204,
+        "body": ""
+      },
+      "status": "PASS",
+      "actual": {
+        "status": 204,
+        "body": ""
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "http-022",
+      "category": "http",
+      "name": "404错误码",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "error": true
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "status": 404,
+        "error": "http_404",
+        "body": "not found"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "http-023",
+      "category": "http",
+      "name": "500重试后成功",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "body": "ok"
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "status": 200,
+        "body": "ok"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "http-024",
+      "category": "http",
+      "name": "GBK编码响应",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "body": "中文"
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "status": 200,
+        "body_text": "中文",
+        "body": "中文",
+        "charset": "GBK"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "http-025",
+      "category": "http",
+      "name": "无charset兜底",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "body": "中文"
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "status": 200,
+        "body_text": "中文",
+        "body": "中文"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "http-026",
+      "category": "http",
+      "name": "Cookie隔离跨源",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "cookie_sent": false
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "cookie_sent": false
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "http-027",
+      "category": "http",
+      "name": "重定向链超限",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "error": true
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "status": 302,
+        "final_url": "https://http.example/loop",
+        "error": true
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "http-028",
+      "category": "http",
+      "name": "SSRF内网拦截",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "blocked": true
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "blocked": true
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "http-029",
+      "category": "http",
+      "name": "POST表单编码",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "body_contains": "key="
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "body_contains": "key=%E4%B8%AD%E6%96%87+%E8%AF%8D"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "http-030",
+      "category": "http",
+      "name": "超大响应截断",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "truncated_or_error": true
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "status": 200,
+        "truncated_or_error": true
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "http-031",
+      "category": "http",
+      "name": "空响应体",
+      "compatibility": "required",
+      "expected": {
+        "body": ""
+      },
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "body": ""
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "http-032",
+      "category": "http",
+      "name": "Header大小写",
+      "compatibility": "required",
+      "expected": {
+        "charset": "UTF-8"
+      },
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "charset": "UTF-8"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "http-033",
+      "category": "http",
+      "name": "相对重定向",
+      "compatibility": "required",
+      "expected": {
+        "final_url": "https://http.example/c"
+      },
+      "status": "PASS",
+      "actual": {
+        "status": 301,
+        "final_url": "https://http.example/c"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "jsonpath-001",
+      "category": "jsonpath",
+      "name": "JSONPath 提取书名列表",
+      "compatibility": "required",
+      "expected": {
+        "value": [
+          "甲书",
+          "乙书"
+        ]
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "甲书",
+          "乙书"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "jsonpath-002",
+      "category": "jsonpath",
+      "name": "根字段",
+      "compatibility": "required",
+      "expected": {
+        "value": "甲书"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "甲书"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "jsonpath-003",
+      "category": "jsonpath",
+      "name": "嵌套字段",
+      "compatibility": "required",
+      "expected": {
+        "value": "作者甲"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "作者甲"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "jsonpath-004",
+      "category": "jsonpath",
+      "name": "数组下标",
+      "compatibility": "required",
+      "expected": {
+        "value": "一章"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "一章"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "jsonpath-005",
+      "category": "jsonpath",
+      "name": "负下标末项",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": "三章"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "三章"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "jsonpath-006",
+      "category": "jsonpath",
+      "name": "通配列表",
+      "compatibility": "required",
+      "expected": {
+        "value": [
+          "/1",
+          "/2",
+          "/3"
+        ]
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "/1",
+          "/2",
+          "/3"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "jsonpath-007",
+      "category": "jsonpath",
+      "name": "切片",
+      "compatibility": "required",
+      "expected": {
+        "value": [
+          "一章",
+          "二章"
+        ]
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "一章",
+          "二章"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "jsonpath-008",
+      "category": "jsonpath",
+      "name": "过滤布尔",
+      "compatibility": "required",
+      "expected": {
+        "value": [
+          "二章"
+        ]
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "二章"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "jsonpath-009",
+      "category": "jsonpath",
+      "name": "过滤不等",
+      "compatibility": "required",
+      "expected": {
+        "value": [
+          "一章",
+          "三章"
+        ]
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "一章",
+          "三章"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "jsonpath-010",
+      "category": "jsonpath",
+      "name": "递归下降标题",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": [
+          "甲书",
+          "一章",
+          "二章",
+          "三章"
+        ]
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "甲书",
+          "一章",
+          "二章",
+          "三章"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "jsonpath-011",
+      "category": "jsonpath",
+      "name": "标签列表",
+      "compatibility": "required",
+      "expected": {
+        "value": [
+          "玄幻",
+          "连载"
+        ]
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "玄幻",
+          "连载"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "jsonpath-012",
+      "category": "jsonpath",
+      "name": "数值字段",
+      "compatibility": "required",
+      "expected": {
+        "value": 3
+      },
+      "status": "PASS",
+      "actual": {
+        "value": 3
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "jsonpath-013",
+      "category": "jsonpath",
+      "name": "缺失字段空列表",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": []
+      },
+      "status": "EXPECTED-DIFF",
+      "actual": {
+        "value": null
+      },
+      "detail": "value: None != expected []",
+      "matched": false
+    },
+    {
+      "case_id": "jsonpath-014",
+      "category": "jsonpath",
+      "name": "联合下标",
+      "compatibility": "required",
+      "expected": {
+        "value": [
+          "一章",
+          "三章"
+        ]
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "一章",
+          "三章"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "jsonpath-015",
+      "category": "jsonpath",
+      "name": "长度函数",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": 3
+      },
+      "status": "PASS",
+      "actual": {
+        "value": 3
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "jsonpath-016",
+      "category": "jsonpath",
+      "name": "根对象字段集",
+      "compatibility": "required",
+      "expected": {
+        "value": {
+          "total": 3,
+          "tags": [
+            "玄幻",
+            "连载"
+          ]
+        }
+      },
+      "status": "PASS",
+      "actual": {
+        "value": {
+          "total": 3,
+          "tags": [
+            "玄幻",
+            "连载"
+          ]
+        }
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "jsonpath-017",
+      "category": "jsonpath",
+      "name": "缺失字段",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": null
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": null
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "jsonpath-018",
+      "category": "jsonpath",
+      "name": "空数组通配",
+      "compatibility": "required",
+      "expected": {
+        "value": []
+      },
+      "status": "PASS",
+      "actual": {
+        "value": []
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "jsonpath-019",
+      "category": "jsonpath",
+      "name": "下标越界",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": null
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": null
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "jsonpath-020",
+      "category": "jsonpath",
+      "name": "深层嵌套",
+      "compatibility": "required",
+      "expected": {
+        "value": "深"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "深"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "jsonpath-021",
+      "category": "jsonpath",
+      "name": "null值字段",
+      "compatibility": "required",
+      "expected": {
+        "value": null
+      },
+      "status": "PASS",
+      "actual": {
+        "value": null
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "jsonpath-022",
+      "category": "jsonpath",
+      "name": "类型混合数组",
+      "compatibility": "required",
+      "expected": {
+        "value": [
+          1,
+          "二",
+          true,
+          null
+        ]
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          1,
+          "二",
+          true,
+          null
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "jsonpath-023",
+      "category": "jsonpath",
+      "name": "递归下降空",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": []
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": []
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "jsonpath-024",
+      "category": "jsonpath",
+      "name": "非法JSONPath",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "error": true
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "error": true,
+        "error_message": "jsonpath .["
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "jsonpath-025",
+      "category": "jsonpath",
+      "name": "根节点",
+      "compatibility": "required",
+      "expected": {
+        "value": {
+          "a": 1
+        }
+      },
+      "status": "PASS",
+      "actual": {
+        "value": {
+          "a": 1
+        }
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "jsonpath-026",
+      "category": "jsonpath",
+      "name": "键含特殊字符",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": 2
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": 2
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-001",
+      "category": "legacy-js",
+      "name": "宿主变量 result 透传",
+      "compatibility": "required",
+      "expected": {
+        "value": "样本正文"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "样本正文"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-002",
+      "category": "legacy-js",
+      "name": "baseUrl 变量",
+      "compatibility": "required",
+      "expected": {
+        "value": "https://legacy.example/book"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "https://legacy.example/book"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-003",
+      "category": "legacy-js",
+      "name": "page 变量参与拼接",
+      "compatibility": "required",
+      "expected": {
+        "value": "https://legacy.example/list?page=2"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "https://legacy.example/list?page=2"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-004",
+      "category": "legacy-js",
+      "name": "key 搜索词",
+      "compatibility": "required",
+      "expected": {
+        "value": "甲书"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "甲书"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-005",
+      "category": "legacy-js",
+      "name": "result 字符串处理",
+      "compatibility": "required",
+      "expected": {
+        "value": "正文"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "正文"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-006",
+      "category": "legacy-js",
+      "name": "result 替换",
+      "compatibility": "required",
+      "expected": {
+        "value": "正文"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "正文"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-007",
+      "category": "legacy-js",
+      "name": "顶级 return",
+      "compatibility": "required",
+      "expected": {
+        "value": "正文!"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "正文!"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-008",
+      "category": "legacy-js",
+      "name": "数组 map join",
+      "compatibility": "required",
+      "expected": {
+        "value": "甲,乙"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "甲,乙"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-009",
+      "category": "legacy-js",
+      "name": "数组过滤长度",
+      "compatibility": "required",
+      "expected": {
+        "value": 2
+      },
+      "status": "PASS",
+      "actual": {
+        "value": 2
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-010",
+      "category": "legacy-js",
+      "name": "对象字段访问",
+      "compatibility": "required",
+      "expected": {
+        "value": "甲书/作者甲"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "甲书/作者甲"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-011",
+      "category": "legacy-js",
+      "name": "chapter 字段",
+      "compatibility": "required",
+      "expected": {
+        "value": "第一章"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "第一章"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-012",
+      "category": "legacy-js",
+      "name": "source 字段",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": "合成源"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "合成源"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-013",
+      "category": "legacy-js",
+      "name": "数字整数拼接",
+      "compatibility": "required",
+      "expected": {
+        "value": "offset=40"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "offset=40"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-014",
+      "category": "legacy-js",
+      "name": "条件分支",
+      "compatibility": "required",
+      "expected": {
+        "value": "first"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "first"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-015",
+      "category": "legacy-js",
+      "name": "异常捕获",
+      "compatibility": "required",
+      "expected": {
+        "value": "caught"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "caught"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-016",
+      "category": "legacy-js",
+      "name": "未捕获异常",
+      "compatibility": "allowed-diff",
+      "expected": {},
+      "status": "PASS",
+      "actual": {
+        "error": true,
+        "error_message": "boom"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-017",
+      "category": "legacy-js",
+      "name": "JSON parse",
+      "compatibility": "required",
+      "expected": {
+        "value": "甲书"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "甲书"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-018",
+      "category": "legacy-js",
+      "name": "JSON stringify",
+      "compatibility": "required",
+      "expected": {
+        "value": "{\"a\":1}"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "{\"a\":1}"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-019",
+      "category": "legacy-js",
+      "name": "encodeURIComponent",
+      "compatibility": "required",
+      "expected": {
+        "value": "%E7%94%B2%20%E4%B9%A6"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "%E7%94%B2%20%E4%B9%A6"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-020",
+      "category": "legacy-js",
+      "name": "java.base64Encode",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": "55Sy5Lmm"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "55Sy5Lmm"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-021",
+      "category": "legacy-js",
+      "name": "java.base64Decode",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": "甲书"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "甲书"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-022",
+      "category": "legacy-js",
+      "name": "java.md5Encode",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": "900150983cd24fb0d6963f7d28e17f72"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "900150983cd24fb0d6963f7d28e17f72"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-023",
+      "category": "legacy-js",
+      "name": "java.hexEncodeToString",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": "6162"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "6162"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-024",
+      "category": "legacy-js",
+      "name": "java.encodeURI",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": "%E7%94%B2%20%E4%B9%A6"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "%E7%94%B2%20%E4%B9%A6"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-025",
+      "category": "legacy-js",
+      "name": "java.t2s 繁转简",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": "繁体"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "繁体"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-026",
+      "category": "legacy-js",
+      "name": "java.s2t 简转繁",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": "繁體"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "繁體"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-027",
+      "category": "legacy-js",
+      "name": "java.randomUUID 格式",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "matches_regex": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "2e7b2fa9-91b2-4c3f-b1c2-1b34461ddffa"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-028",
+      "category": "legacy-js",
+      "name": "java.ajax 合成响应",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": "{\"ok\":true}"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "{\"ok\":true}"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-029",
+      "category": "legacy-js",
+      "name": "cache put/get",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": "v"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "v"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-030",
+      "category": "legacy-js",
+      "name": "cookie get 合成",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": "s1"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "s1"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-031",
+      "category": "legacy-js",
+      "name": "Packages 白名单外 undefined",
+      "compatibility": "required",
+      "expected": {
+        "value": "undefined"
+      },
+      "status": "REGRESSION",
+      "actual": {
+        "value": "function"
+      },
+      "detail": "value: 'function' != expected 'undefined'",
+      "matched": false
+    },
+    {
+      "case_id": "legacy-js-032",
+      "category": "legacy-js",
+      "name": "java.digestHex MD5",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": "900150983cd24fb0d6963f7d28e17f72"
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": "900150983cd24fb0d6963f7d28e17f72"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-033",
+      "category": "legacy-js",
+      "name": "java.hexEncodeToString",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": "4142"
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": "4142"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-034",
+      "category": "legacy-js",
+      "name": "java.hexDecodeToString",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": "AB"
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": "AB"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-035",
+      "category": "legacy-js",
+      "name": "java.encodeURI中文",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": "%E4%B8%AD%E6%96%87"
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": "%E4%B8%AD%E6%96%87"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-036",
+      "category": "legacy-js",
+      "name": "java.randomUUID格式",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "pattern": "^[0-9a-f-]{36}$"
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": "72b31c30-88fa-451d-8214-dd04ebe5b69d"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-037",
+      "category": "legacy-js",
+      "name": "java.timeFormat",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": "1970-01-01 08:00:00"
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": "1970-01-01 08:00:00"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-038",
+      "category": "legacy-js",
+      "name": "java.toNumChapter",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": 123
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": 123
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-039",
+      "category": "legacy-js",
+      "name": "java.htmlFormat",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "contains": "甲"
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": "甲\n\n乙"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-040",
+      "category": "legacy-js",
+      "name": "java.getString缺失键",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": ""
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": ""
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-041",
+      "category": "legacy-js",
+      "name": "java.putVariable/getVariable",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": "v"
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": "v"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-042",
+      "category": "legacy-js",
+      "name": "java.putMemory/getFromMemory",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": "v"
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": "v"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-043",
+      "category": "legacy-js",
+      "name": "java.deleteMemory",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": null
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": null
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-044",
+      "category": "legacy-js",
+      "name": "Packages白名单内UUID",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": 36
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": 36
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-045",
+      "category": "legacy-js",
+      "name": "Packages白名单外File",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": "undefined"
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": "function"
+      },
+      "detail": "value: 'function' != expected 'undefined'",
+      "matched": false
+    },
+    {
+      "case_id": "legacy-js-046",
+      "category": "legacy-js",
+      "name": "org.jsoup解析",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": "题"
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": "题"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-047",
+      "category": "legacy-js",
+      "name": "Reload返回字符串",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": "function"
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": "function"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-048",
+      "category": "legacy-js",
+      "name": "put全局函数",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": "function"
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": "function"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-049",
+      "category": "legacy-js",
+      "name": "cookie全局对象",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": "object"
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": "object"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-050",
+      "category": "legacy-js",
+      "name": "environment全局",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": "object"
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": "object"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-051",
+      "category": "legacy-js",
+      "name": "JSON.parse对象透传",
+      "compatibility": "required",
+      "expected": {
+        "value": "甲书"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "甲书"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-052",
+      "category": "legacy-js",
+      "name": "JSON.parse非法文本",
+      "compatibility": "required",
+      "expected": {
+        "value": "caught"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "caught"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-053",
+      "category": "legacy-js",
+      "name": "顶级return",
+      "compatibility": "required",
+      "expected": {
+        "value": 3
+      },
+      "status": "PASS",
+      "actual": {
+        "value": 3
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-054",
+      "category": "legacy-js",
+      "name": "@js:前缀剥离",
+      "compatibility": "required",
+      "expected": {
+        "value": 2
+      },
+      "status": "PASS",
+      "actual": {
+        "value": 2
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-055",
+      "category": "legacy-js",
+      "name": "无限循环超时",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "error": "timeout"
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "error": "timeout",
+        "error_message": "Script execution timed out after 500ms"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-056",
+      "category": "legacy-js",
+      "name": "深递归栈溢出",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "error": true
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "error": true,
+        "error_message": "Maximum call stack size exceeded"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-057",
+      "category": "legacy-js",
+      "name": "未定义变量",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "error": true
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "error": true,
+        "error_message": "undefinedVarXYZ is not defined"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-058",
+      "category": "legacy-js",
+      "name": "java.ajax失败返回",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": ""
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": ""
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-059",
+      "category": "legacy-js",
+      "name": "java.get响应对象形状",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": "object"
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": "object"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-060",
+      "category": "legacy-js",
+      "name": "book变量字段",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": "甲书"
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": "甲书"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-061",
+      "category": "legacy-js",
+      "name": "chapter变量字段",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": "第一章"
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": "第一章"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-062",
+      "category": "legacy-js",
+      "name": "source变量字段",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": "object"
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": "object"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-js-063",
+      "category": "legacy-js",
+      "name": "java.t2s繁简",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": "繁体"
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": "繁体"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "legacy-json-001",
+      "category": "legacy-json",
+      "name": "搜索书籍：列表规则提取书名/作者/详情链接",
+      "compatibility": "pending-verification",
+      "expected": {
+        "value": [
+          {
+            "name": "合成书名甲",
+            "author": "作者甲",
+            "bookUrl": "https://books.example/book/1"
+          },
+          {
+            "name": "合成书名乙",
+            "author": "作者乙",
+            "bookUrl": "https://books.example/book/2"
+          }
+        ]
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category legacy-json"
+    },
+    {
+      "case_id": "legacy-json-002",
+      "category": "legacy-json",
+      "name": "发现书籍：分类列表与分页变量",
+      "compatibility": "pending-verification",
+      "expected": {
+        "value": [
+          {
+            "name": "合成书名甲",
+            "bookUrl": "https://books.example/book/1"
+          },
+          {
+            "name": "合成书名乙",
+            "bookUrl": "https://books.example/book/2"
+          }
+        ]
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category legacy-json"
+    },
+    {
+      "case_id": "legacy-json-003",
+      "category": "legacy-json",
+      "name": "书籍详情：简介/封面/最新章节提取",
+      "compatibility": "pending-verification",
+      "expected": {
+        "value": {
+          "name": "合成书名甲",
+          "author": "作者甲",
+          "intro": "这是一段合成简介。",
+          "coverUrl": "https://books.example/img/1.jpg",
+          "lastChapter": "第3章 合成",
+          "tocUrl": "https://books.example/book/1/toc"
+        }
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category legacy-json"
+    },
+    {
+      "case_id": "legacy-json-004",
+      "category": "legacy-json",
+      "name": "目录获取：章节标题/链接/顺序保持",
+      "compatibility": "pending-verification",
+      "expected": {
+        "value": [
+          {
+            "name": "第1章 起",
+            "url": "https://books.example/book/1/1"
+          },
+          {
+            "name": "第2章 承",
+            "url": "https://books.example/book/1/2"
+          },
+          {
+            "name": "第3章 合",
+            "url": "https://books.example/book/1/3"
+          }
+        ]
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category legacy-json"
+    },
+    {
+      "case_id": "legacy-json-005",
+      "category": "legacy-json",
+      "name": "正文获取：段落拼接与下一页链接",
+      "compatibility": "pending-verification",
+      "expected": {
+        "value": {
+          "content": "合成正文第一段。\n合成正文第二段。",
+          "nextContentUrl": "https://books.example/book/1/1_2"
+        }
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category legacy-json"
+    },
+    {
+      "case_id": "legacy-json-006",
+      "category": "legacy-json",
+      "name": "变量与模板：searchUrl 中 key/page 编码替换",
+      "compatibility": "pending-verification",
+      "expected": {
+        "value": "https://books.example/search?q=%E5%90%88%E6%88%90%20%E4%B9%A6%26%E5%90%8D&page=3"
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category legacy-json"
+    },
+    {
+      "case_id": "legacy-json-007",
+      "category": "legacy-json",
+      "name": "多规则组合：CSS 提取后正则清洗与替换",
+      "compatibility": "pending-verification",
+      "expected": {
+        "value": {
+          "content": "合成正文。"
+        }
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category legacy-json"
+    },
+    {
+      "case_id": "legacy-json-008",
+      "category": "legacy-json",
+      "name": "缺失字段与空值：可选字段缺失不报错、必填缺失给空结果",
+      "compatibility": "pending-verification",
+      "expected": {
+        "value": [
+          {
+            "name": "合成书名丙",
+            "author": "",
+            "bookUrl": "https://books.example/book/9",
+            "kind": ""
+          }
+        ]
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category legacy-json"
+    },
+    {
+      "case_id": "migration-001",
+      "category": "migration",
+      "name": "书籍与阅读进度迁移：计数与进度保真",
+      "compatibility": "pending-verification",
+      "expected": {
+        "value": {
+          "books": 3,
+          "progress_preserved": true,
+          "chapter_index": 5,
+          "char_offset": 42
+        }
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category migration"
+    },
+    {
+      "case_id": "migration-002",
+      "category": "migration",
+      "name": "书签与注释迁移：锚点不丢失",
+      "compatibility": "pending-verification",
+      "expected": {
+        "value": {
+          "bookmarks": 2,
+          "annotations": 1,
+          "anchors_resolvable": true
+        }
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category migration"
+    },
+    {
+      "case_id": "migration-003",
+      "category": "migration",
+      "name": "重复数据合并：同书源 URL 去重保留较新",
+      "compatibility": "pending-verification",
+      "expected": {
+        "value": {
+          "sources": 1,
+          "kept_name": "新名"
+        }
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category migration"
+    },
+    {
+      "case_id": "migration-004",
+      "category": "migration",
+      "name": "损坏数据库：可恢复部分迁移、不可恢复明确报错",
+      "compatibility": "pending-verification",
+      "expected": {
+        "value": {
+          "books_migrated": 4,
+          "reported_loss": 1,
+          "silent_loss": false
+        }
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category migration"
+    },
+    {
+      "case_id": "migration-005",
+      "category": "migration",
+      "name": "中断迁移：重跑幂等不产生重复",
+      "compatibility": "pending-verification",
+      "expected": {
+        "value": {
+          "after_rerun": {
+            "books": 3,
+            "chapters": 30
+          },
+          "duplicates": 0
+        }
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category migration"
+    },
+    {
+      "case_id": "migration-006",
+      "category": "migration",
+      "name": "备份与回滚：迁移前备份可完整恢复",
+      "compatibility": "pending-verification",
+      "expected": {
+        "value": {
+          "rollback_supported": true,
+          "restores_original": true
+        }
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category migration"
+    },
+    {
+      "case_id": "modern-js-001",
+      "category": "modern-js",
+      "name": "Promise 基本链与值传递",
+      "compatibility": "required",
+      "expected": {
+        "value": 42
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category modern-js"
+    },
+    {
+      "case_id": "modern-js-002",
+      "category": "modern-js",
+      "name": "async/await 与异常传播",
+      "compatibility": "required",
+      "expected": {
+        "value": "合成值"
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category modern-js"
+    },
+    {
+      "case_id": "modern-js-003",
+      "category": "modern-js",
+      "name": "fetch 形状：GET 返回 Response 字段",
+      "compatibility": "pending-verification",
+      "expected": {
+        "value": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category modern-js"
+    },
+    {
+      "case_id": "modern-js-004",
+      "category": "modern-js",
+      "name": "Headers 构造与大小写不敏感读取",
+      "compatibility": "pending-verification",
+      "expected": {
+        "value": "text/plain"
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category modern-js"
+    },
+    {
+      "case_id": "modern-js-005",
+      "category": "modern-js",
+      "name": "模块作用域：顶层声明不污染全局",
+      "compatibility": "pending-verification",
+      "expected": {
+        "value": "undefined"
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category modern-js"
+    },
+    {
+      "case_id": "modern-js-006",
+      "category": "modern-js",
+      "name": "异常处理：throw 与 catch 的错误对象形状",
+      "compatibility": "required",
+      "expected": {
+        "value": "TypeError:合成错误"
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category modern-js"
+    },
+    {
+      "case_id": "modern-js-007",
+      "category": "modern-js",
+      "name": "执行时间/资源限制：无限循环被终止",
+      "compatibility": "pending-verification",
+      "expected": {},
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category modern-js"
+    },
+    {
+      "case_id": "modern-js-008",
+      "category": "modern-js",
+      "name": "与 Legacy 隔离：Modern 环境不暴露 Java 宿主对象",
+      "compatibility": "required",
+      "expected": {
+        "value": "undefined"
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category modern-js"
+    },
+    {
+      "case_id": "pdf-001",
+      "category": "pdf",
+      "name": "PDF 元数据与页数",
+      "compatibility": "pending-verification",
+      "expected": {
+        "value": {
+          "title": "合成文档",
+          "author": "作者甲",
+          "page_count": 12
+        }
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category pdf"
+    },
+    {
+      "case_id": "pdf-002",
+      "category": "pdf",
+      "name": "PDF 大纲/书签与页码定位",
+      "compatibility": "pending-verification",
+      "expected": {
+        "value": {
+          "outline_count": 2,
+          "restored_page": 7
+        }
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category pdf"
+    },
+    {
+      "case_id": "pdf-003",
+      "category": "pdf",
+      "name": "PDF 损坏/加密文件给明确错误",
+      "compatibility": "pending-verification",
+      "expected": {},
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category pdf"
+    },
+    {
+      "case_id": "regex-001",
+      "category": "regex",
+      "name": "正则提取章节号",
+      "compatibility": "required",
+      "expected": {
+        "value": "123"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "123"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "regex-002",
+      "category": "regex",
+      "name": "捕获作者",
+      "compatibility": "required",
+      "expected": {
+        "value": "张三"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "张三"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "regex-003",
+      "category": "regex",
+      "name": "捕获日期",
+      "compatibility": "required",
+      "expected": {
+        "value": "2026-12-15"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "2026-12-15"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "regex-004",
+      "category": "regex",
+      "name": "无匹配空值",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": null
+      },
+      "status": "PASS",
+      "actual": {
+        "value": null
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "regex-005",
+      "category": "regex",
+      "name": "贪婪匹配",
+      "compatibility": "required",
+      "expected": {
+        "value": "甲》《乙"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "甲》《乙"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "regex-006",
+      "category": "regex",
+      "name": "非贪婪匹配",
+      "compatibility": "required",
+      "expected": {
+        "value": "甲"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "甲"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "regex-007",
+      "category": "regex",
+      "name": "字符类",
+      "compatibility": "required",
+      "expected": {
+        "value": "123"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "123"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "regex-008",
+      "category": "regex",
+      "name": "锚点开头",
+      "compatibility": "required",
+      "expected": {
+        "value": "第一章"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "第一章"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "regex-009",
+      "category": "regex",
+      "name": "锚点结尾",
+      "compatibility": "required",
+      "expected": {
+        "value": "完"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "完"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "regex-010",
+      "category": "regex",
+      "name": "多组取第二组",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": "12"
+      },
+      "status": "EXPECTED-DIFF",
+      "actual": {
+        "value": [
+          "3",
+          "12"
+        ]
+      },
+      "detail": "value: ['3', '12'] != expected '12'",
+      "matched": false
+    },
+    {
+      "case_id": "regex-011",
+      "category": "regex",
+      "name": "替换净化广告",
+      "compatibility": "required",
+      "expected": {
+        "value": "正文正文"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "正文正文"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "regex-012",
+      "category": "regex",
+      "name": "替换保留组",
+      "compatibility": "required",
+      "expected": {
+        "value": "甲书"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "甲书"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "regex-013",
+      "category": "regex",
+      "name": "替换日期格式",
+      "compatibility": "required",
+      "expected": {
+        "value": "日期 2026/12/15"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "日期 2026/12/15"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "regex-014",
+      "category": "regex",
+      "name": "空白归一",
+      "compatibility": "required",
+      "expected": {
+        "value": "甲 乙"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "甲 乙"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "regex-015",
+      "category": "regex",
+      "name": "去除括号页码",
+      "compatibility": "required",
+      "expected": {
+        "value": "正文"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "正文"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "regex-016",
+      "category": "regex",
+      "name": "alternation",
+      "compatibility": "required",
+      "expected": {
+        "value": "连载中"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "连载中"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "regex-017",
+      "category": "regex",
+      "name": "量词范围",
+      "compatibility": "required",
+      "expected": {
+        "value": "1234"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "1234"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "regex-018",
+      "category": "regex",
+      "name": "转义点号",
+      "compatibility": "required",
+      "expected": {
+        "value": "1.2.3"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "1.2.3"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "regex-019",
+      "category": "regex",
+      "name": "中文标点后文本",
+      "compatibility": "required",
+      "expected": {
+        "value": "少年远行。"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "少年远行。"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "regex-020",
+      "category": "regex",
+      "name": "URL 路径捕获",
+      "compatibility": "required",
+      "expected": {
+        "value": "42"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "42"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "regex-021",
+      "category": "regex",
+      "name": "多行首行",
+      "compatibility": "required",
+      "expected": {
+        "value": "甲行"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "甲行"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "regex-022",
+      "category": "regex",
+      "name": "无匹配",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": null
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": null
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "regex-023",
+      "category": "regex",
+      "name": "空文本",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": null
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": null
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "regex-024",
+      "category": "regex",
+      "name": "多捕获组",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": [
+          "2026",
+          "12",
+          "15"
+        ]
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": [
+          "2026",
+          "12",
+          "15"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "regex-025",
+      "category": "regex",
+      "name": "净化替换全量",
+      "compatibility": "required",
+      "expected": {
+        "value": "正文"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "正文"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "regex-026",
+      "category": "regex",
+      "name": "净化替换带组引用",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": "Chapter 1"
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": "Chapter 1"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "regex-027",
+      "category": "regex",
+      "name": "贪婪与非贪婪",
+      "compatibility": "required",
+      "expected": {
+        "value": "甲"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "甲"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "regex-028",
+      "category": "regex",
+      "name": "锚点行首",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": "乙"
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": "乙"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "regex-029",
+      "category": "regex",
+      "name": "非法正则",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "error": true
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "error": true,
+        "error_message": "regex: unterminated character set at position 1"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "regex-030",
+      "category": "regex",
+      "name": "Unicode汉字类",
+      "compatibility": "required",
+      "expected": {
+        "value": "汉字"
+      },
+      "status": "REGRESSION",
+      "actual": {
+        "value": "汉"
+      },
+      "detail": "value: '汉' != expected '汉字'",
+      "matched": false
+    },
+    {
+      "case_id": "regex-031",
+      "category": "regex",
+      "name": "超长输入性能",
+      "compatibility": "required",
+      "expected": {
+        "value": "b"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "b"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "regex-032",
+      "category": "regex",
+      "name": "空捕获组",
+      "compatibility": "required",
+      "expected": {
+        "value": ""
+      },
+      "status": "PASS",
+      "actual": {
+        "value": ""
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "regex-033",
+      "category": "regex",
+      "name": "替换为空规则",
+      "compatibility": "required",
+      "expected": {
+        "value": "甲丙"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "甲丙"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "security-001",
+      "category": "security",
+      "name": "SSRF 初始 URL 指向内网被拦截",
+      "compatibility": "required",
+      "expected": {
+        "value": {
+          "blocked": true,
+          "reason": "private-ip"
+        }
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category security"
+    },
+    {
+      "case_id": "security-002",
+      "category": "security",
+      "name": "SSRF 重定向到内网被拦截（逐跳校验）",
+      "compatibility": "required",
+      "expected": {
+        "value": {
+          "blocked": true,
+          "reason": "redirect-to-private-ip",
+          "blocked_at_hop": 1
+        }
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category security"
+    },
+    {
+      "case_id": "security-003",
+      "category": "security",
+      "name": "SSRF 最终连接 IP 校验（DNS 重绑定）",
+      "compatibility": "required",
+      "expected": {
+        "value": {
+          "blocked": true,
+          "reason": "final-connect-ip-private"
+        }
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category security"
+    },
+    {
+      "case_id": "security-004",
+      "category": "security",
+      "name": "Cookie 跨源隔离：A 源 Cookie 不发往 B 源",
+      "compatibility": "required",
+      "expected": {
+        "value": {
+          "cookie_header_sent": null,
+          "leaked": false
+        }
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category security"
+    },
+    {
+      "case_id": "security-005",
+      "category": "security",
+      "name": "文件系统路径穿越被拒绝",
+      "compatibility": "required",
+      "expected": {
+        "value": {
+          "blocked": true,
+          "reason": "path-traversal"
+        }
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category security"
+    },
+    {
+      "case_id": "security-006",
+      "category": "security",
+      "name": "恶意 JS 无限循环被终止且宿主可恢复",
+      "compatibility": "required",
+      "expected": {
+        "value": {
+          "terminated": true,
+          "host_recoverable": true
+        }
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category security"
+    },
+    {
+      "case_id": "security-007",
+      "category": "security",
+      "name": "超大响应被截断/拒绝不耗尽内存",
+      "compatibility": "required",
+      "expected": {
+        "value": {
+          "blocked": true,
+          "reason": "response-too-large"
+        }
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category security"
+    },
+    {
+      "case_id": "security-008",
+      "category": "security",
+      "name": "恶意文档：解压炸弹/超大条目被拒绝",
+      "compatibility": "required",
+      "expected": {
+        "value": {
+          "blocked": true,
+          "reason": "decompression-limit"
+        }
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category security"
+    },
+    {
+      "case_id": "txt-001",
+      "category": "txt",
+      "name": "TXT 章节切分：章标题行识别",
+      "compatibility": "pending-verification",
+      "expected": {
+        "value": {
+          "title": "合成书名",
+          "chapters": [
+            {
+              "name": "第1章 起",
+              "content": "正文一。"
+            },
+            {
+              "name": "第2章 承",
+              "content": "正文二。"
+            }
+          ]
+        }
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category txt"
+    },
+    {
+      "case_id": "txt-002",
+      "category": "txt",
+      "name": "TXT 编码：GBK 字节正确解码不乱码",
+      "compatibility": "pending-verification",
+      "expected": {
+        "value": {
+          "encoding": "gbk",
+          "text_contains_chinese": true,
+          "replacement_chars": 0
+        }
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category txt"
+    },
+    {
+      "case_id": "txt-003",
+      "category": "txt",
+      "name": "TXT 超长章节与空章节不崩溃",
+      "compatibility": "pending-verification",
+      "expected": {
+        "value": {
+          "chapter_count": 3,
+          "empty_chapter_kept": true,
+          "truncated": false
+        }
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category txt"
+    },
+    {
+      "case_id": "txt-004",
+      "category": "txt",
+      "name": "TXT 阅读进度定位：章节+字符偏移恢复",
+      "compatibility": "pending-verification",
+      "expected": {
+        "value": {
+          "restored_chapter_index": 1,
+          "restored_char_offset": 128
+        }
+      },
+      "status": "UNSUPPORTED",
+      "actual": null,
+      "detail": "category txt"
+    },
+    {
+      "case_id": "xpath-001",
+      "category": "xpath",
+      "name": "提取章节标题",
+      "compatibility": "required",
+      "expected": {
+        "value": "第一章"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "第一章"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "xpath-002",
+      "category": "xpath",
+      "name": "按标签取文本",
+      "compatibility": "required",
+      "expected": {
+        "value": "第二章"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "第二章"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "xpath-003",
+      "category": "xpath",
+      "name": "取 href 属性",
+      "compatibility": "required",
+      "expected": {
+        "value": "https://xpath.example/2"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "https://xpath.example/2"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "xpath-004",
+      "category": "xpath",
+      "name": "列表文本",
+      "compatibility": "required",
+      "expected": {
+        "value": [
+          "甲",
+          "乙"
+        ]
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "甲",
+          "乙"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "xpath-005",
+      "category": "xpath",
+      "name": "位置谓词第二项",
+      "compatibility": "required",
+      "expected": {
+        "value": "乙"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "乙"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "xpath-006",
+      "category": "xpath",
+      "name": "last 谓词",
+      "compatibility": "required",
+      "expected": {
+        "value": "末"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "末"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "xpath-007",
+      "category": "xpath",
+      "name": "属性谓词",
+      "compatibility": "required",
+      "expected": {
+        "value": "正文"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "正文"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "xpath-008",
+      "category": "xpath",
+      "name": "contains 文本",
+      "compatibility": "required",
+      "expected": {
+        "value": "第一章 开始"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "第一章 开始"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "xpath-009",
+      "category": "xpath",
+      "name": "子轴",
+      "compatibility": "required",
+      "expected": {
+        "value": "直达"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "直达"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "xpath-010",
+      "category": "xpath",
+      "name": "后代轴",
+      "compatibility": "required",
+      "expected": {
+        "value": [
+          "直达",
+          "嵌套"
+        ]
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "直达",
+          "嵌套"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "xpath-011",
+      "category": "xpath",
+      "name": "无匹配空列表",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": []
+      },
+      "status": "PASS",
+      "actual": {
+        "value": []
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "xpath-012",
+      "category": "xpath",
+      "name": "并集",
+      "compatibility": "required",
+      "expected": {
+        "value": [
+          "题",
+          "节"
+        ]
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "题",
+          "节"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "xpath-013",
+      "category": "xpath",
+      "name": "父轴",
+      "compatibility": "required",
+      "expected": {
+        "value": "wrap"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "wrap"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "xpath-014",
+      "category": "xpath",
+      "name": "following-sibling",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": "首段"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "首段"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "xpath-015",
+      "category": "xpath",
+      "name": "normalize-space",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": "甲 乙"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "甲 乙"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "xpath-016",
+      "category": "xpath",
+      "name": "count 计数",
+      "compatibility": "required",
+      "expected": {
+        "value": 3
+      },
+      "status": "PASS",
+      "actual": {
+        "value": 3
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "xpath-017",
+      "category": "xpath",
+      "name": "string 拼接节点",
+      "compatibility": "required",
+      "expected": {
+        "value": "甲乙丙"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "甲乙丙"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "xpath-018",
+      "category": "xpath",
+      "name": "属性存在谓词",
+      "compatibility": "required",
+      "expected": {
+        "value": "有链"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "有链"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "xpath-019",
+      "category": "xpath",
+      "name": "多条件谓词",
+      "compatibility": "required",
+      "expected": {
+        "value": "命中"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "命中"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "xpath-020",
+      "category": "xpath",
+      "name": "相对路径",
+      "compatibility": "required",
+      "expected": {
+        "value": [
+          "/a",
+          "/b"
+        ]
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "/a",
+          "/b"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "xpath-021",
+      "category": "xpath",
+      "name": "文本节点列表",
+      "compatibility": "required",
+      "expected": {
+        "value": [
+          "甲",
+          "乙"
+        ]
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "甲",
+          "乙"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "xpath-022",
+      "category": "xpath",
+      "name": "空文档",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": []
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": []
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "xpath-023",
+      "category": "xpath",
+      "name": "不存在节点",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": []
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": []
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "xpath-024",
+      "category": "xpath",
+      "name": "组合&&",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": "题文"
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": "题文"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "xpath-025",
+      "category": "xpath",
+      "name": "count函数",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": 3
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": 3
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "xpath-026",
+      "category": "xpath",
+      "name": "string函数",
+      "compatibility": "required",
+      "expected": {
+        "value": "甲乙"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": "甲乙"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "xpath-027",
+      "category": "xpath",
+      "name": "属性轴缺失",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": []
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": []
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "xpath-028",
+      "category": "xpath",
+      "name": "谓词位置越界",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": []
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": []
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "xpath-029",
+      "category": "xpath",
+      "name": "非法XPath",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "error": true
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "error": true,
+        "error_message": "xpath: Invalid expression"
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "xpath-030",
+      "category": "xpath",
+      "name": "文本含实体",
+      "compatibility": "required",
+      "expected": {
+        "value": "a&b"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "a&b"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "xpath-031",
+      "category": "xpath",
+      "name": "contains谓词",
+      "compatibility": "required",
+      "expected": {
+        "value": "第一章"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "第一章"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "xpath-032",
+      "category": "xpath",
+      "name": "祖先轴",
+      "compatibility": "required",
+      "expected": {
+        "value": "w"
+      },
+      "status": "PASS",
+      "actual": {
+        "value": [
+          "w"
+        ]
+      },
+      "detail": "",
+      "matched": true
+    },
+    {
+      "case_id": "xpath-033",
+      "category": "xpath",
+      "name": "空文本节点",
+      "compatibility": "allowed-diff",
+      "expected": {
+        "value": []
+      },
+      "status": "UNVERIFIED",
+      "actual": {
+        "value": []
+      },
+      "detail": "",
+      "matched": true
+    }
+  ]
+}
