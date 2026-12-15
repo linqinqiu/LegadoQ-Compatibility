@@ -1,0 +1,23 @@
+{
+  "case_id": "css-001",
+  "category": "css",
+  "name": "CSS 提取正文段落",
+  "input": {
+    "html": "<div class='content'><p>正文一</p><p>正文二</p></div>",
+    "rule": ".content p@text"
+  },
+  "expected": {
+    "value": [
+      "正文一",
+      "正文二"
+    ]
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

@@ -1,0 +1,34 @@
+{
+  "case_id": "jsonpath-001",
+  "category": "jsonpath",
+  "name": "JSONPath 提取书名列表",
+  "input": {
+    "json": {
+      "data": {
+        "list": [
+          {
+            "name": "甲书"
+          },
+          {
+            "name": "乙书"
+          }
+        ]
+      }
+    },
+    "rule": "$.data.list[*].name"
+  },
+  "expected": {
+    "value": [
+      "甲书",
+      "乙书"
+    ]
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

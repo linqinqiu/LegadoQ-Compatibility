@@ -1,0 +1,20 @@
+{
+  "case_id": "regex-001",
+  "category": "regex",
+  "name": "正则提取章节号",
+  "input": {
+    "text": "第123章 风起",
+    "rule": "第(\\d+)章"
+  },
+  "expected": {
+    "value": "123"
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

@@ -1,0 +1,22 @@
+{
+  "case_id": "legacy-js-001",
+  "category": "legacy-js",
+  "name": "宿主变量 result 透传",
+  "input": {
+    "script": "result",
+    "context": {
+      "result": "样本正文"
+    }
+  },
+  "expected": {
+    "value": "样本正文"
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}
