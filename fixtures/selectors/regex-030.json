@@ -3,7 +3,7 @@
   "category": "regex",
   "name": "Unicode汉字类",
   "input": {
-    "text": "a汉b字",
+    "text": "a汉字b",
     "rule": "[\\u4e00-\\u9fa5]+"
   },
   "expected": {
@@ -22,5 +22,5 @@
   "introduced_in": "2026-12-15",
   "context": {},
   "expected_error": null,
-  "notes": ""
+  "notes": "2026-12-15 修正：原文本 a汉b字 中汉字不连续，+ 无法跨 b，expected 汉字不成立；改为 a汉字b 保留连续汉字类提取意图。"
 }
