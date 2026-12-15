@@ -1,0 +1,20 @@
+{
+  "case_id": "css-019",
+  "category": "css",
+  "name": "data 属性",
+  "input": {
+    "html": "<article data-id='42'>正文</article>",
+    "rule": "article@data-id"
+  },
+  "expected": {
+    "value": "42"
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

@@ -1,0 +1,21 @@
+{
+  "case_id": "legacy-js-022",
+  "category": "legacy-js",
+  "name": "java.md5Encode",
+  "input": {
+    "script": "java.md5Encode(\"abc\")",
+    "context": {}
+  },
+  "expected": {
+    "value": "900150983cd24fb0d6963f7d28e17f72"
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "方法存在于旧仓桥；大小写口径需差分确认。"
+}

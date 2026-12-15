@@ -1,0 +1,36 @@
+{
+  "case_id": "http-005",
+  "category": "http",
+  "name": "自定义 Header 透传",
+  "input": {
+    "request": {
+      "method": "GET",
+      "url": "https://http.example/",
+      "headers": {
+        "X-Test": "1",
+        "User-Agent": "Synthetic/1.0"
+      }
+    },
+    "response": {
+      "status": 200,
+      "echo_headers": {
+        "X-Test": "1",
+        "User-Agent": "Synthetic/1.0"
+      }
+    }
+  },
+  "expected": {
+    "echo_headers": {
+      "X-Test": "1",
+      "User-Agent": "Synthetic/1.0"
+    }
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

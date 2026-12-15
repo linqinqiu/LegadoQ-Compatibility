@@ -1,0 +1,31 @@
+{
+  "case_id": "http-003",
+  "category": "http",
+  "name": "POST 表单",
+  "input": {
+    "request": {
+      "method": "POST",
+      "url": "https://http.example/search",
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "body": "key=%E7%94%B2"
+    },
+    "response": {
+      "status": 200,
+      "body": "结果甲"
+    }
+  },
+  "expected": {
+    "status": 200,
+    "body": "结果甲"
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

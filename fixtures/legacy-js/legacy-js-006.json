@@ -1,0 +1,22 @@
+{
+  "case_id": "legacy-js-006",
+  "category": "legacy-js",
+  "name": "result 替换",
+  "input": {
+    "script": "result.replace(\"广告\",\"\")",
+    "context": {
+      "result": "正文广告"
+    }
+  },
+  "expected": {
+    "value": "正文"
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

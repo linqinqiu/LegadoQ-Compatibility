@@ -1,0 +1,23 @@
+{
+  "case_id": "xpath-020",
+  "category": "xpath",
+  "name": "相对路径",
+  "input": {
+    "html": "<div><a href='/a'>甲</a><a href='/b'>乙</a></div>",
+    "rule": ".//a/@href"
+  },
+  "expected": {
+    "value": [
+      "/a",
+      "/b"
+    ]
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

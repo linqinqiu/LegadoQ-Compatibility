@@ -1,0 +1,20 @@
+{
+  "case_id": "regex-015",
+  "category": "regex",
+  "name": "去除括号页码",
+  "input": {
+    "text": "正文(第1/3页)",
+    "rule": "##\\(第\\d+/\\d+页\\)##"
+  },
+  "expected": {
+    "value": "正文"
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

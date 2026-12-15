@@ -1,0 +1,30 @@
+{
+  "case_id": "http-014",
+  "category": "http",
+  "name": "UTF-8 无声明",
+  "input": {
+    "request": {
+      "method": "GET",
+      "url": "https://http.example/utf8"
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "text/html"
+      },
+      "body_text": "甲书"
+    }
+  },
+  "expected": {
+    "body_text": "甲书"
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "错误/超时/编码兜底的归一口径需新旧差分确认。"
+}

@@ -1,0 +1,25 @@
+{
+  "case_id": "legacy-js-012",
+  "category": "legacy-js",
+  "name": "source 字段",
+  "input": {
+    "script": "source.bookSourceName",
+    "context": {
+      "source": {
+        "bookSourceName": "合成源"
+      }
+    }
+  },
+  "expected": {
+    "value": "合成源"
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "source 桥暴露字段集需差分确认。"
+}

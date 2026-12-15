@@ -1,0 +1,32 @@
+{
+  "case_id": "http-016",
+  "category": "http",
+  "name": "GZIP 响应",
+  "input": {
+    "request": {
+      "method": "GET",
+      "url": "https://http.example/gz",
+      "headers": {
+        "Accept-Encoding": "gzip"
+      }
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "Content-Encoding": "gzip"
+      },
+      "body_text": "解压正文"
+    }
+  },
+  "expected": {
+    "body_text": "解压正文"
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

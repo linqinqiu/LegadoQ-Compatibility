@@ -1,0 +1,22 @@
+{
+  "case_id": "legacy-js-002",
+  "category": "legacy-js",
+  "name": "baseUrl 变量",
+  "input": {
+    "script": "baseUrl",
+    "context": {
+      "baseUrl": "https://legacy.example/book"
+    }
+  },
+  "expected": {
+    "value": "https://legacy.example/book"
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

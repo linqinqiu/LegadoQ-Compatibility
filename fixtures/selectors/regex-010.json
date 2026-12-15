@@ -1,0 +1,21 @@
+{
+  "case_id": "regex-010",
+  "category": "regex",
+  "name": "多组取第二组",
+  "input": {
+    "text": "第3卷 第12章",
+    "rule": "第(\\d+)卷 第(\\d+)章"
+  },
+  "expected": {
+    "value": "12"
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "多组规则默认取组序号需差分确认。"
+}

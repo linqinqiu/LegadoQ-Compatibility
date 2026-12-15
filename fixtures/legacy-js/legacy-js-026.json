@@ -1,0 +1,21 @@
+{
+  "case_id": "legacy-js-026",
+  "category": "legacy-js",
+  "name": "java.s2t 简转繁",
+  "input": {
+    "script": "java.s2t(\"繁体\")",
+    "context": {}
+  },
+  "expected": {
+    "value": "繁體"
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "台港字形表可能影响结果，需差分确认。"
+}

@@ -1,0 +1,21 @@
+{
+  "case_id": "legacy-js-027",
+  "category": "legacy-js",
+  "name": "java.randomUUID 格式",
+  "input": {
+    "script": "java.randomUUID()",
+    "context": {}
+  },
+  "expected": {
+    "matches_regex": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "随机值只断言格式；大小写需差分确认。"
+}

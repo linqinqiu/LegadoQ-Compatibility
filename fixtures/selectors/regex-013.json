@@ -1,0 +1,20 @@
+{
+  "case_id": "regex-013",
+  "category": "regex",
+  "name": "替换日期格式",
+  "input": {
+    "text": "日期 2026-12-15",
+    "rule": "##(\\d{4})-(\\d{2})-(\\d{2})##$1/$2/$3"
+  },
+  "expected": {
+    "value": "日期 2026/12/15"
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

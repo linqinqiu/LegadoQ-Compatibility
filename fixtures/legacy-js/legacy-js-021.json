@@ -1,0 +1,21 @@
+{
+  "case_id": "legacy-js-021",
+  "category": "legacy-js",
+  "name": "java.base64Decode",
+  "input": {
+    "script": "java.base64Decode(\"55Sy5Lmm\")",
+    "context": {}
+  },
+  "expected": {
+    "value": "甲书"
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "字符集口径需差分确认。"
+}

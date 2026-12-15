@@ -1,0 +1,52 @@
+{
+  "case_id": "jsonpath-011",
+  "category": "jsonpath",
+  "name": "标签列表",
+  "input": {
+    "json": {
+      "book": {
+        "title": "甲书",
+        "author": "作者甲",
+        "chapters": [
+          {
+            "title": "一章",
+            "url": "/1",
+            "vip": false
+          },
+          {
+            "title": "二章",
+            "url": "/2",
+            "vip": true
+          },
+          {
+            "title": "三章",
+            "url": "/3",
+            "vip": false
+          }
+        ]
+      },
+      "meta": {
+        "total": 3,
+        "tags": [
+          "玄幻",
+          "连载"
+        ]
+      }
+    },
+    "rule": "$.meta.tags[*]"
+  },
+  "expected": {
+    "value": [
+      "玄幻",
+      "连载"
+    ]
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

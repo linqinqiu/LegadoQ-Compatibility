@@ -1,0 +1,23 @@
+{
+  "case_id": "css-009",
+  "category": "css",
+  "name": "后代组合器",
+  "input": {
+    "html": "<div class='toc'><a>直达</a><span><a>嵌套</a></span></div>",
+    "rule": ".toc a@text"
+  },
+  "expected": {
+    "value": [
+      "直达",
+      "嵌套"
+    ]
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

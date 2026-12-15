@@ -1,0 +1,24 @@
+{
+  "case_id": "legacy-js-011",
+  "category": "legacy-js",
+  "name": "chapter 字段",
+  "input": {
+    "script": "chapter.title",
+    "context": {
+      "chapter": {
+        "title": "第一章"
+      }
+    }
+  },
+  "expected": {
+    "value": "第一章"
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

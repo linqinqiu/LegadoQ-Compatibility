@@ -1,0 +1,20 @@
+{
+  "case_id": "css-007",
+  "category": "css",
+  "name": "nth-child 取第二项",
+  "input": {
+    "html": "<ul><li>一</li><li>二</li><li>三</li></ul>",
+    "rule": "li:nth-child(2)@text"
+  },
+  "expected": {
+    "value": "二"
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

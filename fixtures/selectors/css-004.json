@@ -1,0 +1,20 @@
+{
+  "case_id": "css-004",
+  "category": "css",
+  "name": "提取图片 src",
+  "input": {
+    "html": "<img class='cover' src='https://css.example/c.jpg'>",
+    "rule": "img.cover@src"
+  },
+  "expected": {
+    "value": "https://css.example/c.jpg"
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

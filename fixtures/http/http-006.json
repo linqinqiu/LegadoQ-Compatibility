@@ -1,0 +1,29 @@
+{
+  "case_id": "http-006",
+  "category": "http",
+  "name": "Referer 头",
+  "input": {
+    "request": {
+      "method": "GET",
+      "url": "https://http.example/ch/2",
+      "headers": {
+        "Referer": "https://http.example/ch/1"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": "第二章"
+    }
+  },
+  "expected": {
+    "body": "第二章"
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

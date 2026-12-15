@@ -1,0 +1,21 @@
+{
+  "case_id": "legacy-js-023",
+  "category": "legacy-js",
+  "name": "java.hexEncodeToString",
+  "input": {
+    "script": "java.hexEncodeToString(\"ab\")",
+    "context": {}
+  },
+  "expected": {
+    "value": "6162"
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "编码口径需差分确认。"
+}

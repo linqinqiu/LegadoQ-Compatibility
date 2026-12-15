@@ -1,0 +1,20 @@
+{
+  "case_id": "css-014",
+  "category": "css",
+  "name": "嵌套文本合并",
+  "input": {
+    "html": "<div class='c'>甲<span>乙</span>丙</div>",
+    "rule": ".c@text"
+  },
+  "expected": {
+    "value": "甲乙丙"
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

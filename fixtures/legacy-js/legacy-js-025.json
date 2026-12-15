@@ -1,0 +1,21 @@
+{
+  "case_id": "legacy-js-025",
+  "category": "legacy-js",
+  "name": "java.t2s 繁转简",
+  "input": {
+    "script": "java.t2s(\"繁體\")",
+    "context": {}
+  },
+  "expected": {
+    "value": "繁体"
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "旧仓已实现 t2s；词组级结果需差分确认。"
+}

@@ -1,0 +1,30 @@
+{
+  "case_id": "http-019",
+  "category": "http",
+  "name": "查询参数编码",
+  "input": {
+    "request": {
+      "method": "GET",
+      "url": "https://http.example/search",
+      "query": {
+        "key": "甲 书"
+      }
+    },
+    "response": {
+      "status": 200,
+      "echo_query": "key=%E7%94%B2+%E4%B9%A6"
+    }
+  },
+  "expected": {
+    "echo_query": "key=%E7%94%B2+%E4%B9%A6"
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "错误/超时/编码兜底的归一口径需新旧差分确认。"
+}

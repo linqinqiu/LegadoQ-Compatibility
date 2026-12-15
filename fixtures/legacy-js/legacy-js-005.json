@@ -1,0 +1,22 @@
+{
+  "case_id": "legacy-js-005",
+  "category": "legacy-js",
+  "name": "result 字符串处理",
+  "input": {
+    "script": "result.trim()",
+    "context": {
+      "result": "  正文  "
+    }
+  },
+  "expected": {
+    "value": "正文"
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

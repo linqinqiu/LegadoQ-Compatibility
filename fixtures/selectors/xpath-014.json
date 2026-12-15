@@ -1,0 +1,21 @@
+{
+  "case_id": "xpath-014",
+  "category": "xpath",
+  "name": "following-sibling",
+  "input": {
+    "html": "<h2>题</h2><p>首段</p><p>次段</p>",
+    "rule": "//h2/following-sibling::p[1]/text()"
+  },
+  "expected": {
+    "value": "首段"
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "XPath 函数/并集在不同宿主的标量与列表归一方式需差分确认。"
+}

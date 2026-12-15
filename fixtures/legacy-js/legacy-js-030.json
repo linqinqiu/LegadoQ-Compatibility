@@ -1,0 +1,27 @@
+{
+  "case_id": "legacy-js-030",
+  "category": "legacy-js",
+  "name": "cookie get 合成",
+  "input": {
+    "script": "cookie.getKey(\"https://legacy.example/\",\"sid\")",
+    "context": {
+      "mock_cookie": {
+        "https://legacy.example/": {
+          "sid": "s1"
+        }
+      }
+    }
+  },
+  "expected": {
+    "value": "s1"
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "cookie 桥方法名与隔离口径需差分确认。"
+}

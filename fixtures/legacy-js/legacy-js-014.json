@@ -1,0 +1,22 @@
+{
+  "case_id": "legacy-js-014",
+  "category": "legacy-js",
+  "name": "条件分支",
+  "input": {
+    "script": "page > 1 ? \"next\" : \"first\"",
+    "context": {
+      "page": 1
+    }
+  },
+  "expected": {
+    "value": "first"
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

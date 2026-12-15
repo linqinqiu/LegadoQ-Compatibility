@@ -1,0 +1,33 @@
+{
+  "case_id": "http-004",
+  "category": "http",
+  "name": "POST JSON",
+  "input": {
+    "request": {
+      "method": "POST",
+      "url": "https://http.example/api",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"key\":\"甲\"}"
+    },
+    "response": {
+      "status": 200,
+      "body": "{\"ok\":true}"
+    }
+  },
+  "expected": {
+    "status": 200,
+    "json": {
+      "ok": true
+    }
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

@@ -1,0 +1,27 @@
+{
+  "case_id": "http-015",
+  "category": "http",
+  "name": "分页参数",
+  "input": {
+    "request": {
+      "method": "GET",
+      "url": "https://http.example/list?page=2"
+    },
+    "response": {
+      "status": 200,
+      "body": "第2页"
+    }
+  },
+  "expected": {
+    "body": "第2页",
+    "page": 2
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

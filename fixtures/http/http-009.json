@@ -1,0 +1,28 @@
+{
+  "case_id": "http-009",
+  "category": "http",
+  "name": "301 重定向",
+  "input": {
+    "request": {
+      "method": "GET",
+      "url": "https://http.example/old"
+    },
+    "response": {
+      "status": 301,
+      "headers": {
+        "Location": "https://http.example/new"
+      }
+    }
+  },
+  "expected": {
+    "final_url": "https://http.example/new"
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

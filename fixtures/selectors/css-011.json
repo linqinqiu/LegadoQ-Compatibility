@@ -1,0 +1,20 @@
+{
+  "case_id": "css-011",
+  "category": "css",
+  "name": "无匹配返回空列表",
+  "input": {
+    "html": "<div><p>正文</p></div>",
+    "rule": ".missing@text"
+  },
+  "expected": {
+    "value": []
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

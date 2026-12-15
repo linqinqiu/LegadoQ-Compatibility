@@ -1,0 +1,20 @@
+{
+  "case_id": "regex-002",
+  "category": "regex",
+  "name": "捕获作者",
+  "input": {
+    "text": "作者：张三",
+    "rule": "作者：(.+)"
+  },
+  "expected": {
+    "value": "张三"
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

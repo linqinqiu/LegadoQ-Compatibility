@@ -1,0 +1,21 @@
+{
+  "case_id": "regex-004",
+  "category": "regex",
+  "name": "无匹配空值",
+  "input": {
+    "text": "没有数字",
+    "rule": "(\\d+)"
+  },
+  "expected": {
+    "value": null
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "无匹配时旧版空值归一（null/空串/空列表）需差分确认。"
+}

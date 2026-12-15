@@ -1,0 +1,21 @@
+{
+  "case_id": "legacy-js-029",
+  "category": "legacy-js",
+  "name": "cache put/get",
+  "input": {
+    "script": "cache.put(\"k\",\"v\"); cache.get(\"k\")",
+    "context": {}
+  },
+  "expected": {
+    "value": "v"
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "cache 按书源隔离；方法签名需差分确认。"
+}

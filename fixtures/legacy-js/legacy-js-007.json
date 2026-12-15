@@ -1,0 +1,23 @@
+{
+  "case_id": "legacy-js-007",
+  "category": "legacy-js",
+  "name": "顶级 return",
+  "input": {
+    "script": "return result + \"!\"",
+    "context": {
+      "result": "正文"
+    }
+  },
+  "expected": {
+    "value": "正文!"
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "旧仓 compatibility.md 明确沙箱支持顶级 return。"
+}

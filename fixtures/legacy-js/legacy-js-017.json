@@ -1,0 +1,22 @@
+{
+  "case_id": "legacy-js-017",
+  "category": "legacy-js",
+  "name": "JSON parse",
+  "input": {
+    "script": "JSON.parse(result).name",
+    "context": {
+      "result": "{\"name\":\"甲书\"}"
+    }
+  },
+  "expected": {
+    "value": "甲书"
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

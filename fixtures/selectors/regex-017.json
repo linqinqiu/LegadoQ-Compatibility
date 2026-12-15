@@ -1,0 +1,20 @@
+{
+  "case_id": "regex-017",
+  "category": "regex",
+  "name": "量词范围",
+  "input": {
+    "text": "编号 A1234",
+    "rule": "A(\\d{2,4})"
+  },
+  "expected": {
+    "value": "1234"
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

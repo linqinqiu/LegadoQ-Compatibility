@@ -1,0 +1,23 @@
+{
+  "case_id": "xpath-012",
+  "category": "xpath",
+  "name": "并集",
+  "input": {
+    "html": "<h1>题</h1><h2>节</h2>",
+    "rule": "//h1/text() | //h2/text()"
+  },
+  "expected": {
+    "value": [
+      "题",
+      "节"
+    ]
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

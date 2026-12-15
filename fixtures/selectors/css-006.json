@@ -1,0 +1,23 @@
+{
+  "case_id": "css-006",
+  "category": "css",
+  "name": "列表链接地址",
+  "input": {
+    "html": "<a href='/1'>一</a><a href='/2'>二</a>",
+    "rule": "a@href"
+  },
+  "expected": {
+    "value": [
+      "/1",
+      "/2"
+    ]
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

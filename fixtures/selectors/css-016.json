@@ -1,0 +1,20 @@
+{
+  "case_id": "css-016",
+  "category": "css",
+  "name": "多 class 命中",
+  "input": {
+    "html": "<p class='x y'>命中</p><p class='x'>未中</p>",
+    "rule": ".x.y@text"
+  },
+  "expected": {
+    "value": "命中"
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

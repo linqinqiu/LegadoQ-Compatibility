@@ -1,0 +1,30 @@
+{
+  "case_id": "http-007",
+  "category": "http",
+  "name": "Set-Cookie 保存",
+  "input": {
+    "request": {
+      "method": "GET",
+      "url": "https://http.example/login"
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "Set-Cookie": "sid=s1; Path=/"
+      }
+    }
+  },
+  "expected": {
+    "cookies": {
+      "sid": "s1"
+    }
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

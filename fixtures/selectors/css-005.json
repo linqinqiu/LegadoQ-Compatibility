@@ -1,0 +1,23 @@
+{
+  "case_id": "css-005",
+  "category": "css",
+  "name": "列表链接文本",
+  "input": {
+    "html": "<ul><li><a>甲章</a></li><li><a>乙章</a></li></ul>",
+    "rule": "li a@text"
+  },
+  "expected": {
+    "value": [
+      "甲章",
+      "乙章"
+    ]
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

@@ -1,0 +1,30 @@
+{
+  "case_id": "http-002",
+  "category": "http",
+  "name": "GET 200 正文",
+  "input": {
+    "request": {
+      "method": "GET",
+      "url": "https://http.example/book"
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "text/html; charset=utf-8"
+      },
+      "body": "<h1>甲书</h1>"
+    }
+  },
+  "expected": {
+    "status": 200,
+    "body": "<h1>甲书</h1>"
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

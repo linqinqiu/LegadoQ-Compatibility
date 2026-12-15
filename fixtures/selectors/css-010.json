@@ -1,0 +1,20 @@
+{
+  "case_id": "css-010",
+  "category": "css",
+  "name": "属性选择器",
+  "input": {
+    "html": "<p data-kind='chapter'>正文</p><p data-kind='ad'>广告</p>",
+    "rule": "p[data-kind=chapter]@text"
+  },
+  "expected": {
+    "value": "正文"
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

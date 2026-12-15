@@ -1,0 +1,20 @@
+{
+  "case_id": "regex-014",
+  "category": "regex",
+  "name": "空白归一",
+  "input": {
+    "text": "甲   乙",
+    "rule": "##\\s+## "
+  },
+  "expected": {
+    "value": "甲 乙"
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

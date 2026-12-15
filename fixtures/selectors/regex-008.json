@@ -1,0 +1,20 @@
+{
+  "case_id": "regex-008",
+  "category": "regex",
+  "name": "锚点开头",
+  "input": {
+    "text": "第一章 开始",
+    "rule": "^(第一章)"
+  },
+  "expected": {
+    "value": "第一章"
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

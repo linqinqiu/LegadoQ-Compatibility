@@ -1,0 +1,30 @@
+{
+  "case_id": "http-020",
+  "category": "http",
+  "name": "HEAD 请求",
+  "input": {
+    "request": {
+      "method": "HEAD",
+      "url": "https://http.example/book"
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "Content-Length": "123"
+      },
+      "body": ""
+    }
+  },
+  "expected": {
+    "status": 200,
+    "body": ""
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

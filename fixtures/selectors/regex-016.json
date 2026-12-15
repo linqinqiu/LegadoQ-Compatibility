@@ -1,0 +1,20 @@
+{
+  "case_id": "regex-016",
+  "category": "regex",
+  "name": "alternation",
+  "input": {
+    "text": "状态：连载中",
+    "rule": "状态：(连载中|已完结)"
+  },
+  "expected": {
+    "value": "连载中"
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

@@ -1,0 +1,21 @@
+{
+  "case_id": "legacy-js-031",
+  "category": "legacy-js",
+  "name": "Packages 白名单外 undefined",
+  "input": {
+    "script": "typeof Packages.com.example.NotAllowed",
+    "context": {}
+  },
+  "expected": {
+    "value": "undefined"
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "compatibility.md：白名单外类为 undefined，反射禁用。"
+}

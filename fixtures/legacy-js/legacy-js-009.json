@@ -1,0 +1,26 @@
+{
+  "case_id": "legacy-js-009",
+  "category": "legacy-js",
+  "name": "数组过滤长度",
+  "input": {
+    "script": "result.filter(function(x){return x>1}).length",
+    "context": {
+      "result": [
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "expected": {
+    "value": 2
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

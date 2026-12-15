@@ -1,0 +1,20 @@
+{
+  "case_id": "css-013",
+  "category": "css",
+  "name": "备选规则首有取首",
+  "input": {
+    "html": "<h2 class='a'>主标题</h2><h2 class='b'>备用</h2>",
+    "rule": ".a@text||.b@text"
+  },
+  "expected": {
+    "value": "主标题"
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

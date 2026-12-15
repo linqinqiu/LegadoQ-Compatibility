@@ -1,0 +1,25 @@
+{
+  "case_id": "legacy-js-010",
+  "category": "legacy-js",
+  "name": "对象字段访问",
+  "input": {
+    "script": "book.name + \"/\" + book.author",
+    "context": {
+      "book": {
+        "name": "甲书",
+        "author": "作者甲"
+      }
+    }
+  },
+  "expected": {
+    "value": "甲书/作者甲"
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}
