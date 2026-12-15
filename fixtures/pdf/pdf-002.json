@@ -1,0 +1,46 @@
+{
+  "case_id": "pdf-002",
+  "category": "pdf",
+  "name": "PDF 大纲/书签与页码定位",
+  "input": {
+    "file": {
+      "name": "合成.pdf",
+      "synthetic_structure": {
+        "pages": 12,
+        "outline": [
+          {
+            "title": "第一部分",
+            "page": 1
+          },
+          {
+            "title": "第二部分",
+            "page": 7
+          }
+        ]
+      }
+    },
+    "progress": {
+      "page": 7
+    }
+  },
+  "context": {},
+  "expected": {
+    "value": {
+      "outline_count": 2,
+      "restored_page": 7
+    }
+  },
+  "expected_error": null,
+  "compatibility": "pending-verification",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "origin": "synthetic: LegadoQ-Compatibility phase1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
+  },
+  "version": "1",
+  "notes": "待验证：页码为 0 基还是 1 基、大纲目标页解析与进度存储粒度。",
+  "introduced_in": "2026-12-15"
+}

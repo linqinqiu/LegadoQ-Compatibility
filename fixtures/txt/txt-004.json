@@ -1,0 +1,36 @@
+{
+  "case_id": "txt-004",
+  "category": "txt",
+  "name": "TXT 阅读进度定位：章节+字符偏移恢复",
+  "input": {
+    "file": {
+      "name": "合成.txt",
+      "encoding": "utf-8",
+      "chapter_count": 3
+    },
+    "progress": {
+      "chapter_index": 1,
+      "char_offset": 128
+    }
+  },
+  "context": {},
+  "expected": {
+    "value": {
+      "restored_chapter_index": 1,
+      "restored_char_offset": 128
+    }
+  },
+  "expected_error": null,
+  "compatibility": "pending-verification",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "origin": "synthetic: LegadoQ-Compatibility phase1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
+  },
+  "version": "1",
+  "notes": "待验证：进度以字符偏移/百分比/页码哪种粒度存储、字体变化后是否漂移，需旧版与迁移规范共同确认。",
+  "introduced_in": "2026-12-15"
+}

@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/legadoq-compatibility/source.schema.json",
+  "title": "Legacy Book Source (书源) Structure",
+  "description": "Legacy JSON 书源的结构形状。仅 bookSourceName 与 bookSourceUrl 必填；其余字段可选，字段语义与默认值待旧版参考逐项核验（pending-verification），不得据本 schema 推断旧版行为。additionalProperties 允许历史/未知字段原样保留，迁移时不得静默丢弃。",
+  "type": "object",
+  "required": [
+    "bookSourceName",
+    "bookSourceUrl"
+  ],
+  "properties": {
+    "bookSourceName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "bookSourceUrl": {
+      "type": "string",
+      "minLength": 1,
+      "description": "书源根地址，同时常作唯一键；唯一性规则待核验。"
+    },
+    "bookSourceType": {
+      "type": [
+        "integer",
+        "string"
+      ],
+      "description": "类型码（文本/音频/图片等）；码表待旧版核验。"
+    },
+    "bookSourceGroup": {
+      "type": "string"
+    },
+    "bookSourceComment": {
+      "type": "string"
+    },
+    "searchUrl": {
+      "type": "string",
+      "description": "搜索 URL 模板，可含 {{key}}/{{page}} 等变量与请求选项后缀；语法细节见 specifications/legacy-json。"
+    },
+    "exploreUrl": {
+      "type": "string",
+      "description": "发现页 URL/分类定义；格式待核验。"
+    },
+    "ruleSearch": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "规则对象（字段均为规则字符串）；具体字段集待旧版参考核验，历史字段经 additionalProperties 保留。"
+    },
+    "ruleExplore": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "规则对象（字段均为规则字符串）；具体字段集待旧版参考核验，历史字段经 additionalProperties 保留。"
+    },
+    "ruleBookInfo": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "规则对象（字段均为规则字符串）；具体字段集待旧版参考核验，历史字段经 additionalProperties 保留。"
+    },
+    "ruleToc": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "规则对象（字段均为规则字符串）；具体字段集待旧版参考核验，历史字段经 additionalProperties 保留。"
+    },
+    "ruleContent": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "规则对象（字段均为规则字符串）；具体字段集待旧版参考核验，历史字段经 additionalProperties 保留。"
+    },
+    "header": {
+      "type": [
+        "string",
+        "object"
+      ],
+      "description": "请求头（JSON 字符串或对象两种历史形态均出现过，待核验）。"
+    },
+    "loginUrl": {
+      "type": "string"
+    },
+    "loginUi": {
+      "type": [
+        "string",
+        "array"
+      ]
+    },
+    "loginCheckJs": {
+      "type": "string"
+    },
+    "jsLib": {
+      "type": "string",
+      "description": "书源级 JS 库代码；属 Legacy JS 宿主环境，见 specifications/legacy-js。"
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "enabledExplore": {
+      "type": "boolean"
+    },
+    "enabledCookieJar": {
+      "type": "boolean",
+      "description": "Cookie Jar 开关；隔离语义见 specifications/security。"
+    },
+    "weight": {
+      "type": "integer"
+    },
+    "customOrder": {
+      "type": "integer"
+    },
+    "lastUpdateTime": {
+      "type": "integer"
+    },
+    "respondTime": {
+      "type": "integer"
+    },
+    "concurrentRate": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

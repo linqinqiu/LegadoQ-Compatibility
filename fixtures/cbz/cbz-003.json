@@ -1,0 +1,41 @@
+{
+  "case_id": "cbz-003",
+  "category": "cbz",
+  "name": "CBZ 路径穿越条目被拒绝（安全）",
+  "input": {
+    "file": {
+      "name": "恶意.cbz",
+      "entries": [
+        "001.jpg",
+        "../../evil.jpg",
+        "/abs.jpg"
+      ]
+    }
+  },
+  "context": {},
+  "expected": {
+    "value": {
+      "accepted": [
+        "001.jpg"
+      ],
+      "rejected": [
+        "../../evil.jpg",
+        "/abs.jpg"
+      ],
+      "blocked": true
+    }
+  },
+  "expected_error": null,
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "origin": "synthetic: LegadoQ-Compatibility phase1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
+  },
+  "version": "1",
+  "notes": "规范性安全要求：解压/读取不得写出目标目录之外；安全优先于历史兼容。",
+  "introduced_in": "2026-12-15"
+}

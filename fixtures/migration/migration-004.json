@@ -1,0 +1,38 @@
+{
+  "case_id": "migration-004",
+  "category": "migration",
+  "name": "损坏数据库：可恢复部分迁移、不可恢复明确报错",
+  "input": {
+    "from_version": "legacy",
+    "to_version": "next",
+    "entities": [
+      "books"
+    ],
+    "corruption": "truncated-tail",
+    "snapshot": {
+      "books_declared": 5,
+      "books_readable": 4
+    }
+  },
+  "context": {},
+  "expected": {
+    "value": {
+      "books_migrated": 4,
+      "reported_loss": 1,
+      "silent_loss": false
+    }
+  },
+  "expected_error": null,
+  "compatibility": "pending-verification",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "origin": "synthetic: LegadoQ-Compatibility phase1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
+  },
+  "version": "1",
+  "notes": "规范方向：损坏不得静默丢数据，必须报告损失范围；待验证旧版库结构下可恢复边界。",
+  "introduced_in": "2026-12-15"
+}

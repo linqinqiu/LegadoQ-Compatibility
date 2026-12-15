@@ -1,0 +1,25 @@
+{
+  "case_id": "modern-js-005",
+  "category": "modern-js",
+  "name": "模块作用域：顶层声明不污染全局",
+  "input": {
+    "script": "const secret = 1; typeof globalThis.secret"
+  },
+  "context": {},
+  "expected": {
+    "value": "undefined"
+  },
+  "expected_error": null,
+  "compatibility": "pending-verification",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "origin": "synthetic: LegadoQ-Compatibility phase1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
+  },
+  "version": "1",
+  "notes": "待验证：脚本以模块还是 classic script 语义执行、多次执行间是否共享全局，需新版规范确认；隔离是安全要求，方向为 required，细节待定故标 pending。",
+  "introduced_in": "2026-12-15"
+}

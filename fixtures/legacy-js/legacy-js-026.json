@@ -6,16 +6,21 @@
     "script": "java.s2t(\"繁体\")",
     "context": {}
   },
+  "context": {},
   "expected": {
     "value": "繁體"
   },
+  "expected_error": null,
   "compatibility": "allowed-diff",
   "assertion": "structural",
   "source": {
     "type": "synthetic",
-    "license": "CC0-1.0"
+    "origin": "synthetic: LegadoQ-Compatibility batch1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
   },
   "version": "1",
-  "introduced_in": "2026-12-15",
-  "notes": "台港字形表可能影响结果，需差分确认。"
+  "notes": "台港字形表可能影响结果，需差分确认。",
+  "introduced_in": "2026-12-15"
 }

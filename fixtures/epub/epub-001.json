@@ -1,0 +1,49 @@
+{
+  "case_id": "epub-001",
+  "category": "epub",
+  "name": "EPUB2：OPF 元数据与 spine 顺序",
+  "input": {
+    "file": {
+      "name": "合成.epub",
+      "synthetic_structure": {
+        "mimetype": "application/epub+zip",
+        "version": "2.0",
+        "metadata": {
+          "title": "合成书名",
+          "creator": "作者甲",
+          "language": "zh"
+        },
+        "spine": [
+          "ch1.xhtml",
+          "ch2.xhtml"
+        ],
+        "toc_source": "ncx"
+      }
+    }
+  },
+  "context": {},
+  "expected": {
+    "value": {
+      "title": "合成书名",
+      "author": "作者甲",
+      "chapter_count": 2,
+      "chapter_order": [
+        "ch1.xhtml",
+        "ch2.xhtml"
+      ]
+    }
+  },
+  "expected_error": null,
+  "compatibility": "pending-verification",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "origin": "synthetic: LegadoQ-Compatibility phase1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
+  },
+  "version": "1",
+  "notes": "合成结构描述，非真实二进制；待验证：旧版对 NCX 与 spine 不一致时的取舍。",
+  "introduced_in": "2026-12-15"
+}

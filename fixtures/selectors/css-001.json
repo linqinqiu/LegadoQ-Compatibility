@@ -6,18 +6,24 @@
     "html": "<div class='content'><p>正文一</p><p>正文二</p></div>",
     "rule": ".content p@text"
   },
+  "context": {},
   "expected": {
     "value": [
       "正文一",
       "正文二"
     ]
   },
+  "expected_error": null,
   "compatibility": "required",
   "assertion": "structural",
   "source": {
     "type": "synthetic",
-    "license": "CC0-1.0"
+    "origin": "synthetic: LegadoQ-Compatibility batch1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
   },
   "version": "1",
+  "notes": "",
   "introduced_in": "2026-12-15"
 }

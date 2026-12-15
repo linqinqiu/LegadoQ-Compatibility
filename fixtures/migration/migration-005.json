@@ -1,0 +1,41 @@
+{
+  "case_id": "migration-005",
+  "category": "migration",
+  "name": "中断迁移：重跑幂等不产生重复",
+  "input": {
+    "from_version": "legacy",
+    "to_version": "next",
+    "entities": [
+      "books",
+      "chapters"
+    ],
+    "interrupt_at": "chapters",
+    "snapshot": {
+      "books": 3,
+      "chapters": 30
+    }
+  },
+  "context": {},
+  "expected": {
+    "value": {
+      "after_rerun": {
+        "books": 3,
+        "chapters": 30
+      },
+      "duplicates": 0
+    }
+  },
+  "expected_error": null,
+  "compatibility": "pending-verification",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "origin": "synthetic: LegadoQ-Compatibility phase1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
+  },
+  "version": "1",
+  "notes": "待验证：迁移事务边界与断点记录方式；重跑幂等为规范性要求。",
+  "introduced_in": "2026-12-15"
+}

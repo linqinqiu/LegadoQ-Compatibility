@@ -1,0 +1,25 @@
+{
+  "case_id": "modern-js-002",
+  "category": "modern-js",
+  "name": "async/await 与异常传播",
+  "input": {
+    "script": "(async () => { const v = await Promise.resolve('合成'); return v + '值'; })()"
+  },
+  "context": {},
+  "expected": {
+    "value": "合成值"
+  },
+  "expected_error": null,
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "origin": "synthetic: LegadoQ-Compatibility phase1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
+  },
+  "version": "1",
+  "notes": "顶层返回 Promise 时宿主如何取最终值，属新版 API 形状，待 Next 规范冻结后复核。",
+  "introduced_in": "2026-12-15"
+}

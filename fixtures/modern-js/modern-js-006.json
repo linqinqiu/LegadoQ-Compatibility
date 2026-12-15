@@ -1,0 +1,25 @@
+{
+  "case_id": "modern-js-006",
+  "category": "modern-js",
+  "name": "异常处理：throw 与 catch 的错误对象形状",
+  "input": {
+    "script": "try { throw new TypeError('合成错误'); } catch (e) { e.name + ':' + e.message }"
+  },
+  "context": {},
+  "expected": {
+    "value": "TypeError:合成错误"
+  },
+  "expected_error": null,
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "origin": "synthetic: LegadoQ-Compatibility phase1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
+  },
+  "version": "1",
+  "notes": "语言语义；宿主把未捕获异常映射为何种 error_type 另见超时用例。",
+  "introduced_in": "2026-12-15"
+}

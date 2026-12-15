@@ -1,0 +1,38 @@
+{
+  "case_id": "migration-002",
+  "category": "migration",
+  "name": "书签与注释迁移：锚点不丢失",
+  "input": {
+    "from_version": "legacy",
+    "to_version": "next",
+    "entities": [
+      "bookmarks",
+      "annotations"
+    ],
+    "snapshot": {
+      "bookmarks": 2,
+      "annotations": 1
+    }
+  },
+  "context": {},
+  "expected": {
+    "value": {
+      "bookmarks": 2,
+      "annotations": 1,
+      "anchors_resolvable": true
+    }
+  },
+  "expected_error": null,
+  "compatibility": "pending-verification",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "origin": "synthetic: LegadoQ-Compatibility phase1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
+  },
+  "version": "1",
+  "notes": "待验证：注释锚点（章节+偏移 vs 引用文本）在正文清洗差异下如何重定位。",
+  "introduced_in": "2026-12-15"
+}

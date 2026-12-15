@@ -1,0 +1,26 @@
+{
+  "case_id": "modern-js-007",
+  "category": "modern-js",
+  "name": "执行时间/资源限制：无限循环被终止",
+  "input": {
+    "script": "while (true) {}",
+    "limits": {
+      "timeout_ms": 1000
+    }
+  },
+  "context": {},
+  "expected": {},
+  "expected_error": "TimeoutError",
+  "compatibility": "pending-verification",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "origin": "synthetic: LegadoQ-Compatibility phase1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
+  },
+  "version": "1",
+  "notes": "待验证：超时上限、错误类型命名（TimeoutError 与否）与终止后宿主可恢复性需新版规范确认；无限循环必须被终止是安全底线。",
+  "introduced_in": "2026-12-15"
+}

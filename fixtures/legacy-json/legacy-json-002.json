@@ -1,0 +1,50 @@
+{
+  "case_id": "legacy-json-002",
+  "category": "legacy-json",
+  "name": "发现书籍：分类列表与分页变量",
+  "input": {
+    "operation": "explore",
+    "category": "合成分类",
+    "page": 2,
+    "source": {
+      "bookSourceName": "合成书源",
+      "bookSourceUrl": "https://books.example",
+      "exploreUrl": "https://books.example/explore/{{category}}/{{page}}",
+      "ruleExplore": {
+        "bookList": ".books li",
+        "name": ".t@text",
+        "bookUrl": ".t@href"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": "<ul class='books'><li><a class='t' href='/book/1'>合成书名甲</a><span class='a'>作者甲</span></li><li><a class='t' href='/book/2'>合成书名乙</a><span class='a'>作者乙</span></li></ul>"
+    }
+  },
+  "context": {},
+  "expected": {
+    "value": [
+      {
+        "name": "合成书名甲",
+        "bookUrl": "https://books.example/book/1"
+      },
+      {
+        "name": "合成书名乙",
+        "bookUrl": "https://books.example/book/2"
+      }
+    ]
+  },
+  "expected_error": null,
+  "compatibility": "pending-verification",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "origin": "synthetic: LegadoQ-Compatibility phase1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
+  },
+  "version": "1",
+  "notes": "待验证：exploreUrl 分类定义格式（纯 URL 模板 vs 分类清单 JSON）与 {{category}} 变量是否存在，需旧版核验；本例只固定列表提取形状。",
+  "introduced_in": "2026-12-15"
+}

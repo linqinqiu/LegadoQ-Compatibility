@@ -1,0 +1,47 @@
+{
+  "case_id": "txt-003",
+  "category": "txt",
+  "name": "TXT 超长章节与空章节不崩溃",
+  "input": {
+    "file": {
+      "name": "合成-长.txt",
+      "encoding": "utf-8",
+      "synthetic": true,
+      "structure": [
+        {
+          "chapter": "第1章 长",
+          "char_count": 200000
+        },
+        {
+          "chapter": "第2章 空",
+          "char_count": 0
+        },
+        {
+          "chapter": "第3章 尾",
+          "char_count": 10
+        }
+      ]
+    }
+  },
+  "context": {},
+  "expected": {
+    "value": {
+      "chapter_count": 3,
+      "empty_chapter_kept": true,
+      "truncated": false
+    }
+  },
+  "expected_error": null,
+  "compatibility": "pending-verification",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "origin": "synthetic: LegadoQ-Compatibility phase1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
+  },
+  "version": "1",
+  "notes": "待验证：单章长度上限、空章保留与否、分页加载阈值需旧版实测；不得静默截断正文。",
+  "introduced_in": "2026-12-15"
+}

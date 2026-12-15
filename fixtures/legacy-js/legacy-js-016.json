@@ -6,15 +6,19 @@
     "script": "throw new Error(\"boom\")",
     "context": {}
   },
+  "context": {},
   "expected": {},
+  "expected_error": "Error: boom",
   "compatibility": "allowed-diff",
   "assertion": "structural",
   "source": {
     "type": "synthetic",
-    "license": "CC0-1.0"
+    "origin": "synthetic: LegadoQ-Compatibility batch1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
   },
   "version": "1",
-  "introduced_in": "2026-12-15",
   "notes": "异常在规则层的归一（空结果/报错）需差分确认。",
-  "expected_error": "Error: boom"
+  "introduced_in": "2026-12-15"
 }

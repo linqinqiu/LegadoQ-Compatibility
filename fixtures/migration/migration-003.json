@@ -1,0 +1,46 @@
+{
+  "case_id": "migration-003",
+  "category": "migration",
+  "name": "重复数据合并：同书源 URL 去重保留较新",
+  "input": {
+    "from_version": "legacy",
+    "to_version": "next",
+    "entities": [
+      "sources"
+    ],
+    "snapshot": {
+      "sources": [
+        {
+          "bookSourceUrl": "https://books.example",
+          "bookSourceName": "旧名",
+          "lastUpdateTime": 100
+        },
+        {
+          "bookSourceUrl": "https://books.example",
+          "bookSourceName": "新名",
+          "lastUpdateTime": 200
+        }
+      ]
+    }
+  },
+  "context": {},
+  "expected": {
+    "value": {
+      "sources": 1,
+      "kept_name": "新名"
+    }
+  },
+  "expected_error": null,
+  "compatibility": "pending-verification",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "origin": "synthetic: LegadoQ-Compatibility phase1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
+  },
+  "version": "1",
+  "notes": "待验证：旧版唯一键是否为 bookSourceUrl、冲突时保留策略；本例暂定保留 lastUpdateTime 较新者。",
+  "introduced_in": "2026-12-15"
+}

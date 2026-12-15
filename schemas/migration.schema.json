@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/legadoq-compatibility/migration.schema.json",
+  "title": "Migration Case / Manifest",
+  "description": "数据迁移用例与清单形状：从旧版数据快照迁到新版后的实体计数、校验和与回滚要求。版本号与实体字段细节待旧版数据库实测核验（pending-verification）。",
+  "type": "object",
+  "required": [
+    "case_id",
+    "from_version",
+    "to_version",
+    "entities",
+    "expected_counts"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+-[0-9]{3,}$"
+    },
+    "from_version": {
+      "type": "string",
+      "description": "源数据版本（应用版本或 schema 版本，注明是哪种）。"
+    },
+    "to_version": {
+      "type": "string"
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "books",
+          "bookshelf",
+          "sources",
+          "chapters",
+          "progress",
+          "bookmarks",
+          "annotations",
+          "reader_settings",
+          "history",
+          "cache"
+        ]
+      },
+      "description": "本次迁移覆盖的实体。"
+    },
+    "expected_counts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "description": "迁移后各实体预期条数；重复数据合并后按去重口径计。"
+    },
+    "checksum": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "关键字段规范化序列化后的校验和（算法在 notes 注明）；未知时 null 并标 pending-verification。"
+    },
+    "duplicates": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "重复数据处理口径（保留哪条、合并哪些字段）。"
+    },
+    "corruption": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "损坏注入方式（截断/坏页/坏 JSON 等）；无损坏时 null。"
+    },
+    "interrupt_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "中断点（阶段名）；中断后重跑必须幂等或可回滚。"
+    },
+    "rollback": {
+      "type": "object",
+      "properties": {
+        "supported": {
+          "type": "boolean"
+        },
+        "restores_original": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

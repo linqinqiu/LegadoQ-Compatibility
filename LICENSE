@@ -1,0 +1,29 @@
+LegadoQ-Compatibility — License Index
+====================================
+
+This repository contains material under more than one license.
+This file is an index, not a single blanket license.
+
+1. GPL-3.0 material
+   - fixtures/rule-golden/
+   - specifications/legacy-compatibility.md
+   These are GPL-3.0; see NOTICE.md for provenance and terms.
+   The full GPL-3.0 text is available at
+   https://www.gnu.org/licenses/gpl-3.0.txt
+
+2. Synthetic test cases (per-case dedication)
+   Each synthetic test case under fixtures/ carries its own
+   source.license field (CC0-1.0) and source.permission
+   ("CC0-1.0 dedication by author"). That per-case dedication
+   governs that case file.
+
+3. Specifications and tools (repository-level license: pending)
+   The repository-level license for the specifications and tools
+   in this repository has NOT yet been decided by the repository
+   owner. Until the owner decides and records it here, no
+   additional license is granted for that material beyond what
+   items 1 and 2 above already cover. Do not assume GPL, MIT,
+   CC0, or any other license applies to it.
+
+When the owner decides the repository-level license, this file
+will be updated to state it explicitly.

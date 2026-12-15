@@ -1,0 +1,38 @@
+{
+  "case_id": "pdf-001",
+  "category": "pdf",
+  "name": "PDF 元数据与页数",
+  "input": {
+    "file": {
+      "name": "合成.pdf",
+      "synthetic_structure": {
+        "pages": 12,
+        "metadata": {
+          "title": "合成文档",
+          "author": "作者甲"
+        }
+      }
+    }
+  },
+  "context": {},
+  "expected": {
+    "value": {
+      "title": "合成文档",
+      "author": "作者甲",
+      "page_count": 12
+    }
+  },
+  "expected_error": null,
+  "compatibility": "pending-verification",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "origin": "synthetic: LegadoQ-Compatibility phase1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
+  },
+  "version": "1",
+  "notes": "合成结构描述；待验证：无元数据时标题回退（文件名）与加密 PDF 的处理。",
+  "introduced_in": "2026-12-15"
+}

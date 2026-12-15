@@ -6,16 +6,21 @@
     "script": "java.encodeURI(\"甲 书\")",
     "context": {}
   },
+  "context": {},
   "expected": {
     "value": "%E7%94%B2%20%E4%B9%A6"
   },
+  "expected_error": null,
   "compatibility": "allowed-diff",
   "assertion": "structural",
   "source": {
     "type": "synthetic",
-    "license": "CC0-1.0"
+    "origin": "synthetic: LegadoQ-Compatibility batch1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
   },
   "version": "1",
-  "introduced_in": "2026-12-15",
-  "notes": "与 encodeURIComponent 差异需差分确认。"
+  "notes": "与 encodeURIComponent 差异需差分确认。",
+  "introduced_in": "2026-12-15"
 }

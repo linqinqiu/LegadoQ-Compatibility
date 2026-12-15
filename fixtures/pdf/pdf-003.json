@@ -1,0 +1,30 @@
+{
+  "case_id": "pdf-003",
+  "category": "pdf",
+  "name": "PDF 损坏/加密文件给明确错误",
+  "input": {
+    "file": {
+      "name": "损坏.pdf",
+      "synthetic_structure": {
+        "header": "%PDF-1.7",
+        "xref_broken": true,
+        "encrypted": false
+      }
+    }
+  },
+  "context": {},
+  "expected": {},
+  "expected_error": "InvalidDocument",
+  "compatibility": "pending-verification",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "origin": "synthetic: LegadoQ-Compatibility phase1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
+  },
+  "version": "1",
+  "notes": "待验证：xref 损坏时旧版是否尝试修复、加密需密码时的错误类型；命名待冻结。",
+  "introduced_in": "2026-12-15"
+}

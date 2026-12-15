@@ -1,0 +1,39 @@
+{
+  "case_id": "legacy-json-007",
+  "category": "legacy-json",
+  "name": "多规则组合：CSS 提取后正则清洗与替换",
+  "input": {
+    "operation": "content",
+    "chapterUrl": "https://books.example/book/1/1",
+    "source": {
+      "bookSourceName": "合成书源",
+      "bookSourceUrl": "https://books.example",
+      "ruleContent": {
+        "content": ".content@text##广告[:：].*##"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": "<div class='content'>合成正文。广告：请访问 example</div>"
+    }
+  },
+  "context": {},
+  "expected": {
+    "value": {
+      "content": "合成正文。"
+    }
+  },
+  "expected_error": null,
+  "compatibility": "pending-verification",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "origin": "synthetic: LegadoQ-Compatibility phase1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
+  },
+  "version": "1",
+  "notes": "待验证：##正则##替换## 组合语法、作用顺序与贪婪匹配边界需旧版实测；本例固定清洗后结果形状。",
+  "introduced_in": "2026-12-15"
+}

@@ -1,0 +1,37 @@
+{
+  "case_id": "migration-006",
+  "category": "migration",
+  "name": "备份与回滚：迁移前备份可完整恢复",
+  "input": {
+    "from_version": "legacy",
+    "to_version": "next",
+    "entities": [
+      "books",
+      "sources",
+      "progress"
+    ],
+    "backup": {
+      "created_before_migration": true
+    }
+  },
+  "context": {},
+  "expected": {
+    "value": {
+      "rollback_supported": true,
+      "restores_original": true
+    }
+  },
+  "expected_error": null,
+  "compatibility": "pending-verification",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "origin": "synthetic: LegadoQ-Compatibility phase1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
+  },
+  "version": "1",
+  "notes": "待验证：备份格式与回滚入口；回滚后旧版可继续使用原数据为规范性要求。",
+  "introduced_in": "2026-12-15"
+}

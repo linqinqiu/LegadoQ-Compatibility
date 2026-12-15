@@ -19,9 +19,14 @@
   "assertion": "structural",
   "source": {
     "type": "synthetic",
-    "license": "CC0-1.0"
+    "license": "CC0-1.0",
+    "origin": "synthetic: LegadoQ-Compatibility batch2 boundary corpus (2026-12-15)",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
   },
   "version": "1",
   "introduced_in": "2026-12-15",
-  "notes": "UNVERIFIED: 上限值待实测"
+  "notes": "UNVERIFIED: 上限值待实测",
+  "context": {},
+  "expected_error": null
 }

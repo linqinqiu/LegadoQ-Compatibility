@@ -8,15 +8,21 @@
       "result": "样本正文"
     }
   },
+  "context": {},
   "expected": {
     "value": "样本正文"
   },
+  "expected_error": null,
   "compatibility": "required",
   "assertion": "structural",
   "source": {
     "type": "synthetic",
-    "license": "CC0-1.0"
+    "origin": "synthetic: LegadoQ-Compatibility batch1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
   },
   "version": "1",
+  "notes": "",
   "introduced_in": "2026-12-15"
 }

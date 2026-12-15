@@ -1,0 +1,49 @@
+{
+  "case_id": "epub-002",
+  "category": "epub",
+  "name": "EPUB3：nav 文档目录与固定布局标记",
+  "input": {
+    "file": {
+      "name": "合成3.epub",
+      "synthetic_structure": {
+        "version": "3.0",
+        "metadata": {
+          "title": "合成书名三"
+        },
+        "nav": [
+          "第1章",
+          "第2章"
+        ],
+        "spine": [
+          "c1.xhtml",
+          "c2.xhtml"
+        ],
+        "rendition_layout": "reflowable"
+      }
+    }
+  },
+  "context": {},
+  "expected": {
+    "value": {
+      "title": "合成书名三",
+      "toc": [
+        "第1章",
+        "第2章"
+      ],
+      "fixed_layout": false
+    }
+  },
+  "expected_error": null,
+  "compatibility": "pending-verification",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "origin": "synthetic: LegadoQ-Compatibility phase1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
+  },
+  "version": "1",
+  "notes": "待验证：EPUB3 nav 与 NCX 并存时优先哪一个、fixed-layout 的阅读处理，需旧版实测。",
+  "introduced_in": "2026-12-15"
+}

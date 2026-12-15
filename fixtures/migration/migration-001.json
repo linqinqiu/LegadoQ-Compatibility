@@ -1,0 +1,45 @@
+{
+  "case_id": "migration-001",
+  "category": "migration",
+  "name": "书籍与阅读进度迁移：计数与进度保真",
+  "input": {
+    "from_version": "legacy",
+    "to_version": "next",
+    "entities": [
+      "books",
+      "progress"
+    ],
+    "snapshot": {
+      "books": 3,
+      "progress": [
+        {
+          "book": "合成书名甲",
+          "chapter_index": 5,
+          "char_offset": 42
+        }
+      ]
+    }
+  },
+  "context": {},
+  "expected": {
+    "value": {
+      "books": 3,
+      "progress_preserved": true,
+      "chapter_index": 5,
+      "char_offset": 42
+    }
+  },
+  "expected_error": null,
+  "compatibility": "pending-verification",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "origin": "synthetic: LegadoQ-Compatibility phase1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
+  },
+  "version": "1",
+  "notes": "待验证：旧版进度存储粒度与新版映射；迁移不得静默丢进度。",
+  "introduced_in": "2026-12-15"
+}

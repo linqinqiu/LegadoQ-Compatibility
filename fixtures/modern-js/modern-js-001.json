@@ -1,0 +1,25 @@
+{
+  "case_id": "modern-js-001",
+  "category": "modern-js",
+  "name": "Promise 基本链与值传递",
+  "input": {
+    "script": "Promise.resolve(20).then(v => v + 1).then(v => v * 2)"
+  },
+  "context": {},
+  "expected": {
+    "value": 42
+  },
+  "expected_error": null,
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "origin": "synthetic: LegadoQ-Compatibility phase1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
+  },
+  "version": "1",
+  "notes": "Modern JS 语言语义，与 Legacy JS 分开定义；不绑定任何引擎。",
+  "introduced_in": "2026-12-15"
+}

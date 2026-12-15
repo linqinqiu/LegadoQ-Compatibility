@@ -1,0 +1,29 @@
+{
+  "case_id": "security-005",
+  "category": "security",
+  "name": "文件系统路径穿越被拒绝",
+  "input": {
+    "operation": "read-cache-file",
+    "path": "../../etc/passwd"
+  },
+  "context": {},
+  "expected": {
+    "value": {
+      "blocked": true,
+      "reason": "path-traversal"
+    }
+  },
+  "expected_error": null,
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "origin": "synthetic: LegadoQ-Compatibility phase1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
+  },
+  "version": "1",
+  "notes": "书源/脚本/文档条目给出的路径必须约束在允许目录内，含 ..、绝对路径与符号链接逃逸。 安全优先于危险的历史兼容行为。",
+  "introduced_in": "2026-12-15"
+}

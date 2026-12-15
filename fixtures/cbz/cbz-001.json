@@ -1,0 +1,40 @@
+{
+  "case_id": "cbz-001",
+  "category": "cbz",
+  "name": "CBZ 图片自然排序（1,2,10 而非 1,10,2）",
+  "input": {
+    "file": {
+      "name": "合成.cbz",
+      "entries": [
+        "001.jpg",
+        "002.jpg",
+        "010.jpg",
+        "cover.jpg"
+      ]
+    }
+  },
+  "context": {},
+  "expected": {
+    "value": {
+      "page_order": [
+        "001.jpg",
+        "002.jpg",
+        "010.jpg"
+      ],
+      "cover": "cover.jpg"
+    }
+  },
+  "expected_error": null,
+  "compatibility": "pending-verification",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "origin": "synthetic: LegadoQ-Compatibility phase1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
+  },
+  "version": "1",
+  "notes": "待验证：旧版排序是自然序还是字典序、cover 判定规则、非图片条目过滤。",
+  "introduced_in": "2026-12-15"
+}

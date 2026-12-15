@@ -1,0 +1,41 @@
+{
+  "case_id": "txt-001",
+  "category": "txt",
+  "name": "TXT 章节切分：章标题行识别",
+  "input": {
+    "file": {
+      "name": "合成.txt",
+      "encoding": "utf-8",
+      "text": "合成书名\n\n第1章 起\n正文一。\n\n第2章 承\n正文二。\n"
+    }
+  },
+  "context": {},
+  "expected": {
+    "value": {
+      "title": "合成书名",
+      "chapters": [
+        {
+          "name": "第1章 起",
+          "content": "正文一。"
+        },
+        {
+          "name": "第2章 承",
+          "content": "正文二。"
+        }
+      ]
+    }
+  },
+  "expected_error": null,
+  "compatibility": "pending-verification",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "origin": "synthetic: LegadoQ-Compatibility phase1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
+  },
+  "version": "1",
+  "notes": "待验证：旧版章节标题正则集合、卷名/序章处理与书名推断（文件名 vs 首行）需旧版实测。",
+  "introduced_in": "2026-12-15"
+}

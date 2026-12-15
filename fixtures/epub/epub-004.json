@@ -1,0 +1,33 @@
+{
+  "case_id": "epub-004",
+  "category": "epub",
+  "name": "EPUB 异常文件：缺 OPF 给明确错误不崩溃",
+  "input": {
+    "file": {
+      "name": "损坏.epub",
+      "synthetic_structure": {
+        "entries": [
+          "mimetype",
+          "META-INF/container.xml"
+        ],
+        "container_rootfile": "OEBPS/content.opf",
+        "opf_present": false
+      }
+    }
+  },
+  "context": {},
+  "expected": {},
+  "expected_error": "InvalidDocument",
+  "compatibility": "pending-verification",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "origin": "synthetic: LegadoQ-Compatibility phase1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
+  },
+  "version": "1",
+  "notes": "待验证：旧版对损坏 EPUB 的错误类型与提示；错误命名待新版规范冻结，暂用 InvalidDocument 占位并标 pending。",
+  "introduced_in": "2026-12-15"
+}

@@ -6,16 +6,21 @@
     "html": "<h2>题</h2><p>首段</p><p>次段</p>",
     "rule": "//h2/following-sibling::p[1]/text()"
   },
+  "context": {},
   "expected": {
     "value": "首段"
   },
+  "expected_error": null,
   "compatibility": "allowed-diff",
   "assertion": "structural",
   "source": {
     "type": "synthetic",
-    "license": "CC0-1.0"
+    "origin": "synthetic: LegadoQ-Compatibility batch1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
   },
   "version": "1",
-  "introduced_in": "2026-12-15",
-  "notes": "XPath 函数/并集在不同宿主的标量与列表归一方式需差分确认。"
+  "notes": "XPath 函数/并集在不同宿主的标量与列表归一方式需差分确认。",
+  "introduced_in": "2026-12-15"
 }

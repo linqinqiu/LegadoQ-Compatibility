@@ -1,0 +1,53 @@
+{
+  "case_id": "epub-003",
+  "category": "epub",
+  "name": "EPUB 目录层级与图片资源引用",
+  "input": {
+    "file": {
+      "name": "合成图.epub",
+      "synthetic_structure": {
+        "version": "3.0",
+        "toc": [
+          {
+            "name": "卷一",
+            "children": [
+              {
+                "name": "第1章"
+              }
+            ]
+          }
+        ],
+        "resources": [
+          "images/cover.jpg",
+          "images/p1.png"
+        ],
+        "chapter_images": {
+          "c1.xhtml": [
+            "images/p1.png"
+          ]
+        }
+      }
+    }
+  },
+  "context": {},
+  "expected": {
+    "value": {
+      "toc_depth": 2,
+      "cover": "images/cover.jpg",
+      "chapter_image_count": 1
+    }
+  },
+  "expected_error": null,
+  "compatibility": "pending-verification",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "origin": "synthetic: LegadoQ-Compatibility phase1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
+  },
+  "version": "1",
+  "notes": "待验证：封面判定（properties=cover-image vs meta cover）、相对路径图片解析基准。",
+  "introduced_in": "2026-12-15"
+}

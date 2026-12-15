@@ -1,0 +1,25 @@
+{
+  "case_id": "modern-js-004",
+  "category": "modern-js",
+  "name": "Headers 构造与大小写不敏感读取",
+  "input": {
+    "script": "const h = new Headers({'Content-Type':'text/plain'}); h.get('content-type')"
+  },
+  "context": {},
+  "expected": {
+    "value": "text/plain"
+  },
+  "expected_error": null,
+  "compatibility": "pending-verification",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "origin": "synthetic: LegadoQ-Compatibility phase1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
+  },
+  "version": "1",
+  "notes": "待验证：Headers/Request/Response 是否完整提供 Web 语义（迭代、append 合并等），需新版规范确认。",
+  "introduced_in": "2026-12-15"
+}

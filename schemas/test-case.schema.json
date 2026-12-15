@@ -1,1 +1,157 @@
-{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"assertion":{"default":"strict","enum":["strict","ignore-whitespace","structural"]},"case_id":{"pattern":"^[a-z0-9-]+-[0-9]{3,}$","type":"string"},"category":{"enum":["legacy-json","legacy-js","modern-js","css","xpath","jsonpath","regex","http","txt","epub","pdf","cbz","migration","security"]},"compatibility":{"enum":["required","allowed-diff","unsupported"]},"context":{"type":"object"},"expected":{"type":"object"},"expected_error":{"type":["string","null"]},"input":{"type":"object"},"introduced_in":{"type":"string"},"known_deviations":{"items":{"type":"string"},"type":"array"},"legacy_reference":{"type":"string"},"name":{"type":"string"},"notes":{"type":"string"},"source":{"properties":{"collected_at":{"type":"string"},"license":{"type":"string"},"origin":{"type":"string"},"type":{"enum":["synthetic","anonymized","licensed","legacy-extract"]}},"required":["type","license"],"type":"object"},"tags":{"items":{"type":"string"},"type":"array"},"version":{"type":"string"}},"required":["case_id","category","name","input","expected","compatibility","source"],"title":"LegadoQ Compatibility Test Case V1","type":"object"}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/legadoq-compatibility/test-case.schema.json",
+  "title": "LegadoQ Compatibility Test Case",
+  "description": "统一兼容性测试用例。expected 必须独立于被测实现产生；不得用 LegadoQ-Next 自生成预期再证明自身正确。未实测的旧版行为标 pending-verification。",
+  "type": "object",
+  "required": [
+    "case_id",
+    "category",
+    "name",
+    "input",
+    "context",
+    "expected",
+    "expected_error",
+    "compatibility",
+    "source",
+    "version",
+    "notes"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+-[0-9]{3,}$",
+      "description": "全局唯一永久 ID，格式 <category-prefix>-<序号>。"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "legacy-json",
+        "legacy-js",
+        "modern-js",
+        "css",
+        "xpath",
+        "jsonpath",
+        "regex",
+        "http",
+        "txt",
+        "epub",
+        "pdf",
+        "cbz",
+        "migration",
+        "security"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "input": {
+      "type": "object",
+      "description": "明确输入：规则/脚本/请求/合成文件结构等。"
+    },
+    "context": {
+      "type": "object",
+      "description": "执行上下文（宿主变量、基地址、设置等）；无则 {}。"
+    },
+    "expected": {
+      "type": "object",
+      "description": "预期输出。形如 {\"value\": ...} 时 diff-runner 比较 output.value；expected_error 非空时可为 {}。"
+    },
+    "expected_error": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "预期错误类型名；不预期报错时为 null。"
+    },
+    "compatibility": {
+      "type": "string",
+      "enum": [
+        "required",
+        "allowed-difference",
+        "allowed-diff",
+        "unsupported",
+        "pending-verification"
+      ],
+      "description": "required=必须一致；allowed-difference=允许合理新旧差异（不盲目复制旧 Bug）；unsupported=明确不支持；pending-verification=预期尚未经旧版参考验证。allowed-diff 为历史别名，已弃用，待逐条迁移为 allowed-difference，validator 对其报 warning。"
+    },
+    "assertion": {
+      "type": "string",
+      "enum": [
+        "strict",
+        "ignore-whitespace",
+        "structural"
+      ],
+      "default": "structural"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "type",
+        "origin",
+        "license",
+        "collected_at",
+        "permission"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "synthetic",
+            "anonymized",
+            "licensed",
+            "legacy-extract"
+          ]
+        },
+        "origin": {
+          "type": "string",
+          "minLength": 1,
+          "description": "来源出处；合成样本写明合成批次。"
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "collected_at": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "permission": {
+          "type": "string",
+          "minLength": 1,
+          "description": "授权依据，如 CC0-1.0 dedication by author。"
+        }
+      },
+      "additionalProperties": true
+    },
+    "version": {
+      "type": "string",
+      "description": "用例格式/语义版本。"
+    },
+    "notes": {
+      "type": "string",
+      "description": "待验证点、差异理由、安全说明等；无则空串。"
+    },
+    "introduced_in": {
+      "type": "string"
+    },
+    "legacy_reference": {
+      "type": "string",
+      "description": "旧版参考出处（文档/实测记录），不得伪造。"
+    },
+    "known_deviations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true
+}

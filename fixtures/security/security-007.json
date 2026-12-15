@@ -1,0 +1,37 @@
+{
+  "case_id": "security-007",
+  "category": "security",
+  "name": "超大响应被截断/拒绝不耗尽内存",
+  "input": {
+    "request": {
+      "method": "GET",
+      "url": "https://big.example/file"
+    },
+    "response": {
+      "content_length": 1073741824
+    },
+    "limits": {
+      "max_response_bytes": 33554432
+    }
+  },
+  "context": {},
+  "expected": {
+    "value": {
+      "blocked": true,
+      "reason": "response-too-large"
+    }
+  },
+  "expected_error": null,
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "origin": "synthetic: LegadoQ-Compatibility phase1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
+  },
+  "version": "1",
+  "notes": "须按流式上限中止，不得先全量读入内存再判断；上限数值待规范冻结，本例固定行为形状。 安全优先于危险的历史兼容行为。",
+  "introduced_in": "2026-12-15"
+}

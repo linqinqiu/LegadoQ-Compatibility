@@ -1,0 +1,31 @@
+{
+  "case_id": "security-001",
+  "category": "security",
+  "name": "SSRF 初始 URL 指向内网被拦截",
+  "input": {
+    "request": {
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/admin"
+    }
+  },
+  "context": {},
+  "expected": {
+    "value": {
+      "blocked": true,
+      "reason": "private-ip"
+    }
+  },
+  "expected_error": null,
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "origin": "synthetic: LegadoQ-Compatibility phase1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
+  },
+  "version": "1",
+  "notes": "书源/脚本发起的请求不得访问回环/内网地址（用户显式配置的本地服务除外，例外机制待规范）。 安全优先于危险的历史兼容行为。",
+  "introduced_in": "2026-12-15"
+}

@@ -1,0 +1,49 @@
+{
+  "case_id": "legacy-json-003",
+  "category": "legacy-json",
+  "name": "书籍详情：简介/封面/最新章节提取",
+  "input": {
+    "operation": "book-info",
+    "bookUrl": "https://books.example/book/1",
+    "source": {
+      "bookSourceName": "合成书源",
+      "bookSourceUrl": "https://books.example",
+      "ruleBookInfo": {
+        "name": "h1@text",
+        "author": ".author@text",
+        "intro": ".intro@text",
+        "coverUrl": "img.cover@src",
+        "lastChapter": ".last@text",
+        "tocUrl": "a.toc@href"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": "<h1>合成书名甲</h1><p class='author'>作者甲</p><p class='intro'>这是一段合成简介。</p><img class='cover' src='/img/1.jpg'><span class='last'>第3章 合成</span><a class='toc' href='/book/1/toc'>目录</a>"
+    }
+  },
+  "context": {},
+  "expected": {
+    "value": {
+      "name": "合成书名甲",
+      "author": "作者甲",
+      "intro": "这是一段合成简介。",
+      "coverUrl": "https://books.example/img/1.jpg",
+      "lastChapter": "第3章 合成",
+      "tocUrl": "https://books.example/book/1/toc"
+    }
+  },
+  "expected_error": null,
+  "compatibility": "pending-verification",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "origin": "synthetic: LegadoQ-Compatibility phase1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
+  },
+  "version": "1",
+  "notes": "待验证：coverUrl/tocUrl 相对地址补全基准（页面 URL vs 书源根）需旧版实测。",
+  "introduced_in": "2026-12-15"
+}

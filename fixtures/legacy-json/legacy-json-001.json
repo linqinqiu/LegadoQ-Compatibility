@@ -1,0 +1,53 @@
+{
+  "case_id": "legacy-json-001",
+  "category": "legacy-json",
+  "name": "搜索书籍：列表规则提取书名/作者/详情链接",
+  "input": {
+    "operation": "search",
+    "keyword": "合成",
+    "page": 1,
+    "source": {
+      "bookSourceName": "合成书源",
+      "bookSourceUrl": "https://books.example",
+      "searchUrl": "https://books.example/search?q={{key}}&page={{page}}",
+      "ruleSearch": {
+        "bookList": ".books li",
+        "name": ".t@text",
+        "author": ".a@text",
+        "bookUrl": ".t@href"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": "<ul class='books'><li><a class='t' href='/book/1'>合成书名甲</a><span class='a'>作者甲</span></li><li><a class='t' href='/book/2'>合成书名乙</a><span class='a'>作者乙</span></li></ul>"
+    }
+  },
+  "context": {},
+  "expected": {
+    "value": [
+      {
+        "name": "合成书名甲",
+        "author": "作者甲",
+        "bookUrl": "https://books.example/book/1"
+      },
+      {
+        "name": "合成书名乙",
+        "author": "作者乙",
+        "bookUrl": "https://books.example/book/2"
+      }
+    ]
+  },
+  "expected_error": null,
+  "compatibility": "pending-verification",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "origin": "synthetic: LegadoQ-Compatibility phase1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
+  },
+  "version": "1",
+  "notes": "待验证：相对 URL 是否按 bookSourceUrl 补全、字段名映射（name/author/bookUrl）与旧版一致性，需旧版参考实测。",
+  "introduced_in": "2026-12-15"
+}

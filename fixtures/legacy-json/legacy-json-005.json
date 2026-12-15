@@ -1,0 +1,41 @@
+{
+  "case_id": "legacy-json-005",
+  "category": "legacy-json",
+  "name": "正文获取：段落拼接与下一页链接",
+  "input": {
+    "operation": "content",
+    "chapterUrl": "https://books.example/book/1/1",
+    "source": {
+      "bookSourceName": "合成书源",
+      "bookSourceUrl": "https://books.example",
+      "ruleContent": {
+        "content": ".content p@text",
+        "nextContentUrl": "a.next@href"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": "<div class='content'><p>合成正文第一段。</p><p>合成正文第二段。</p></div><a class='next' href='/book/1/1_2'>下一页</a>"
+    }
+  },
+  "context": {},
+  "expected": {
+    "value": {
+      "content": "合成正文第一段。\n合成正文第二段。",
+      "nextContentUrl": "https://books.example/book/1/1_2"
+    }
+  },
+  "expected_error": null,
+  "compatibility": "pending-verification",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "origin": "synthetic: LegadoQ-Compatibility phase1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
+  },
+  "version": "1",
+  "notes": "待验证：多段落拼接分隔符（换行/空行/无）与首行缩进处理需旧版实测，本例暂定单换行。",
+  "introduced_in": "2026-12-15"
+}

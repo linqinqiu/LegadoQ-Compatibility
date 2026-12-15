@@ -1,0 +1,50 @@
+{
+  "case_id": "legacy-json-008",
+  "category": "legacy-json",
+  "name": "缺失字段与空值：可选字段缺失不报错、必填缺失给空结果",
+  "input": {
+    "operation": "search",
+    "keyword": "合成",
+    "page": 1,
+    "source": {
+      "bookSourceName": "合成书源",
+      "bookSourceUrl": "https://books.example",
+      "searchUrl": "https://books.example/search?q={{key}}",
+      "ruleSearch": {
+        "bookList": ".books li",
+        "name": ".t@text",
+        "author": ".a@text",
+        "bookUrl": ".t@href",
+        "kind": ".k@text"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": "<ul class='books'><li><a class='t' href='/book/9'>合成书名丙</a></li><li><span class='a'>无名作者</span></li></ul>"
+    }
+  },
+  "context": {},
+  "expected": {
+    "value": [
+      {
+        "name": "合成书名丙",
+        "author": "",
+        "bookUrl": "https://books.example/book/9",
+        "kind": ""
+      }
+    ]
+  },
+  "expected_error": null,
+  "compatibility": "pending-verification",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "origin": "synthetic: LegadoQ-Compatibility phase1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
+  },
+  "version": "1",
+  "notes": "待验证：缺 name/bookUrl 的条目是丢弃还是保留空字段、缺失可选字段是空串还是 null，需旧版实测；本例暂定丢弃无名条目、缺失字段为空串。",
+  "introduced_in": "2026-12-15"
+}

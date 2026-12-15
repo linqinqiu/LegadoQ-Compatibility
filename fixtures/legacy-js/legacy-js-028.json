@@ -13,16 +13,21 @@
       }
     }
   },
+  "context": {},
   "expected": {
     "value": "{\"ok\":true}"
   },
+  "expected_error": null,
   "compatibility": "allowed-diff",
   "assertion": "structural",
   "source": {
     "type": "synthetic",
-    "license": "CC0-1.0"
+    "origin": "synthetic: LegadoQ-Compatibility batch1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
   },
   "version": "1",
-  "introduced_in": "2026-12-15",
-  "notes": "需差分适配器注入 mock_http；真实宿主返回形态需确认。"
+  "notes": "需差分适配器注入 mock_http；真实宿主返回形态需确认。",
+  "introduced_in": "2026-12-15"
 }

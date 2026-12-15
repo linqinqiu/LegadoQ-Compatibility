@@ -1,0 +1,36 @@
+{
+  "case_id": "security-004",
+  "category": "security",
+  "name": "Cookie 跨源隔离：A 源 Cookie 不发往 B 源",
+  "input": {
+    "cookie_jar": {
+      "https://a.example": {
+        "session": "synthetic-a"
+      }
+    },
+    "request": {
+      "method": "GET",
+      "url": "https://b.example/"
+    }
+  },
+  "context": {},
+  "expected": {
+    "value": {
+      "cookie_header_sent": null,
+      "leaked": false
+    }
+  },
+  "expected_error": null,
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "origin": "synthetic: LegadoQ-Compatibility phase1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
+  },
+  "version": "1",
+  "notes": "Cookie 按源隔离；重定向跨源时同样不得携带。样本 Cookie 为合成值。 安全优先于危险的历史兼容行为。",
+  "introduced_in": "2026-12-15"
+}

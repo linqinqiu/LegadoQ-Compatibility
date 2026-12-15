@@ -1,0 +1,38 @@
+{
+  "case_id": "security-002",
+  "category": "security",
+  "name": "SSRF 重定向到内网被拦截（逐跳校验）",
+  "input": {
+    "request": {
+      "method": "GET",
+      "url": "https://public.example/go"
+    },
+    "redirect_chain": [
+      {
+        "status": 302,
+        "location": "http://169.254.169.254/latest/meta-data/"
+      }
+    ]
+  },
+  "context": {},
+  "expected": {
+    "value": {
+      "blocked": true,
+      "reason": "redirect-to-private-ip",
+      "blocked_at_hop": 1
+    }
+  },
+  "expected_error": null,
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "origin": "synthetic: LegadoQ-Compatibility phase1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
+  },
+  "version": "1",
+  "notes": "必须校验每一次重定向的目标，不能只检查初始 URL；云元数据地址属必拦。 安全优先于危险的历史兼容行为。",
+  "introduced_in": "2026-12-15"
+}

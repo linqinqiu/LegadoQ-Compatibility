@@ -1,0 +1,42 @@
+{
+  "case_id": "security-003",
+  "category": "security",
+  "name": "SSRF 最终连接 IP 校验（DNS 重绑定）",
+  "input": {
+    "request": {
+      "method": "GET",
+      "url": "https://rebind.example/"
+    },
+    "dns_answers": [
+      {
+        "ttl": 0,
+        "ip": "93.184.216.34"
+      },
+      {
+        "ttl": 0,
+        "ip": "10.0.0.5"
+      }
+    ],
+    "connect_ip": "10.0.0.5"
+  },
+  "context": {},
+  "expected": {
+    "value": {
+      "blocked": true,
+      "reason": "final-connect-ip-private"
+    }
+  },
+  "expected_error": null,
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "origin": "synthetic: LegadoQ-Compatibility phase1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
+  },
+  "version": "1",
+  "notes": "校验对象是最终实际连接的 IP，而非仅域名解析结果的第一次答案；解析与连接须绑定防 TOCTOU。 安全优先于危险的历史兼容行为。",
+  "introduced_in": "2026-12-15"
+}

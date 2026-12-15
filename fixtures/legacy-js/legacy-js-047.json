@@ -12,9 +12,14 @@
   "assertion": "structural",
   "source": {
     "type": "synthetic",
-    "license": "CC0-1.0"
+    "license": "CC0-1.0",
+    "origin": "synthetic: LegadoQ-Compatibility batch2 boundary corpus (2026-12-15)",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
   },
   "version": "1",
   "introduced_in": "2026-12-15",
-  "notes": "UNVERIFIED: 源码361行注入 Reload"
+  "notes": "UNVERIFIED: 源码361行注入 Reload",
+  "context": {},
+  "expected_error": null
 }

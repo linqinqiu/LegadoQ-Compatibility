@@ -1,0 +1,39 @@
+{
+  "case_id": "security-008",
+  "category": "security",
+  "name": "恶意文档：解压炸弹/超大条目被拒绝",
+  "input": {
+    "file": {
+      "name": "恶意.epub",
+      "synthetic_structure": {
+        "entries": [
+          {
+            "name": "a.xhtml",
+            "compressed": 1024,
+            "uncompressed": 1073741824
+          }
+        ]
+      }
+    }
+  },
+  "context": {},
+  "expected": {
+    "value": {
+      "blocked": true,
+      "reason": "decompression-limit"
+    }
+  },
+  "expected_error": null,
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "origin": "synthetic: LegadoQ-Compatibility phase1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
+  },
+  "version": "1",
+  "notes": "EPUB/CBZ 等容器须限制条目数、单条目与总解压大小及压缩比。 安全优先于危险的历史兼容行为。",
+  "introduced_in": "2026-12-15"
+}

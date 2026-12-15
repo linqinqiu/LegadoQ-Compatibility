@@ -1,0 +1,35 @@
+{
+  "case_id": "modern-js-003",
+  "category": "modern-js",
+  "name": "fetch 形状：GET 返回 Response 字段",
+  "input": {
+    "script": "fetch('https://api.example/data').then(r => ({status: r.status, ok: r.ok}))",
+    "mock_response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": "{\"ok\":true}"
+    }
+  },
+  "context": {},
+  "expected": {
+    "value": {
+      "status": 200,
+      "ok": true
+    }
+  },
+  "expected_error": null,
+  "compatibility": "pending-verification",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "origin": "synthetic: LegadoQ-Compatibility phase1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
+  },
+  "version": "1",
+  "notes": "待验证：fetch 是否为 Modern JS 宿主 API、是否走与 HTTP 规则相同的 Cookie/重定向/SSRF 策略，需新版规范确认；本例只固定形状。",
+  "introduced_in": "2026-12-15"
+}

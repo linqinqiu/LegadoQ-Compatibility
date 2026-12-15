@@ -1,0 +1,40 @@
+{
+  "case_id": "cbz-002",
+  "category": "cbz",
+  "name": "CBZ ComicInfo 元数据读取",
+  "input": {
+    "file": {
+      "name": "合成.cbz",
+      "entries": [
+        "001.jpg",
+        "ComicInfo.xml"
+      ],
+      "comic_info": {
+        "Title": "合成漫画",
+        "Writer": "作者甲",
+        "PageCount": 1
+      }
+    }
+  },
+  "context": {},
+  "expected": {
+    "value": {
+      "title": "合成漫画",
+      "author": "作者甲",
+      "page_count": 1
+    }
+  },
+  "expected_error": null,
+  "compatibility": "pending-verification",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "origin": "synthetic: LegadoQ-Compatibility phase1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
+  },
+  "version": "1",
+  "notes": "待验证：旧版是否读取 ComicInfo.xml 及其字段映射。",
+  "introduced_in": "2026-12-15"
+}

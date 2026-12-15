@@ -6,16 +6,21 @@
     "script": "typeof Packages.com.example.NotAllowed",
     "context": {}
   },
+  "context": {},
   "expected": {
     "value": "undefined"
   },
+  "expected_error": null,
   "compatibility": "required",
   "assertion": "structural",
   "source": {
     "type": "synthetic",
-    "license": "CC0-1.0"
+    "origin": "synthetic: LegadoQ-Compatibility batch1 (2026-12-15)",
+    "license": "CC0-1.0",
+    "collected_at": "2026-12-15",
+    "permission": "CC0-1.0 dedication by author"
   },
   "version": "1",
-  "introduced_in": "2026-12-15",
-  "notes": "compatibility.md：白名单外类为 undefined，反射禁用。"
+  "notes": "compatibility.md：白名单外类为 undefined，反射禁用。",
+  "introduced_in": "2026-12-15"
 }
