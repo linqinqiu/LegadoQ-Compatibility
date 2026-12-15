@@ -1,0 +1,32 @@
+{
+  "case_id": "http-023",
+  "category": "http",
+  "name": "500重试后成功",
+  "input": {
+    "request": {
+      "method": "GET",
+      "url": "https://http.example/flaky"
+    },
+    "responses": [
+      {
+        "status": 500
+      },
+      {
+        "status": 200,
+        "body": "ok"
+      }
+    ]
+  },
+  "expected": {
+    "body": "ok"
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "UNVERIFIED: 重试策略待实测"
+}

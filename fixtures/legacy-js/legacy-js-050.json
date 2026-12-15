@@ -1,0 +1,20 @@
+{
+  "case_id": "legacy-js-050",
+  "category": "legacy-js",
+  "name": "environment全局",
+  "input": {
+    "script": "typeof environment"
+  },
+  "expected": {
+    "value": "object"
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "UNVERIFIED: 源码432行注入，字段待实测"
+}

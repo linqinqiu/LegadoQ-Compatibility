@@ -1,0 +1,20 @@
+{
+  "case_id": "legacy-js-063",
+  "category": "legacy-js",
+  "name": "java.t2s繁简",
+  "input": {
+    "script": "java.t2s('繁體')"
+  },
+  "expected": {
+    "value": "繁体"
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "UNVERIFIED: 方法存在性待源码确认"
+}

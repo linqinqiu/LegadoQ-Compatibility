@@ -1,0 +1,22 @@
+{
+  "case_id": "jsonpath-021",
+  "category": "jsonpath",
+  "name": "null值字段",
+  "input": {
+    "json": {
+      "a": null
+    },
+    "rule": "$.a"
+  },
+  "expected": {
+    "value": null
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

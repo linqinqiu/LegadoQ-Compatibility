@@ -1,0 +1,21 @@
+{
+  "case_id": "xpath-025",
+  "category": "xpath",
+  "name": "count函数",
+  "input": {
+    "html": "<ul><li>一</li><li>二</li><li>三</li></ul>",
+    "rule": "count(//li)"
+  },
+  "expected": {
+    "value": 3
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "UNVERIFIED: 标量归一待实测"
+}

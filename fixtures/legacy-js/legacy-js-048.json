@@ -1,0 +1,20 @@
+{
+  "case_id": "legacy-js-048",
+  "category": "legacy-js",
+  "name": "put全局函数",
+  "input": {
+    "script": "typeof put"
+  },
+  "expected": {
+    "value": "function"
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "UNVERIFIED: 源码398行注入 put"
+}

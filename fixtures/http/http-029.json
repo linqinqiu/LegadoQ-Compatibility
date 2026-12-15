@@ -1,0 +1,26 @@
+{
+  "case_id": "http-029",
+  "category": "http",
+  "name": "POST表单编码",
+  "input": {
+    "request": {
+      "method": "POST",
+      "url": "https://http.example/search",
+      "form": {
+        "key": "中文 词"
+      }
+    }
+  },
+  "expected": {
+    "body_contains": "key="
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "UNVERIFIED: 编码归一待实测"
+}

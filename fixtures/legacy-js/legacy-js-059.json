@@ -1,0 +1,20 @@
+{
+  "case_id": "legacy-js-059",
+  "category": "legacy-js",
+  "name": "java.get响应对象形状",
+  "input": {
+    "script": "typeof java.get('https://http.example/')"
+  },
+  "expected": {
+    "value": "object"
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "UNVERIFIED: 源码注释称字符串形状响应对象挂 body()/statusCode()"
+}

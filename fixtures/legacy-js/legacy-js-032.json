@@ -1,0 +1,20 @@
+{
+  "case_id": "legacy-js-032",
+  "category": "legacy-js",
+  "name": "java.digestHex MD5",
+  "input": {
+    "script": "java.digestHex('abc','MD5')"
+  },
+  "expected": {
+    "value": "900150983cd24fb0d6963f7d28e17f72"
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "UNVERIFIED: 方法存在于源码 JsSandbox api.put digestHex，参数顺序/大小写待实测"
+}

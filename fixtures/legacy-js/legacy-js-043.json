@@ -1,0 +1,20 @@
+{
+  "case_id": "legacy-js-043",
+  "category": "legacy-js",
+  "name": "java.deleteMemory",
+  "input": {
+    "script": "java.putMemory('k','v'); java.deleteMemory('k'); java.getFromMemory('k')"
+  },
+  "expected": {
+    "value": null
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "UNVERIFIED: 删除后归一待实测"
+}

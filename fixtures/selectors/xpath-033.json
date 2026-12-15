@@ -1,0 +1,21 @@
+{
+  "case_id": "xpath-033",
+  "category": "xpath",
+  "name": "空文本节点",
+  "input": {
+    "html": "<p></p>",
+    "rule": "//p/text()"
+  },
+  "expected": {
+    "value": []
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "UNVERIFIED"
+}

@@ -1,0 +1,27 @@
+{
+  "case_id": "http-025",
+  "category": "http",
+  "name": "无charset兜底",
+  "input": {
+    "request": {
+      "method": "GET",
+      "url": "https://http.example/raw"
+    },
+    "response": {
+      "status": 200,
+      "body_text": "中文"
+    }
+  },
+  "expected": {
+    "body": "中文"
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "UNVERIFIED"
+}

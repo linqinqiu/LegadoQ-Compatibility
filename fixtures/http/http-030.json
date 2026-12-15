@@ -1,0 +1,27 @@
+{
+  "case_id": "http-030",
+  "category": "http",
+  "name": "超大响应截断",
+  "input": {
+    "request": {
+      "method": "GET",
+      "url": "https://http.example/big"
+    },
+    "response": {
+      "status": 200,
+      "body_length": 5000000
+    }
+  },
+  "expected": {
+    "truncated_or_error": true
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "UNVERIFIED: 上限待实测"
+}

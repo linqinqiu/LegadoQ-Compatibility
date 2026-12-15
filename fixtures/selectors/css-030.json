@@ -1,0 +1,21 @@
+{
+  "case_id": "css-030",
+  "category": "css",
+  "name": "空白归一",
+  "input": {
+    "html": "<p>  甲\n  乙  </p>",
+    "rule": "p@text"
+  },
+  "expected": {
+    "value": "甲 乙"
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "UNVERIFIED: 空白折叠口径待实测"
+}

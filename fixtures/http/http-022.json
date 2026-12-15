@@ -1,0 +1,27 @@
+{
+  "case_id": "http-022",
+  "category": "http",
+  "name": "404错误码",
+  "input": {
+    "request": {
+      "method": "GET",
+      "url": "https://http.example/missing"
+    },
+    "response": {
+      "status": 404,
+      "body": "not found"
+    }
+  },
+  "expected": {
+    "error": true
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "UNVERIFIED: 错误码归一待实测"
+}

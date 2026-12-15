@@ -1,0 +1,21 @@
+{
+  "case_id": "css-022",
+  "category": "css",
+  "name": "空HTML无匹配",
+  "input": {
+    "html": "",
+    "rule": ".title@text"
+  },
+  "expected": {
+    "value": []
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "UNVERIFIED: 空输入归一为空列表还是空串待差分实测"
+}

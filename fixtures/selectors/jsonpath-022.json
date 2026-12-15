@@ -1,0 +1,32 @@
+{
+  "case_id": "jsonpath-022",
+  "category": "jsonpath",
+  "name": "类型混合数组",
+  "input": {
+    "json": {
+      "list": [
+        1,
+        "二",
+        true,
+        null
+      ]
+    },
+    "rule": "$.list[*]"
+  },
+  "expected": {
+    "value": [
+      1,
+      "二",
+      true,
+      null
+    ]
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

@@ -1,0 +1,21 @@
+{
+  "case_id": "regex-028",
+  "category": "regex",
+  "name": "锚点行首",
+  "input": {
+    "text": "甲\n乙",
+    "rule": "(?m)^乙"
+  },
+  "expected": {
+    "value": "乙"
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "UNVERIFIED: 内联标志支持待实测"
+}

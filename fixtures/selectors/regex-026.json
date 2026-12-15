@@ -1,0 +1,21 @@
+{
+  "case_id": "regex-026",
+  "category": "regex",
+  "name": "净化替换带组引用",
+  "input": {
+    "text": "第1章",
+    "rule": "##第(\\d+)章##Chapter $1"
+  },
+  "expected": {
+    "value": "Chapter 1"
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "UNVERIFIED: $1 引用支持待实测"
+}

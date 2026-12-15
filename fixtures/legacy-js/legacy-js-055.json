@@ -1,0 +1,20 @@
+{
+  "case_id": "legacy-js-055",
+  "category": "legacy-js",
+  "name": "无限循环超时",
+  "input": {
+    "script": "while(true){}"
+  },
+  "expected": {
+    "error": "timeout"
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "UNVERIFIED: BoundedJs 超时（源码314行），错误形状待实测"
+}

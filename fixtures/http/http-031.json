@@ -1,0 +1,26 @@
+{
+  "case_id": "http-031",
+  "category": "http",
+  "name": "空响应体",
+  "input": {
+    "request": {
+      "method": "GET",
+      "url": "https://http.example/empty"
+    },
+    "response": {
+      "status": 200,
+      "body": ""
+    }
+  },
+  "expected": {
+    "body": ""
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

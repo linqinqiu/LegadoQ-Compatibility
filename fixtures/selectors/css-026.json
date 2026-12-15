@@ -1,0 +1,21 @@
+{
+  "case_id": "css-026",
+  "category": "css",
+  "name": "缺失属性",
+  "input": {
+    "html": "<a>无链接</a>",
+    "rule": "a@href"
+  },
+  "expected": {
+    "value": []
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "UNVERIFIED: 缺失属性归一待实测"
+}

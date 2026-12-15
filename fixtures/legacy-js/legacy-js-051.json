@@ -1,0 +1,25 @@
+{
+  "case_id": "legacy-js-051",
+  "category": "legacy-js",
+  "name": "JSON.parse对象透传",
+  "input": {
+    "script": "JSON.parse(result).name",
+    "context": {
+      "result": {
+        "name": "甲书"
+      }
+    }
+  },
+  "expected": {
+    "value": "甲书"
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "源码318-341行明确实现：对象原样返回"
+}

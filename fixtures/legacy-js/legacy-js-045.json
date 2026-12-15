@@ -1,0 +1,20 @@
+{
+  "case_id": "legacy-js-045",
+  "category": "legacy-js",
+  "name": "Packages白名单外File",
+  "input": {
+    "script": "typeof Packages.java.io.File"
+  },
+  "expected": {
+    "value": "undefined"
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "UNVERIFIED: 白名单外拒绝方式待实测，安全要求不可用"
+}

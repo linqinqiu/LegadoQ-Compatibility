@@ -1,0 +1,20 @@
+{
+  "case_id": "legacy-js-037",
+  "category": "legacy-js",
+  "name": "java.timeFormat",
+  "input": {
+    "script": "java.timeFormat(0)"
+  },
+  "expected": {
+    "value": "1970-01-01 08:00:00"
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "UNVERIFIED: 时区/格式待实测"
+}

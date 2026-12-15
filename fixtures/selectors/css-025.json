@@ -1,0 +1,26 @@
+{
+  "case_id": "css-025",
+  "category": "css",
+  "name": "组合规则%%交错",
+  "input": {
+    "html": "<ul><li>一</li><li>二</li></ul><ol><li>甲</li><li>乙</li></ol>",
+    "rule": "ul li@text%%ol li@text"
+  },
+  "expected": {
+    "value": [
+      "一",
+      "甲",
+      "二",
+      "乙"
+    ]
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "UNVERIFIED: %% 交错语义待实测"
+}

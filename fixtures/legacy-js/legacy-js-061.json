@@ -1,0 +1,25 @@
+{
+  "case_id": "legacy-js-061",
+  "category": "legacy-js",
+  "name": "chapter变量字段",
+  "input": {
+    "script": "chapter.title",
+    "context": {
+      "chapter": {
+        "title": "第一章"
+      }
+    }
+  },
+  "expected": {
+    "value": "第一章"
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "UNVERIFIED: 源码427行注入 chapter"
+}

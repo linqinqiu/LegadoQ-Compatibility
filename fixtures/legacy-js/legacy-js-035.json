@@ -1,0 +1,20 @@
+{
+  "case_id": "legacy-js-035",
+  "category": "legacy-js",
+  "name": "java.encodeURI中文",
+  "input": {
+    "script": "java.encodeURI('中文')"
+  },
+  "expected": {
+    "value": "%E4%B8%AD%E6%96%87"
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "UNVERIFIED: 源码有此方法"
+}

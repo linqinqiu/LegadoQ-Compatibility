@@ -1,0 +1,20 @@
+{
+  "case_id": "css-032",
+  "category": "css",
+  "name": "属性子串匹配",
+  "input": {
+    "html": "<a href='https://x.example/book/1'>一</a><a href='https://x.example/ch/2'>二</a>",
+    "rule": "a[href*=/book/]@text"
+  },
+  "expected": {
+    "value": "一"
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

@@ -1,0 +1,20 @@
+{
+  "case_id": "regex-025",
+  "category": "regex",
+  "name": "净化替换全量",
+  "input": {
+    "text": "广告正文广告",
+    "rule": "##广告##"
+  },
+  "expected": {
+    "value": "正文"
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

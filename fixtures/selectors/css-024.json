@@ -1,0 +1,21 @@
+{
+  "case_id": "css-024",
+  "category": "css",
+  "name": "组合规则&&拼接",
+  "input": {
+    "html": "<h1>书名</h1><span class='a'>作者</span>",
+    "rule": "h1@text&&.a@text"
+  },
+  "expected": {
+    "value": "书名作者"
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "UNVERIFIED: && 拼接分隔符待实测"
+}

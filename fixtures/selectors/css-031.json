@@ -1,0 +1,20 @@
+{
+  "case_id": "css-031",
+  "category": "css",
+  "name": "嵌套同名标签",
+  "input": {
+    "html": "<div><div><span>深</span></div></div>",
+    "rule": "div span@text"
+  },
+  "expected": {
+    "value": "深"
+  },
+  "compatibility": "required",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15"
+}

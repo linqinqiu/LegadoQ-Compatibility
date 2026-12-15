@@ -1,0 +1,24 @@
+{
+  "case_id": "css-023",
+  "category": "css",
+  "name": "畸形HTML未闭合标签",
+  "input": {
+    "html": "<div class='c'><p>甲<p>乙",
+    "rule": ".c p@text"
+  },
+  "expected": {
+    "value": [
+      "甲",
+      "乙"
+    ]
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "UNVERIFIED: Jsoup 容错解析结果待实测"
+}

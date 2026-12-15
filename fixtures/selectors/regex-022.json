@@ -1,0 +1,21 @@
+{
+  "case_id": "regex-022",
+  "category": "regex",
+  "name": "无匹配",
+  "input": {
+    "text": "abc",
+    "rule": "\\d+"
+  },
+  "expected": {
+    "value": null
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "UNVERIFIED: 无匹配归一待实测"
+}

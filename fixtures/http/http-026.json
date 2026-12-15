@@ -1,0 +1,24 @@
+{
+  "case_id": "http-026",
+  "category": "http",
+  "name": "Cookie隔离跨源",
+  "input": {
+    "request": {
+      "method": "GET",
+      "url": "https://a.example/"
+    },
+    "cookie_from": "https://b.example/"
+  },
+  "expected": {
+    "cookie_sent": false
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "UNVERIFIED: 隔离实现待实测，安全要求不发送"
+}

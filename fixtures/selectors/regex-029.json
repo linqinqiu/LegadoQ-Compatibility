@@ -1,0 +1,21 @@
+{
+  "case_id": "regex-029",
+  "category": "regex",
+  "name": "非法正则",
+  "input": {
+    "text": "abc",
+    "rule": "(["
+  },
+  "expected": {
+    "error": true
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "UNVERIFIED"
+}

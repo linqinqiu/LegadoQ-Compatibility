@@ -1,0 +1,21 @@
+{
+  "case_id": "xpath-023",
+  "category": "xpath",
+  "name": "不存在节点",
+  "input": {
+    "html": "<p>甲</p>",
+    "rule": "//h2/text()"
+  },
+  "expected": {
+    "value": []
+  },
+  "compatibility": "allowed-diff",
+  "assertion": "structural",
+  "source": {
+    "type": "synthetic",
+    "license": "CC0-1.0"
+  },
+  "version": "1",
+  "introduced_in": "2026-12-15",
+  "notes": "UNVERIFIED: 空结果归一待实测"
+}
