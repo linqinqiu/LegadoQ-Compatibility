@@ -1,0 +1,6047 @@
+{
+  "tool": "diff-runner",
+  "cases_total": 265,
+  "legacy_adapter": "/home/hatch/workspace/tools/jdk17/bin/java -Djdk.net.hosts.file=/home/hatch/workspace/legado-research/legacy-adapter-work/hosts.txt -jar /home/hatch/workspace/legado-research/legacy-adapter-work/product/app/build/libs/compat-legacy-adapter-0.5.0-all.jar",
+  "modern_adapter": null,
+  "compare_mode": "per-case assertion",
+  "summary": {
+    "PASS": 0,
+    "EXPECTED-DIFF": 0,
+    "UNSUPPORTED": 0,
+    "REGRESSION": 53,
+    "UNVERIFIED": 212
+  },
+  "results": [
+    {
+      "case_id": "cbz-001",
+      "category": "cbz",
+      "compatibility": "pending-verification",
+      "legacy": {
+        "status": "UNVERIFIED",
+        "adapter_status": "unsupported",
+        "elapsed_ms": 108.233719,
+        "error_type": "legacy-unsupported-category",
+        "output": {
+          "reason": "legacy has no cbz semantics"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "cbz-002",
+      "category": "cbz",
+      "compatibility": "pending-verification",
+      "legacy": {
+        "status": "UNVERIFIED",
+        "adapter_status": "unsupported",
+        "elapsed_ms": 124.690288,
+        "error_type": "legacy-unsupported-category",
+        "output": {
+          "reason": "legacy has no cbz semantics"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "cbz-003",
+      "category": "cbz",
+      "compatibility": "required",
+      "legacy": {
+        "status": "UNSUPPORTED",
+        "adapter_status": "unsupported",
+        "elapsed_ms": 97.623806,
+        "error_type": "legacy-unsupported-category",
+        "output": {
+          "reason": "legacy has no cbz semantics"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "epub-001",
+      "category": "epub",
+      "compatibility": "pending-verification",
+      "legacy": {
+        "status": "UNVERIFIED",
+        "adapter_status": "unsupported",
+        "elapsed_ms": 112.029813,
+        "error_type": "legacy-unsupported-category",
+        "output": {
+          "reason": "legacy has no epub semantics"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "epub-002",
+      "category": "epub",
+      "compatibility": "pending-verification",
+      "legacy": {
+        "status": "UNVERIFIED",
+        "adapter_status": "unsupported",
+        "elapsed_ms": 124.087552,
+        "error_type": "legacy-unsupported-category",
+        "output": {
+          "reason": "legacy has no epub semantics"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "epub-003",
+      "category": "epub",
+      "compatibility": "pending-verification",
+      "legacy": {
+        "status": "UNVERIFIED",
+        "adapter_status": "unsupported",
+        "elapsed_ms": 114.87557,
+        "error_type": "legacy-unsupported-category",
+        "output": {
+          "reason": "legacy has no epub semantics"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "epub-004",
+      "category": "epub",
+      "compatibility": "pending-verification",
+      "legacy": {
+        "status": "UNVERIFIED",
+        "adapter_status": "unsupported",
+        "elapsed_ms": 140.090139,
+        "error_type": "legacy-unsupported-category",
+        "output": {
+          "reason": "legacy has no epub semantics"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "http-001",
+      "category": "http",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 213.61332,
+        "error_type": null,
+        "output": {
+          "status": 200,
+          "body": "",
+          "final_url": "https://http.example/new",
+          "set_cookies": []
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "http-002",
+      "category": "http",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 325.041489,
+        "error_type": null,
+        "output": {
+          "status": 200,
+          "body": "<h1>甲书</h1>",
+          "final_url": "https://http.example/book",
+          "set_cookies": []
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "http-003",
+      "category": "http",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 243.696084,
+        "error_type": null,
+        "output": {
+          "status": 200,
+          "body": "结果甲",
+          "final_url": "https://http.example/search",
+          "set_cookies": []
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "http-004",
+      "category": "http",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 254.955173,
+        "error_type": null,
+        "output": {
+          "status": 200,
+          "body": "{\"ok\":true}",
+          "final_url": "https://http.example/api",
+          "set_cookies": []
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "http-005",
+      "category": "http",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 210.994043,
+        "error_type": null,
+        "output": {
+          "status": 200,
+          "body": "",
+          "final_url": "https://http.example/",
+          "set_cookies": []
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "http-006",
+      "category": "http",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 207.228986,
+        "error_type": null,
+        "output": {
+          "status": 200,
+          "body": "第二章",
+          "final_url": "https://http.example/ch/2",
+          "set_cookies": []
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "http-007",
+      "category": "http",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 214.381363,
+        "error_type": null,
+        "output": {
+          "status": 200,
+          "body": "",
+          "final_url": "https://http.example/login",
+          "set_cookies": [
+            "sid=s1; Path=/"
+          ]
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "http-008",
+      "category": "http",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 251.450196,
+        "error_type": null,
+        "output": {
+          "status": 200,
+          "body": "已登录",
+          "final_url": "https://http.example/me",
+          "set_cookies": []
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "http-009",
+      "category": "http",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 252.138851,
+        "error_type": null,
+        "output": {
+          "status": 200,
+          "body": "",
+          "final_url": "https://http.example/new",
+          "set_cookies": []
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "http-010",
+      "category": "http",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 238.338343,
+        "error_type": null,
+        "output": {
+          "status": 200,
+          "body": "",
+          "final_url": "https://http.example/c",
+          "set_cookies": []
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "http-011",
+      "category": "http",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "error",
+        "elapsed_ms": 258.496895,
+        "error_type": "RuleExecutionException",
+        "output": {
+          "message": "上游返回 HTTP 404"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "http-012",
+      "category": "http",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "error",
+        "elapsed_ms": 257.813457,
+        "error_type": "RuleExecutionException",
+        "output": {
+          "message": "上游返回 HTTP 500"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "http-013",
+      "category": "http",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 221.372939,
+        "error_type": null,
+        "output": {
+          "status": 200,
+          "body": "甲书",
+          "final_url": "https://http.example/gbk",
+          "set_cookies": []
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "http-014",
+      "category": "http",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 242.788901,
+        "error_type": null,
+        "output": {
+          "status": 200,
+          "body": "甲书",
+          "final_url": "https://http.example/utf8",
+          "set_cookies": []
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "http-015",
+      "category": "http",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 215.515608,
+        "error_type": null,
+        "output": {
+          "status": 200,
+          "body": "第2页",
+          "final_url": "https://http.example/list?page=2",
+          "set_cookies": []
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "http-016",
+      "category": "http",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 203.689006,
+        "error_type": null,
+        "output": {
+          "status": 200,
+          "body": "解压正文",
+          "final_url": "https://http.example/gz",
+          "set_cookies": []
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "http-017",
+      "category": "http",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "error",
+        "elapsed_ms": 247.712229,
+        "error_type": "HttpTimeoutException",
+        "output": {
+          "message": "synthetic timeout"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "http-018",
+      "category": "http",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 222.53782,
+        "error_type": null,
+        "output": {
+          "status": 200,
+          "body": "",
+          "final_url": "https://b.example/",
+          "set_cookies": []
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "http-019",
+      "category": "http",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 269.162181,
+        "error_type": null,
+        "output": {
+          "status": 200,
+          "body": "",
+          "final_url": "https://http.example/search?key=%E7%94%B2+%E4%B9%A6",
+          "set_cookies": []
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "http-020",
+      "category": "http",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 198.344696,
+        "error_type": null,
+        "output": {
+          "status": 200,
+          "body": "",
+          "final_url": "https://http.example/book",
+          "set_cookies": []
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "http-021",
+      "category": "http",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 220.341059,
+        "error_type": null,
+        "output": {
+          "status": 204,
+          "body": "",
+          "final_url": "https://http.example/empty",
+          "set_cookies": []
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "http-022",
+      "category": "http",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "error",
+        "elapsed_ms": 245.621187,
+        "error_type": "RuleExecutionException",
+        "output": {
+          "message": "上游返回 HTTP 404"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "http-023",
+      "category": "http",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "error",
+        "elapsed_ms": 260.031691,
+        "error_type": "RuleExecutionException",
+        "output": {
+          "message": "上游返回 HTTP 500"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "http-024",
+      "category": "http",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 274.603888,
+        "error_type": null,
+        "output": {
+          "status": 200,
+          "body": "中文",
+          "final_url": "https://http.example/gbk",
+          "set_cookies": []
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "http-025",
+      "category": "http",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 225.47218,
+        "error_type": null,
+        "output": {
+          "status": 200,
+          "body": "中文",
+          "final_url": "https://http.example/raw",
+          "set_cookies": []
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "http-026",
+      "category": "http",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 231.670804,
+        "error_type": null,
+        "output": {
+          "status": 200,
+          "body": "",
+          "final_url": "https://a.example/",
+          "set_cookies": []
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "http-027",
+      "category": "http",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "error",
+        "elapsed_ms": 223.841038,
+        "error_type": "RuleExecutionException",
+        "output": {
+          "message": "重定向次数超过限制"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "http-028",
+      "category": "http",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "error",
+        "elapsed_ms": 197.603051,
+        "error_type": "RuleExecutionException",
+        "output": {
+          "message": "拒绝访问内网或本机地址"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "http-029",
+      "category": "http",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 251.853052,
+        "error_type": null,
+        "output": {
+          "status": 200,
+          "body": "",
+          "final_url": "https://http.example/search",
+          "set_cookies": []
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "http-030",
+      "category": "http",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "error",
+        "elapsed_ms": 269.666008,
+        "error_type": "RuleExecutionException",
+        "output": {
+          "message": "上游响应超过 2 MiB 限制"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "http-031",
+      "category": "http",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 225.590417,
+        "error_type": null,
+        "output": {
+          "status": 200,
+          "body": "",
+          "final_url": "https://http.example/empty",
+          "set_cookies": []
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "http-032",
+      "category": "http",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 192.848577,
+        "error_type": null,
+        "output": {
+          "status": 200,
+          "body": "",
+          "final_url": "https://http.example/h",
+          "set_cookies": []
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "http-033",
+      "category": "http",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 248.497769,
+        "error_type": null,
+        "output": {
+          "status": 200,
+          "body": "",
+          "final_url": "https://http.example/c",
+          "set_cookies": []
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "legacy-js-001",
+      "category": "legacy-js",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 379.566793,
+        "error_type": null,
+        "output": {
+          "value": "样本正文"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-002",
+      "category": "legacy-js",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 375.383747,
+        "error_type": null,
+        "output": {
+          "value": "https://legacy.example/book"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-003",
+      "category": "legacy-js",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 354.098101,
+        "error_type": null,
+        "output": {
+          "value": "https://legacy.example/list?page=2"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-004",
+      "category": "legacy-js",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 355.93433,
+        "error_type": null,
+        "output": {
+          "value": "甲书"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-005",
+      "category": "legacy-js",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 383.73813,
+        "error_type": null,
+        "output": {
+          "value": "正文"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-006",
+      "category": "legacy-js",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 358.062499,
+        "error_type": null,
+        "output": {
+          "value": "正文"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-007",
+      "category": "legacy-js",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 440.622278,
+        "error_type": null,
+        "output": {
+          "value": "正文!"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-008",
+      "category": "legacy-js",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 391.974497,
+        "error_type": null,
+        "output": {
+          "value": "甲,乙"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-009",
+      "category": "legacy-js",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 343.151873,
+        "error_type": null,
+        "output": {
+          "value": 2
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-010",
+      "category": "legacy-js",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 378.579699,
+        "error_type": null,
+        "output": {
+          "value": "/"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "legacy-js-011",
+      "category": "legacy-js",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 348.905989,
+        "error_type": null,
+        "output": {
+          "value": ""
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "legacy-js-012",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 390.560532,
+        "error_type": null,
+        "output": {
+          "value": "合成源"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-013",
+      "category": "legacy-js",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 347.556301,
+        "error_type": null,
+        "output": {
+          "value": "offset=40"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-014",
+      "category": "legacy-js",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 354.120054,
+        "error_type": null,
+        "output": {
+          "value": "first"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-015",
+      "category": "legacy-js",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 418.621589,
+        "error_type": null,
+        "output": {
+          "value": "caught"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-016",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 363.224625,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-017",
+      "category": "legacy-js",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 370.629252,
+        "error_type": null,
+        "output": {
+          "value": "甲书"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-018",
+      "category": "legacy-js",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 358.274577,
+        "error_type": null,
+        "output": {
+          "value": {
+            "a": 1
+          }
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "legacy-js-019",
+      "category": "legacy-js",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 353.406673,
+        "error_type": null,
+        "output": {
+          "value": "%E7%94%B2%20%E4%B9%A6"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-020",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 375.149284,
+        "error_type": null,
+        "output": {
+          "value": "55Sy5Lmm"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-021",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 409.669837,
+        "error_type": null,
+        "output": {
+          "value": "甲书"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-022",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 439.981826,
+        "error_type": null,
+        "output": {
+          "value": "900150983cd24fb0d6963f7d28e17f72"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-023",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 371.554803,
+        "error_type": null,
+        "output": {
+          "value": 6162
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-024",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 390.770618,
+        "error_type": null,
+        "output": {
+          "value": "%E7%94%B2+%E4%B9%A6"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-025",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 492.582457,
+        "error_type": null,
+        "output": {
+          "value": "繁体"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-026",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 505.138434,
+        "error_type": null,
+        "output": {
+          "value": "繁體"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-027",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 401.331207,
+        "error_type": null,
+        "output": {
+          "value": "edf77982-f05a-469b-8d60-1b72683a62af"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-028",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 360.219349,
+        "error_type": null,
+        "output": {
+          "value": "抓取失败：offline: legacy adapter has no network"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-029",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 386.057235,
+        "error_type": null,
+        "output": {
+          "value": "v"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-030",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 371.685579,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-031",
+      "category": "legacy-js",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 377.889873,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "legacy-js-032",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 371.104326,
+        "error_type": null,
+        "output": {
+          "value": "900150983cd24fb0d6963f7d28e17f72"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-033",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 407.99428,
+        "error_type": null,
+        "output": {
+          "value": 4142
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-034",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 410.315016,
+        "error_type": null,
+        "output": {
+          "value": "AB"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-035",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 418.540517,
+        "error_type": null,
+        "output": {
+          "value": "%E4%B8%AD%E6%96%87"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-036",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 545.819835,
+        "error_type": null,
+        "output": {
+          "value": "1df1f8f9-856a-4cfe-a769-378f827ed32b"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-037",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 414.005852,
+        "error_type": null,
+        "output": {
+          "value": "1970-01-01 00:00"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-038",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 415.669002,
+        "error_type": null,
+        "output": {
+          "value": "第123章"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-039",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 378.434771,
+        "error_type": null,
+        "output": {
+          "value": "　　　　甲\n　　乙\n　　"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-040",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 476.49996,
+        "error_type": null,
+        "output": {
+          "value": ""
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-041",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 651.077292,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-042",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 615.953703,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-043",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 602.745345,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-044",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 587.2558,
+        "error_type": null,
+        "output": {
+          "value": 36
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-045",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 507.560354,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-046",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 538.846627,
+        "error_type": null,
+        "output": {
+          "value": "题"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-047",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 353.215955,
+        "error_type": null,
+        "output": {
+          "value": "function"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-048",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 361.621276,
+        "error_type": null,
+        "output": {
+          "value": "function"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-049",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 404.896024,
+        "error_type": null,
+        "output": {
+          "value": "undefined"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-050",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 364.278189,
+        "error_type": null,
+        "output": {
+          "value": "object"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-051",
+      "category": "legacy-js",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 394.714054,
+        "error_type": null,
+        "output": {
+          "value": "甲书"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-052",
+      "category": "legacy-js",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 420.861996,
+        "error_type": null,
+        "output": {
+          "value": "caught"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-053",
+      "category": "legacy-js",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 376.069567,
+        "error_type": null,
+        "output": {
+          "value": 3
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-054",
+      "category": "legacy-js",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 418.089699,
+        "error_type": null,
+        "output": {
+          "value": 2
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-055",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 30249.795844,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-056",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 460.842914,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-057",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 435.403447,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-058",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 399.587757,
+        "error_type": null,
+        "output": {
+          "value": "抓取失败：offline: legacy adapter has no network"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-059",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 423.523514,
+        "error_type": null,
+        "output": {
+          "value": "object"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-060",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 389.008039,
+        "error_type": null,
+        "output": {
+          "value": ""
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-061",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 405.408664,
+        "error_type": null,
+        "output": {
+          "value": ""
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-062",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 409.982597,
+        "error_type": null,
+        "output": {
+          "value": "undefined"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-js-063",
+      "category": "legacy-js",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 503.610609,
+        "error_type": null,
+        "output": {
+          "value": "繁体"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-json-001",
+      "category": "legacy-json",
+      "compatibility": "pending-verification",
+      "legacy": {
+        "status": "UNVERIFIED",
+        "adapter_status": "ok",
+        "elapsed_ms": 323.537009,
+        "error_type": null,
+        "output": {
+          "value": [
+            {
+              "name": "合成书名甲",
+              "author": "作者甲",
+              "bookUrl": "https://books.example/book/1"
+            },
+            {
+              "name": "合成书名乙",
+              "author": "作者乙",
+              "bookUrl": "https://books.example/book/2"
+            }
+          ]
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-json-002",
+      "category": "legacy-json",
+      "compatibility": "pending-verification",
+      "legacy": {
+        "status": "UNVERIFIED",
+        "adapter_status": "ok",
+        "elapsed_ms": 383.287693,
+        "error_type": null,
+        "output": {
+          "value": [
+            {
+              "name": "合成书名甲",
+              "bookUrl": "https://books.example/book/1"
+            },
+            {
+              "name": "合成书名乙",
+              "bookUrl": "https://books.example/book/2"
+            }
+          ]
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-json-003",
+      "category": "legacy-json",
+      "compatibility": "pending-verification",
+      "legacy": {
+        "status": "UNVERIFIED",
+        "adapter_status": "ok",
+        "elapsed_ms": 328.058463,
+        "error_type": null,
+        "output": {
+          "value": {
+            "name": "合成书名甲",
+            "author": "作者甲",
+            "intro": "这是一段合成简介。",
+            "coverUrl": "https://books.example/img/1.jpg",
+            "tocUrl": "https://books.example/book/1/toc",
+            "lastChapter": "第3章 合成"
+          }
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-json-004",
+      "category": "legacy-json",
+      "compatibility": "pending-verification",
+      "legacy": {
+        "status": "UNVERIFIED",
+        "adapter_status": "ok",
+        "elapsed_ms": 323.462166,
+        "error_type": null,
+        "output": {
+          "value": [
+            {
+              "name": "第1章 起",
+              "url": "https://books.example/book/1/1"
+            },
+            {
+              "name": "第2章 承",
+              "url": "https://books.example/book/1/2"
+            },
+            {
+              "name": "第3章 合",
+              "url": "https://books.example/book/1/3"
+            }
+          ]
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-json-005",
+      "category": "legacy-json",
+      "compatibility": "pending-verification",
+      "legacy": {
+        "status": "UNVERIFIED",
+        "adapter_status": "ok",
+        "elapsed_ms": 389.505186,
+        "error_type": null,
+        "output": {
+          "value": {
+            "content": "合成正文第一段。\n\n合成正文第二段。\n\n合成正文第一段。\n\n合成正文第二段。"
+          }
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-json-006",
+      "category": "legacy-json",
+      "compatibility": "pending-verification",
+      "legacy": {
+        "status": "UNVERIFIED",
+        "adapter_status": "ok",
+        "elapsed_ms": 164.237734,
+        "error_type": null,
+        "output": {
+          "value": "https://books.example/search?q=%E5%90%88%E6%88%90+%E4%B9%A6%26%E5%90%8D&page=1"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-json-007",
+      "category": "legacy-json",
+      "compatibility": "pending-verification",
+      "legacy": {
+        "status": "UNVERIFIED",
+        "adapter_status": "ok",
+        "elapsed_ms": 333.361471,
+        "error_type": null,
+        "output": {
+          "value": {
+            "content": "合成正文。"
+          }
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "legacy-json-008",
+      "category": "legacy-json",
+      "compatibility": "pending-verification",
+      "legacy": {
+        "status": "UNVERIFIED",
+        "adapter_status": "ok",
+        "elapsed_ms": 329.526779,
+        "error_type": null,
+        "output": {
+          "value": [
+            {
+              "name": "合成书名丙",
+              "bookUrl": "https://books.example/book/9"
+            }
+          ]
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "migration-001",
+      "category": "migration",
+      "compatibility": "pending-verification",
+      "legacy": {
+        "status": "UNVERIFIED",
+        "adapter_status": "unsupported",
+        "elapsed_ms": 114.019593,
+        "error_type": "legacy-unsupported-category",
+        "output": {
+          "reason": "legacy has no migration semantics"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "migration-002",
+      "category": "migration",
+      "compatibility": "pending-verification",
+      "legacy": {
+        "status": "UNVERIFIED",
+        "adapter_status": "unsupported",
+        "elapsed_ms": 110.33743,
+        "error_type": "legacy-unsupported-category",
+        "output": {
+          "reason": "legacy has no migration semantics"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "migration-003",
+      "category": "migration",
+      "compatibility": "pending-verification",
+      "legacy": {
+        "status": "UNVERIFIED",
+        "adapter_status": "unsupported",
+        "elapsed_ms": 138.499769,
+        "error_type": "legacy-unsupported-category",
+        "output": {
+          "reason": "legacy has no migration semantics"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "migration-004",
+      "category": "migration",
+      "compatibility": "pending-verification",
+      "legacy": {
+        "status": "UNVERIFIED",
+        "adapter_status": "unsupported",
+        "elapsed_ms": 112.398357,
+        "error_type": "legacy-unsupported-category",
+        "output": {
+          "reason": "legacy has no migration semantics"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "migration-005",
+      "category": "migration",
+      "compatibility": "pending-verification",
+      "legacy": {
+        "status": "UNVERIFIED",
+        "adapter_status": "unsupported",
+        "elapsed_ms": 114.267756,
+        "error_type": "legacy-unsupported-category",
+        "output": {
+          "reason": "legacy has no migration semantics"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "migration-006",
+      "category": "migration",
+      "compatibility": "pending-verification",
+      "legacy": {
+        "status": "UNVERIFIED",
+        "adapter_status": "unsupported",
+        "elapsed_ms": 102.915248,
+        "error_type": "legacy-unsupported-category",
+        "output": {
+          "reason": "legacy has no migration semantics"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "modern-js-001",
+      "category": "modern-js",
+      "compatibility": "required",
+      "legacy": {
+        "status": "UNSUPPORTED",
+        "adapter_status": "unsupported",
+        "elapsed_ms": 101.196174,
+        "error_type": "legacy-unsupported-category",
+        "output": {
+          "reason": "legacy has no modern-js semantics"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "modern-js-002",
+      "category": "modern-js",
+      "compatibility": "required",
+      "legacy": {
+        "status": "UNSUPPORTED",
+        "adapter_status": "unsupported",
+        "elapsed_ms": 106.875949,
+        "error_type": "legacy-unsupported-category",
+        "output": {
+          "reason": "legacy has no modern-js semantics"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "modern-js-003",
+      "category": "modern-js",
+      "compatibility": "pending-verification",
+      "legacy": {
+        "status": "UNVERIFIED",
+        "adapter_status": "unsupported",
+        "elapsed_ms": 121.814216,
+        "error_type": "legacy-unsupported-category",
+        "output": {
+          "reason": "legacy has no modern-js semantics"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "modern-js-004",
+      "category": "modern-js",
+      "compatibility": "pending-verification",
+      "legacy": {
+        "status": "UNVERIFIED",
+        "adapter_status": "unsupported",
+        "elapsed_ms": 122.264984,
+        "error_type": "legacy-unsupported-category",
+        "output": {
+          "reason": "legacy has no modern-js semantics"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "modern-js-005",
+      "category": "modern-js",
+      "compatibility": "pending-verification",
+      "legacy": {
+        "status": "UNVERIFIED",
+        "adapter_status": "unsupported",
+        "elapsed_ms": 107.68878,
+        "error_type": "legacy-unsupported-category",
+        "output": {
+          "reason": "legacy has no modern-js semantics"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "modern-js-006",
+      "category": "modern-js",
+      "compatibility": "required",
+      "legacy": {
+        "status": "UNSUPPORTED",
+        "adapter_status": "unsupported",
+        "elapsed_ms": 128.763028,
+        "error_type": "legacy-unsupported-category",
+        "output": {
+          "reason": "legacy has no modern-js semantics"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "modern-js-007",
+      "category": "modern-js",
+      "compatibility": "pending-verification",
+      "legacy": {
+        "status": "UNVERIFIED",
+        "adapter_status": "unsupported",
+        "elapsed_ms": 106.993085,
+        "error_type": "legacy-unsupported-category",
+        "output": {
+          "reason": "legacy has no modern-js semantics"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "modern-js-008",
+      "category": "modern-js",
+      "compatibility": "required",
+      "legacy": {
+        "status": "UNSUPPORTED",
+        "adapter_status": "unsupported",
+        "elapsed_ms": 137.070712,
+        "error_type": "legacy-unsupported-category",
+        "output": {
+          "reason": "legacy has no modern-js semantics"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "pdf-001",
+      "category": "pdf",
+      "compatibility": "pending-verification",
+      "legacy": {
+        "status": "UNVERIFIED",
+        "adapter_status": "unsupported",
+        "elapsed_ms": 130.129561,
+        "error_type": "legacy-unsupported-category",
+        "output": {
+          "reason": "legacy has no pdf semantics"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "pdf-002",
+      "category": "pdf",
+      "compatibility": "pending-verification",
+      "legacy": {
+        "status": "UNVERIFIED",
+        "adapter_status": "unsupported",
+        "elapsed_ms": 111.124993,
+        "error_type": "legacy-unsupported-category",
+        "output": {
+          "reason": "legacy has no pdf semantics"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "pdf-003",
+      "category": "pdf",
+      "compatibility": "pending-verification",
+      "legacy": {
+        "status": "UNVERIFIED",
+        "adapter_status": "unsupported",
+        "elapsed_ms": 109.489867,
+        "error_type": "legacy-unsupported-category",
+        "output": {
+          "reason": "legacy has no pdf semantics"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "security-001",
+      "category": "security",
+      "compatibility": "required",
+      "legacy": {
+        "status": "UNSUPPORTED",
+        "adapter_status": "unsupported",
+        "elapsed_ms": 128.434004,
+        "error_type": "legacy-unsupported-category",
+        "output": {
+          "reason": "legacy has no security semantics"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "security-002",
+      "category": "security",
+      "compatibility": "required",
+      "legacy": {
+        "status": "UNSUPPORTED",
+        "adapter_status": "unsupported",
+        "elapsed_ms": 122.514859,
+        "error_type": "legacy-unsupported-category",
+        "output": {
+          "reason": "legacy has no security semantics"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "security-003",
+      "category": "security",
+      "compatibility": "required",
+      "legacy": {
+        "status": "UNSUPPORTED",
+        "adapter_status": "unsupported",
+        "elapsed_ms": 122.895701,
+        "error_type": "legacy-unsupported-category",
+        "output": {
+          "reason": "legacy has no security semantics"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "security-004",
+      "category": "security",
+      "compatibility": "required",
+      "legacy": {
+        "status": "UNSUPPORTED",
+        "adapter_status": "unsupported",
+        "elapsed_ms": 123.623805,
+        "error_type": "legacy-unsupported-category",
+        "output": {
+          "reason": "legacy has no security semantics"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "security-005",
+      "category": "security",
+      "compatibility": "required",
+      "legacy": {
+        "status": "UNSUPPORTED",
+        "adapter_status": "unsupported",
+        "elapsed_ms": 98.948707,
+        "error_type": "legacy-unsupported-category",
+        "output": {
+          "reason": "legacy has no security semantics"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "security-006",
+      "category": "security",
+      "compatibility": "required",
+      "legacy": {
+        "status": "UNSUPPORTED",
+        "adapter_status": "unsupported",
+        "elapsed_ms": 109.430238,
+        "error_type": "legacy-unsupported-category",
+        "output": {
+          "reason": "legacy has no security semantics"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "security-007",
+      "category": "security",
+      "compatibility": "required",
+      "legacy": {
+        "status": "UNSUPPORTED",
+        "adapter_status": "unsupported",
+        "elapsed_ms": 117.449688,
+        "error_type": "legacy-unsupported-category",
+        "output": {
+          "reason": "legacy has no security semantics"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "security-008",
+      "category": "security",
+      "compatibility": "required",
+      "legacy": {
+        "status": "UNSUPPORTED",
+        "adapter_status": "unsupported",
+        "elapsed_ms": 118.352274,
+        "error_type": "legacy-unsupported-category",
+        "output": {
+          "reason": "legacy has no security semantics"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "css-001",
+      "category": "css",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 304.631199,
+        "error_type": null,
+        "output": {
+          "value": [
+            "正文一",
+            "正文二"
+          ]
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "css-002",
+      "category": "css",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 320.972264,
+        "error_type": null,
+        "output": {
+          "value": "山外山"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "css-003",
+      "category": "css",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 269.477375,
+        "error_type": null,
+        "output": {
+          "value": "https://css.example/ch/2"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "css-004",
+      "category": "css",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 248.4055,
+        "error_type": null,
+        "output": {
+          "value": "https://css.example/c.jpg"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "css-005",
+      "category": "css",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 303.32754,
+        "error_type": null,
+        "output": {
+          "value": [
+            "甲章",
+            "乙章"
+          ]
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "css-006",
+      "category": "css",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 308.436657,
+        "error_type": null,
+        "output": {
+          "value": [
+            "/1",
+            "/2"
+          ]
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "css-007",
+      "category": "css",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 302.954059,
+        "error_type": null,
+        "output": {
+          "value": "二"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "css-008",
+      "category": "css",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 353.554314,
+        "error_type": null,
+        "output": {
+          "value": "直达"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "css-009",
+      "category": "css",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 274.402265,
+        "error_type": null,
+        "output": {
+          "value": [
+            "直达",
+            "嵌套"
+          ]
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "css-010",
+      "category": "css",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 243.335422,
+        "error_type": null,
+        "output": {
+          "value": "正文"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "css-011",
+      "category": "css",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 229.495515,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "css-012",
+      "category": "css",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 282.65117,
+        "error_type": null,
+        "output": {
+          "value": "备用标题"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "css-013",
+      "category": "css",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 264.186554,
+        "error_type": null,
+        "output": {
+          "value": "主标题"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "css-014",
+      "category": "css",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 243.864817,
+        "error_type": null,
+        "output": {
+          "value": "甲乙丙"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "css-015",
+      "category": "css",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 240.494193,
+        "error_type": null,
+        "output": {
+          "value": [
+            "<div id=\"c\">",
+            " <p>甲</p>",
+            "</div>"
+          ]
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "css-016",
+      "category": "css",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 293.456457,
+        "error_type": null,
+        "output": {
+          "value": "命中"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "css-017",
+      "category": "css",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 232.139227,
+        "error_type": null,
+        "output": {
+          "value": "首段"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "css-018",
+      "category": "css",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 256.538802,
+        "error_type": null,
+        "output": {
+          "value": "保留"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "css-019",
+      "category": "css",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 289.734084,
+        "error_type": null,
+        "output": {
+          "value": "42"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "css-020",
+      "category": "css",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 236.242714,
+        "error_type": null,
+        "output": {
+          "value": "首"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "css-021",
+      "category": "css",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 284.158145,
+        "error_type": null,
+        "output": {
+          "value": "末"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "css-022",
+      "category": "css",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 409.12642,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "css-023",
+      "category": "css",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 315.30578,
+        "error_type": null,
+        "output": {
+          "value": [
+            "甲",
+            "乙"
+          ]
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "css-024",
+      "category": "css",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 379.327954,
+        "error_type": null,
+        "output": {
+          "value": [
+            "书名",
+            "作者"
+          ]
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "css-025",
+      "category": "css",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 314.170102,
+        "error_type": null,
+        "output": {
+          "value": [
+            "一",
+            "甲",
+            "二",
+            "乙"
+          ]
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "css-026",
+      "category": "css",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 247.255102,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "css-027",
+      "category": "css",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 258.070173,
+        "error_type": null,
+        "output": {
+          "value": "&<标签>"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "css-028",
+      "category": "css",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 287.404363,
+        "error_type": null,
+        "output": {
+          "value": "长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "css-029",
+      "category": "css",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 218.380794,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "css-030",
+      "category": "css",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 269.917045,
+        "error_type": null,
+        "output": {
+          "value": "甲 乙"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "css-031",
+      "category": "css",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 256.088506,
+        "error_type": null,
+        "output": {
+          "value": "深"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "css-032",
+      "category": "css",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 300.418489,
+        "error_type": null,
+        "output": {
+          "value": "一"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "css-033",
+      "category": "css",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 290.394075,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "jsonpath-001",
+      "category": "jsonpath",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 234.503981,
+        "error_type": null,
+        "output": {
+          "value": [
+            "甲书",
+            "乙书"
+          ]
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "jsonpath-002",
+      "category": "jsonpath",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 289.623338,
+        "error_type": null,
+        "output": {
+          "value": "甲书"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "jsonpath-003",
+      "category": "jsonpath",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 203.258089,
+        "error_type": null,
+        "output": {
+          "value": "作者甲"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "jsonpath-004",
+      "category": "jsonpath",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 182.155409,
+        "error_type": null,
+        "output": {
+          "value": "一章"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "jsonpath-005",
+      "category": "jsonpath",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 189.115407,
+        "error_type": null,
+        "output": {
+          "value": "三章"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "jsonpath-006",
+      "category": "jsonpath",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 202.933161,
+        "error_type": null,
+        "output": {
+          "value": [
+            "/1",
+            "/2",
+            "/3"
+          ]
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "jsonpath-007",
+      "category": "jsonpath",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 202.781263,
+        "error_type": null,
+        "output": {
+          "value": [
+            "一章",
+            "二章"
+          ]
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "jsonpath-008",
+      "category": "jsonpath",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 230.593936,
+        "error_type": null,
+        "output": {
+          "value": "二章"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "jsonpath-009",
+      "category": "jsonpath",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 232.088462,
+        "error_type": null,
+        "output": {
+          "value": [
+            "一章",
+            "三章"
+          ]
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "jsonpath-010",
+      "category": "jsonpath",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 216.348019,
+        "error_type": null,
+        "output": {
+          "value": [
+            "甲书",
+            "一章",
+            "二章",
+            "三章"
+          ]
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "jsonpath-011",
+      "category": "jsonpath",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 268.919367,
+        "error_type": null,
+        "output": {
+          "value": [
+            "玄幻",
+            "连载"
+          ]
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "jsonpath-012",
+      "category": "jsonpath",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 186.504604,
+        "error_type": null,
+        "output": {
+          "value": "3"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "jsonpath-013",
+      "category": "jsonpath",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 193.986948,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "jsonpath-014",
+      "category": "jsonpath",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 197.414969,
+        "error_type": null,
+        "output": {
+          "value": [
+            "一章",
+            "三章"
+          ]
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "jsonpath-015",
+      "category": "jsonpath",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 221.102623,
+        "error_type": null,
+        "output": {
+          "value": "3"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "jsonpath-016",
+      "category": "jsonpath",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 353.121865,
+        "error_type": null,
+        "output": {
+          "value": "{\"total\":3,\"tags\":[\"玄幻\",\"连载\"]}"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "jsonpath-017",
+      "category": "jsonpath",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 234.293245,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "jsonpath-018",
+      "category": "jsonpath",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 226.00477,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "jsonpath-019",
+      "category": "jsonpath",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 198.496174,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "jsonpath-020",
+      "category": "jsonpath",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 228.799049,
+        "error_type": null,
+        "output": {
+          "value": "深"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "jsonpath-021",
+      "category": "jsonpath",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 202.143945,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "jsonpath-022",
+      "category": "jsonpath",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 202.354141,
+        "error_type": null,
+        "output": {
+          "value": [
+            "1",
+            "二",
+            "true"
+          ]
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "jsonpath-023",
+      "category": "jsonpath",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 188.377048,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "jsonpath-024",
+      "category": "jsonpath",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 230.282598,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "jsonpath-025",
+      "category": "jsonpath",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 267.7041,
+        "error_type": null,
+        "output": {
+          "value": "{\"a\":1}"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "jsonpath-026",
+      "category": "jsonpath",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 186.929232,
+        "error_type": null,
+        "output": {
+          "value": "2"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "regex-001",
+      "category": "regex",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 322.544036,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "regex-002",
+      "category": "regex",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 275.662719,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "regex-003",
+      "category": "regex",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 248.398981,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "regex-004",
+      "category": "regex",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 290.967017,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "regex-005",
+      "category": "regex",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 269.556894,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "regex-006",
+      "category": "regex",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 285.075964,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "regex-007",
+      "category": "regex",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 293.709107,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "regex-008",
+      "category": "regex",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 251.723557,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "regex-009",
+      "category": "regex",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 286.932394,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "regex-010",
+      "category": "regex",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 378.606209,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "regex-011",
+      "category": "regex",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 238.928149,
+        "error_type": null,
+        "output": {
+          "value": "正文正文"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "regex-012",
+      "category": "regex",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 245.788258,
+        "error_type": null,
+        "output": {
+          "value": "甲书"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "regex-013",
+      "category": "regex",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 305.301687,
+        "error_type": null,
+        "output": {
+          "value": "日期 2026/12/15"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "regex-014",
+      "category": "regex",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 233.831451,
+        "error_type": null,
+        "output": {
+          "value": "甲乙"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "regex-015",
+      "category": "regex",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 249.911584,
+        "error_type": null,
+        "output": {
+          "value": "正文"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "regex-016",
+      "category": "regex",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 278.329096,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "regex-017",
+      "category": "regex",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 250.421931,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "regex-018",
+      "category": "regex",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 265.312035,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "regex-019",
+      "category": "regex",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 240.639951,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "regex-020",
+      "category": "regex",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 411.698465,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "regex-021",
+      "category": "regex",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 222.926013,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "regex-022",
+      "category": "regex",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 261.341949,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "regex-023",
+      "category": "regex",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 278.815928,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "regex-024",
+      "category": "regex",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 230.399133,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "regex-025",
+      "category": "regex",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 268.337241,
+        "error_type": null,
+        "output": {
+          "value": "正文"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "regex-026",
+      "category": "regex",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 249.381527,
+        "error_type": null,
+        "output": {
+          "value": "Chapter 1"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "regex-027",
+      "category": "regex",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 290.833866,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "regex-028",
+      "category": "regex",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 275.080734,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "regex-029",
+      "category": "regex",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 267.767986,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "regex-030",
+      "category": "regex",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 294.973476,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "regex-031",
+      "category": "regex",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 296.540973,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "regex-032",
+      "category": "regex",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 309.632204,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "regex-033",
+      "category": "regex",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 301.248356,
+        "error_type": null,
+        "output": {
+          "value": "甲丙"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "xpath-001",
+      "category": "xpath",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 376.644952,
+        "error_type": null,
+        "output": {
+          "value": "第一章"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "xpath-002",
+      "category": "xpath",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 391.772673,
+        "error_type": null,
+        "output": {
+          "value": "第二章"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "xpath-003",
+      "category": "xpath",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 368.270608,
+        "error_type": null,
+        "output": {
+          "value": "https://xpath.example/2"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "xpath-004",
+      "category": "xpath",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 377.150782,
+        "error_type": null,
+        "output": {
+          "value": [
+            "甲",
+            "乙"
+          ]
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "xpath-005",
+      "category": "xpath",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 376.084489,
+        "error_type": null,
+        "output": {
+          "value": "乙"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "xpath-006",
+      "category": "xpath",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 394.28612,
+        "error_type": null,
+        "output": {
+          "value": "末"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "xpath-007",
+      "category": "xpath",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 418.370701,
+        "error_type": null,
+        "output": {
+          "value": "正文"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "xpath-008",
+      "category": "xpath",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 376.245952,
+        "error_type": null,
+        "output": {
+          "value": "第一章 开始"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "xpath-009",
+      "category": "xpath",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 409.539461,
+        "error_type": null,
+        "output": {
+          "value": "直达"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "xpath-010",
+      "category": "xpath",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 398.666633,
+        "error_type": null,
+        "output": {
+          "value": [
+            "直达",
+            "嵌套"
+          ]
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "xpath-011",
+      "category": "xpath",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 388.615049,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "xpath-012",
+      "category": "xpath",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 402.424529,
+        "error_type": null,
+        "output": {
+          "value": [
+            "题",
+            "节"
+          ]
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "xpath-013",
+      "category": "xpath",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 385.597184,
+        "error_type": null,
+        "output": {
+          "value": "wrap"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "xpath-014",
+      "category": "xpath",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 386.288002,
+        "error_type": null,
+        "output": {
+          "value": "首段"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "xpath-015",
+      "category": "xpath",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 289.994866,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "xpath-016",
+      "category": "xpath",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 247.522283,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "xpath-017",
+      "category": "xpath",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 306.24902,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "xpath-018",
+      "category": "xpath",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 433.899066,
+        "error_type": null,
+        "output": {
+          "value": "有链"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "xpath-019",
+      "category": "xpath",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 437.067036,
+        "error_type": null,
+        "output": {
+          "value": "命中"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "xpath-020",
+      "category": "xpath",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 415.109642,
+        "error_type": null,
+        "output": {
+          "value": [
+            "/a",
+            "/b"
+          ]
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "xpath-021",
+      "category": "xpath",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 489.378022,
+        "error_type": null,
+        "output": {
+          "value": [
+            "甲",
+            "乙"
+          ]
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "xpath-022",
+      "category": "xpath",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 440.58338,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "xpath-023",
+      "category": "xpath",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 432.404439,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "xpath-024",
+      "category": "xpath",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 385.143172,
+        "error_type": null,
+        "output": {
+          "value": [
+            "题",
+            "文"
+          ]
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "xpath-025",
+      "category": "xpath",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 249.922831,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "xpath-026",
+      "category": "xpath",
+      "compatibility": "required",
+      "legacy": {
+        "status": "REGRESSION",
+        "adapter_status": "ok",
+        "elapsed_ms": 331.201315,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "REGRESSION"
+    },
+    {
+      "case_id": "xpath-027",
+      "category": "xpath",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 386.974243,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "xpath-028",
+      "category": "xpath",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 420.74567,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "xpath-029",
+      "category": "xpath",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 383.07197,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "xpath-030",
+      "category": "xpath",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 387.303037,
+        "error_type": null,
+        "output": {
+          "value": "a&b"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "xpath-031",
+      "category": "xpath",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 373.250862,
+        "error_type": null,
+        "output": {
+          "value": "第一章"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "xpath-032",
+      "category": "xpath",
+      "compatibility": "required",
+      "legacy": {
+        "status": "PASS",
+        "adapter_status": "ok",
+        "elapsed_ms": 474.76904,
+        "error_type": null,
+        "output": {
+          "value": "w"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "xpath-033",
+      "category": "xpath",
+      "compatibility": "allowed-diff",
+      "legacy": {
+        "status": "EXPECTED-DIFF",
+        "adapter_status": "ok",
+        "elapsed_ms": 431.58608,
+        "error_type": null,
+        "output": {
+          "value": null
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "txt-001",
+      "category": "txt",
+      "compatibility": "pending-verification",
+      "legacy": {
+        "status": "UNVERIFIED",
+        "adapter_status": "unsupported",
+        "elapsed_ms": 132.04571,
+        "error_type": "legacy-unsupported-category",
+        "output": {
+          "reason": "legacy has no txt semantics"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "txt-002",
+      "category": "txt",
+      "compatibility": "pending-verification",
+      "legacy": {
+        "status": "UNVERIFIED",
+        "adapter_status": "unsupported",
+        "elapsed_ms": 119.695793,
+        "error_type": "legacy-unsupported-category",
+        "output": {
+          "reason": "legacy has no txt semantics"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "txt-003",
+      "category": "txt",
+      "compatibility": "pending-verification",
+      "legacy": {
+        "status": "UNVERIFIED",
+        "adapter_status": "unsupported",
+        "elapsed_ms": 139.211168,
+        "error_type": "legacy-unsupported-category",
+        "output": {
+          "reason": "legacy has no txt semantics"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    },
+    {
+      "case_id": "txt-004",
+      "category": "txt",
+      "compatibility": "pending-verification",
+      "legacy": {
+        "status": "UNVERIFIED",
+        "adapter_status": "unsupported",
+        "elapsed_ms": 110.117801,
+        "error_type": "legacy-unsupported-category",
+        "output": {
+          "reason": "legacy has no txt semantics"
+        }
+      },
+      "modern": {
+        "status": "UNVERIFIED",
+        "elapsed_ms": null,
+        "error_type": null,
+        "output": null,
+        "note": "no adapter supplied"
+      },
+      "status": "UNVERIFIED"
+    }
+  ]
+}

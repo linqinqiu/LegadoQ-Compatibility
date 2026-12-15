@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-15 — 旧版差分 Adapter 与真实基线
+
+- 新增 `tools/legacy-adapter/`：旧版 LegadoQ（main bc510e1）差分
+  Adapter 源码、README（协议/归一化规则/构建步骤/GPL 说明）与
+  setup.sh。覆盖 legacy-js/css/xpath/jsonpath/regex/legacy-json/http，
+  其余类别旧版无语义返回 unsupported；http 走旧版真实 fetch 路径，
+  发送层注入合成响应。
+- 新增真实基线报告 `reports/compatibility/legacy-baseline-2026-12-15.md`
+  与原始结果 JSON：265 条，PASS 107 / EXPECTED-DIFF 61 /
+  REGRESSION 53 / UNVERIFIED 31 / UNSUPPORTED 13。REGRESSION 多为
+  语料 expected 写错旧版行为（regex 裸模式不提取、空结果 null、
+  XPath 标量函数不支持等），报告逐类给出裁定建议；
+  legacy-json 8 条 pending 中 5 条实测与 expected 一致。
+
 ## 2026-12-15 — 第一阶段：规范、用例与工具补齐
 
 - 新增根文件：重写 README（定位/原则/三仓关系/计数/工具用法）、
@@ -37,3 +51,4 @@
 - 第二批边界语料 90 条（css 12 / xpath 12 / jsonpath 10 / regex 12 /
   legacy-js 32 / http 12，提交 65068fa）与覆盖率报告
   `reports/coverage-2026-12-15.md`；约 60 条未验证行为标 allowed-diff。
+
