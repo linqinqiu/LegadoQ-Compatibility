@@ -1,10 +1,10 @@
 {
   "total": {
     "UNSUPPORTED": 45,
-    "PASS": 153,
+    "PASS": 154,
     "UNVERIFIED": 63,
     "EXPECTED-DIFF": 2,
-    "REGRESSION": 2
+    "REGRESSION": 1
   },
   "rows": [
     {
@@ -2146,7 +2146,7 @@
       },
       "status": "PASS",
       "actual": {
-        "value": "2e7b2fa9-91b2-4c3f-b1c2-1b34461ddffa"
+        "value": "f81da1d0-1643-494e-a763-1e0a2da94a01"
       },
       "detail": "",
       "matched": true
@@ -2281,7 +2281,7 @@
       },
       "status": "UNVERIFIED",
       "actual": {
-        "value": "72b31c30-88fa-451d-8214-dd04ebe5b69d"
+        "value": "a756fcc6-d108-4842-b31c-a012604136bf"
       },
       "detail": "",
       "matched": true
@@ -3532,12 +3532,12 @@
       "expected": {
         "value": "汉字"
       },
-      "status": "REGRESSION",
+      "status": "PASS",
       "actual": {
-        "value": "汉"
+        "value": "汉字"
       },
-      "detail": "value: '汉' != expected '汉字'",
-      "matched": false
+      "detail": "",
+      "matched": true
     },
     {
       "case_id": "regex-031",
